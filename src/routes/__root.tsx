@@ -16,7 +16,39 @@ import appCss from "../styles.css?url";
 import { Footer } from "../components/site/Footer";
 import { Navbar } from "../components/site/Navbar";
 import { PageTransition } from "../components/site/PageTransition";
+import { contactDetails, socialLinks } from "../content/site";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { SITE_NAME, SITE_URL } from "../lib/page-head";
+
+const siteDescription =
+  "Connected healthcare technology that simplifies hospital operations, clinical workflows, and patient management.";
+
+// Sitewide structured data. Only facts held in src/content/site.ts: no address, registration,
+// ratings or other details that have not been confirmed.
+const siteJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${SITE_URL}/#organization`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: `${SITE_URL}/favicon.png`,
+      description: siteDescription,
+      email: contactDetails.email,
+      sameAs: socialLinks.map((link) => link.href),
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: SITE_NAME,
+      description: siteDescription,
+      inLanguage: "en",
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
+};
 
 function NotFoundComponent() {
   return (
@@ -79,6 +111,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     // Sitewide defaults only. Each content route sets its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
@@ -100,8 +133,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Connected healthcare technology that simplifies hospital operations, clinical workflows, and patient management.",
       },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(siteJsonLd) }],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/png", href: "/favicon.png" },

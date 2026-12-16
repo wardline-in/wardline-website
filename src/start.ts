@@ -30,6 +30,10 @@ const csrfMiddleware = createCsrfMiddleware({
 // requireSupabaseAuth server functions need. Add it by hand only if Lovable Cloud or a
 // user-managed Supabase project is connected, no middleware here sets Authorization, and the
 // project did not intentionally replace it.
+// Intentionally not registered: attachSupabaseAuth. The site has no sign-in, and registering it
+// puts the whole database client in every visitor's first script. Re-add
+// `functionMiddleware: [attachSupabaseAuth]` (from "@/integrations/supabase/auth-attacher") in the
+// same change that adds sign-in or a requireSupabaseAuth server function.
 export const startInstance = createStart(() => ({
   requestMiddleware: [errorMiddleware, csrfMiddleware],
 }));

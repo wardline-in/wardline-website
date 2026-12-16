@@ -13,7 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import markAsset from "@/assets/wardline-mark.png.asset.json";
+import markAsset from "@/assets/wardline-mark-sm.png.asset.json";
 import type { Tone } from "@/content/sample-data";
 import { cn } from "@/lib/utils";
 
@@ -106,7 +106,15 @@ export function AppShell({
         className="flex w-44 shrink-0 flex-col border-r border-border bg-card px-3 py-4 @max-[520px]:hidden"
       >
         <div className="flex items-center gap-2 px-2">
-          <img src={markAsset.url} alt="" className="h-5 w-auto" />
+          <img
+            src={markAsset.url}
+            alt=""
+            width={160}
+            height={105}
+            loading="lazy"
+            decoding="async"
+            className="h-5 w-auto"
+          />
           <span className="font-display text-sm font-bold tracking-wide">WARDLINE</span>
         </div>
         <p className="mt-5 px-2 text-3xs font-semibold tracking-wider text-muted-foreground uppercase">

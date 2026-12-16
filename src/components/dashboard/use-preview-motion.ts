@@ -1,6 +1,6 @@
 import { useEffect, useState, type RefObject } from "react";
 
-import { countText, GSAP_EASE, loadGsap, prefersReducedMotion } from "@/lib/motion";
+import { countText, GSAP_EASE, loadGsap, prefersReducedMotion, watchLayout } from "@/lib/motion";
 
 /**
  * idle: server render (visible without JS). armed: waiting to scroll into view (contents hidden
@@ -113,11 +113,13 @@ export function usePreviewMotion(ref: RefObject<HTMLElement | null>): PreviewPha
     let cancelled = false;
     let ctx: gsap.Context | undefined;
     let timeline: gsap.core.Timeline | undefined;
+    let releaseLayout: (() => void) | undefined;
     setPhase("armed");
 
     loadGsap()
       .then(({ gsap, ScrollTrigger }) => {
         if (cancelled) return;
+        releaseLayout = watchLayout(ScrollTrigger);
         ctx = gsap.context(() => {
           ScrollTrigger.create({
             trigger: root,
@@ -125,15 +127,22 @@ export function usePreviewMotion(ref: RefObject<HTMLElement | null>): PreviewPha
             once: true,
             onEnter: () => {
               setPhase("playing");
-              timeline = buildTimeline(gsap, root, () => setPhase("done"));
+              timeline = buildTimeline(gsap, root, () => {
+                // Finished previews no longer need their positions tracked.
+                releaseLayout?.();
+                setPhase("done");
+              });
             },
           });
         }, root);
       })
-      .catch(() => setPhase("done"));
+      .catch(() => {
+        if (!cancelled) setPhase("done");
+      });
 
     return () => {
       cancelled = true;
+      releaseLayout?.();
       timeline?.kill();
       ctx?.revert();
     };

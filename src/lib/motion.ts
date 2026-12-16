@@ -71,22 +71,58 @@ type GsapBundle = {
 };
 let gsapBundle: Promise<GsapBundle> | undefined;
 
-/** Loads GSAP and ScrollTrigger in the browser only, once, and keeps trigger positions fresh. */
+/**
+ * Loads GSAP and ScrollTrigger in the browser only, once. Call it from an effect, never during
+ * render: the dynamic imports keep both libraries out of the server bundle and the first paint.
+ */
 export function loadGsap(): Promise<GsapBundle> {
-  gsapBundle ??= Promise.all([import("gsap"), import("gsap/ScrollTrigger")]).then(
-    ([{ gsap }, { ScrollTrigger }]) => {
+  gsapBundle ??= Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
+    .then(([{ gsap }, { ScrollTrigger }]) => {
       gsap.registerPlugin(ScrollTrigger);
-      if (typeof ResizeObserver !== "undefined") {
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        new ResizeObserver(() => {
-          clearTimeout(timer);
-          timer = setTimeout(() => ScrollTrigger.refresh(), 200);
-        }).observe(document.body);
-      }
       return { gsap, ScrollTrigger };
-    },
-  );
+    })
+    .catch((error: unknown) => {
+      // Let a later caller retry instead of caching the failure for the whole visit.
+      gsapBundle = undefined;
+      throw error;
+    });
   return gsapBundle;
+}
+
+let layoutWatchers = 0;
+let stopLayoutWatch: (() => void) | undefined;
+
+/**
+ * Keeps ScrollTrigger positions fresh while the page height changes (fonts, images, tab swaps).
+ * One shared observer serves every caller: it starts with the first and is disconnected, with its
+ * pending timer cleared, when the last one releases. Returns the release function; call it in the
+ * effect cleanup, exactly once.
+ */
+export function watchLayout(ScrollTrigger: GsapBundle["ScrollTrigger"]): () => void {
+  if (typeof ResizeObserver === "undefined") return () => {};
+  layoutWatchers += 1;
+  if (!stopLayoutWatch) {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const observer = new ResizeObserver(() => {
+      clearTimeout(timer);
+      timer = setTimeout(() => ScrollTrigger.refresh(), 200);
+    });
+    observer.observe(document.body);
+    stopLayoutWatch = () => {
+      clearTimeout(timer);
+      observer.disconnect();
+    };
+  }
+  let released = false;
+  return () => {
+    if (released) return;
+    released = true;
+    layoutWatchers -= 1;
+    if (layoutWatchers === 0) {
+      stopLayoutWatch?.();
+      stopLayoutWatch = undefined;
+    }
+  };
 }
 
 /** How many of `total` sequential steps a scroll progress of 0 to 1 has reached. */

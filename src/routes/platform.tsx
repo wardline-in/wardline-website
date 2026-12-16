@@ -13,6 +13,7 @@ import { modules } from "@/content/site";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/platform")({
+  staticData: { sitemap: true },
   component: PlatformPage,
   head: () =>
     pageHead({
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/platform")({
       description:
         "The Wardline platform connects patient management, appointments, clinical workflows, billing, departments, and reporting in one system.",
       path: "/platform",
+      image: "/og/platform.jpg",
     }),
 });
 

@@ -8,6 +8,7 @@ import { solutions } from "@/content/site";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/solutions")({
+  staticData: { sitemap: true },
   component: SolutionsPage,
   head: () =>
     pageHead({
@@ -15,6 +16,7 @@ export const Route = createFileRoute("/solutions")({
       description:
         "How Wardline supports hospital administrators, doctors and clinicians, front-desk teams, and finance teams with connected healthcare software.",
       path: "/solutions",
+      image: "/og/solutions.jpg",
     }),
 });
 

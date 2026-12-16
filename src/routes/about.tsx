@@ -9,6 +9,7 @@ import { values } from "@/content/site";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/about")({
+  staticData: { sitemap: true },
   component: AboutPage,
   head: () =>
     pageHead({
@@ -16,6 +17,8 @@ export const Route = createFileRoute("/about")({
       description:
         "Wardline is a healthcare technology company focused on simplifying healthcare operations through connected software.",
       path: "/about",
+      image: "/og/about.jpg",
+      type: "AboutPage",
     }),
 });
 

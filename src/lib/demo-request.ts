@@ -31,6 +31,19 @@ export const demoRequestSchema = z.object({
 });
 
 export type DemoRequest = z.infer<typeof demoRequestSchema>;
+
+/**
+ * What the browser sends to the server: the validated request, a one-time id that makes a retry
+ * of the same submission safe, and the hidden spam-trap field a person leaves empty.
+ */
+export const demoSubmissionSchema = demoRequestSchema.extend({
+  requestId: z.uuid(),
+  website: z.string().max(200),
+});
+export type DemoSubmission = z.infer<typeof demoSubmissionSchema>;
+
+/** The server's answer. Success is reported only after the request has been stored. */
+export type DemoSubmissionResult = { ok: true } | { ok: false };
 export type DemoRequestField = keyof DemoRequest;
 
 export type DemoRequestInput = Record<DemoRequestField, string>;

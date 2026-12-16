@@ -1,13 +1,33 @@
-/** Head metadata shared by the marketing pages: title, description, sharing tags, canonical. */
+/** Canonical public origin. Canonical links, sharing URLs, the sitemap and JSON-LD all use it. */
+export const SITE_URL = "https://wardline.in";
+export const SITE_NAME = "Wardline";
+
+export const absoluteUrl = (path: string) => new URL(path, SITE_URL).href;
+
+type PageHeadOptions = {
+  title: string;
+  description: string;
+  /** Route path, starting with "/". */
+  path: string;
+  /** Share image under /public, 1200x630. Omitted on pages that are not meant to be shared. */
+  image?: string;
+  /** schema.org type of the page. */
+  type?: "WebPage" | "AboutPage" | "ContactPage";
+  /** Keeps unfinished pages (legal drafts) out of search results. */
+  noindex?: boolean;
+};
+
+/** Head metadata shared by the marketing pages: title, description, sharing tags, canonical, JSON-LD. */
 export function pageHead({
   title,
   description,
   path,
-}: {
-  title: string;
-  description: string;
-  path: string;
-}) {
+  image,
+  type = "WebPage",
+  noindex = false,
+}: PageHeadOptions) {
+  const url = absoluteUrl(path);
+  const imageUrl = image ? absoluteUrl(image) : undefined;
   return {
     meta: [
       { title },
@@ -15,9 +35,37 @@ export function pageHead({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: path },
-      { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:url", content: url },
+      { name: "twitter:card", content: imageUrl ? "summary_large_image" : "summary" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      ...(imageUrl
+        ? [
+            { property: "og:image", content: imageUrl },
+            { property: "og:image:width", content: "1200" },
+            { property: "og:image:height", content: "630" },
+            { property: "og:image:alt", content: title },
+            { name: "twitter:image", content: imageUrl },
+          ]
+        : []),
+      ...(noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
     ],
-    links: [{ rel: "canonical", href: path }],
+    links: [{ rel: "canonical", href: url }],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": type,
+          "@id": `${url}#webpage`,
+          url,
+          name: title,
+          description,
+          inLanguage: "en",
+          isPartOf: { "@id": `${SITE_URL}/#website` },
+          about: { "@id": `${SITE_URL}/#organization` },
+        }),
+      },
+    ],
   };
 }

@@ -1,6 +1,6 @@
 import { useEffect, useState, type RefObject } from "react";
 
-import { loadGsap, prefersReducedMotion, stepsReached } from "@/lib/motion";
+import { loadGsap, prefersReducedMotion, stepsReached, watchLayout } from "@/lib/motion";
 
 /**
  * How many workflow steps the visitor has scrolled through. The server render, reduced-motion
@@ -16,10 +16,12 @@ export function useWorkflowProgress(ref: RefObject<HTMLElement | null>, total: n
 
     let cancelled = false;
     let trigger: { kill: () => void } | undefined;
+    let releaseLayout: (() => void) | undefined;
 
     loadGsap()
       .then(({ ScrollTrigger }) => {
         if (cancelled) return;
+        releaseLayout = watchLayout(ScrollTrigger);
         let furthest = 0;
         const apply = (progress: number) => {
           furthest = Math.max(furthest, stepsReached(progress, total));
@@ -35,10 +37,13 @@ export function useWorkflowProgress(ref: RefObject<HTMLElement | null>, total: n
         trigger = created;
         apply(created.progress);
       })
-      .catch(() => setReached(total));
+      .catch(() => {
+        if (!cancelled) setReached(total);
+      });
 
     return () => {
       cancelled = true;
+      releaseLayout?.();
       trigger?.kill();
     };
   }, [ref, total]);

@@ -8,13 +8,16 @@ import { contactDetails } from "@/content/site";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/contact")({
+  staticData: { sitemap: true },
   component: ContactPage,
   head: () =>
     pageHead({
       title: "Book a Demo — Wardline",
       description:
-        "Request a demo of the Wardline healthcare platform for your hospital, clinic, or healthcare group.",
+        "Request a demo of the Wardline healthcare platform for your hospital, clinic, or healthcare group, or reach Wardline by email.",
       path: "/contact",
+      image: "/og/contact.jpg",
+      type: "ContactPage",
     }),
 });
 

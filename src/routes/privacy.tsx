@@ -1,15 +1,20 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { LegalPage } from "@/components/site/LegalPage";
+import { privacyPolicy } from "@/content/legal";
 import { pageHead } from "@/lib/page-head";
 
+// Draft: kept out of search results and the sitemap until the policy is approved.
 export const Route = createFileRoute("/privacy")({
+  staticData: { sitemap: false },
   component: PrivacyPage,
   head: () =>
     pageHead({
-      title: "Privacy Policy — Wardline",
-      description: "Placeholder for Wardline's privacy policy, to be published.",
+      title: "Privacy Policy (draft) — Wardline",
+      description:
+        "Draft of Wardline's privacy policy: what this website collects through its demo request form and how that information is handled.",
       path: "/privacy",
+      noindex: true,
     }),
 });
 
@@ -18,13 +23,7 @@ function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       lead="How Wardline handles information from visitors to this website."
-      documentName="privacy policy"
-      topics={[
-        "What information this website collects",
-        "How that information is used",
-        "How information is stored and protected",
-        "Your choices and how to contact Wardline about your information",
-      ]}
+      document={privacyPolicy}
     />
   );
 }
