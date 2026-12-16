@@ -29,7 +29,6 @@ export function PreviewFrame({
   base,
   compactBase,
   label,
-  caption = false,
   className,
   frameClassName,
   children,
@@ -38,7 +37,6 @@ export function PreviewFrame({
   /** Virtual width used when the frame is narrow and the app sidebar is hidden. */
   compactBase?: number;
   label: string;
-  caption?: boolean;
   className?: string | undefined;
   frameClassName?: string;
   children: ReactNode;
@@ -70,11 +68,6 @@ export function PreviewFrame({
           {children}
         </div>
       </div>
-      {caption ? (
-        <figcaption className="mt-3 text-xs text-muted-foreground">
-          Product preview with illustrative data.
-        </figcaption>
-      ) : null}
     </figure>
   );
 }

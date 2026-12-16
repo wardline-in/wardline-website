@@ -22,6 +22,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import type { ScreenId } from "@/components/dashboard/ScreenPreview";
+
 export const company = {
   name: "Wardline",
   tagline: "Healthcare operations, brought together.",
@@ -38,6 +40,14 @@ export type PlatformModule = {
   summary: string;
   points: string[];
   detail: string;
+  /** The operational problem the module addresses. */
+  problem: string;
+  /** Where the module sits in a patient visit. */
+  fits: string;
+  /** What staff and management get from it. */
+  value: string;
+  /** Indexes into `workflowSteps` that this module covers. */
+  steps: number[];
   icon: LucideIcon;
 };
 
@@ -54,6 +64,12 @@ export const modules: PlatformModule[] = [
     ],
     detail:
       "Register a patient once and keep their profile, visits, and documents in one place. Every team sees the same record, and everyone can tell where a patient is in their journey.",
+    problem:
+      "Patient details get re-entered at every desk, and nobody is sure which copy is current.",
+    fits: "Starts every visit: registration creates or finds the record that each later step works from.",
+    value:
+      "Front-desk staff register without retyping, clinicians open a complete profile, and managers can see where each patient is.",
+    steps: [0],
     icon: Users,
   },
   {
@@ -63,6 +79,12 @@ export const modules: PlatformModule[] = [
     points: ["Appointment scheduling", "Doctor availability", "Queue management"],
     detail:
       "Book against real doctor availability, manage walk-ins alongside scheduled visits, and keep the waiting queue visible to the front desk and the consulting room.",
+    problem:
+      "Bookings are made without sight of who is actually available, and the waiting queue lives in someone's head.",
+    fits: "Follows registration and decides when, and with whom, the consultation happens.",
+    value:
+      "Reception books into slots that exist, doctors see their day, and the queue is visible to everyone who needs it.",
+    steps: [1],
     icon: CalendarClock,
   },
   {
@@ -72,6 +94,12 @@ export const modules: PlatformModule[] = [
     points: ["Clinical documentation", "Case sheets and encounters", "Department workflows"],
     detail:
       "Clinicians open a case sheet with the patient's history already attached, record the encounter, and hand off to the next department without re-entering information.",
+    problem:
+      "Notes are written apart from the patient's history, then repeated for the next department.",
+    fits: "Covers the consultation and its record, and passes the outcome on to billing and the next department.",
+    value:
+      "Clinicians record the encounter as part of the visit, and the next team sees what was done without asking.",
+    steps: [2, 3],
     icon: Stethoscope,
   },
   {
@@ -81,6 +109,12 @@ export const modules: PlatformModule[] = [
     points: ["Billing workflows", "Payment tracking", "Financial visibility"],
     detail:
       "Bills are built from what happened during the visit. Finance teams track payments and outstanding balances, and management sees the financial picture without waiting for a spreadsheet.",
+    problem:
+      "Bills are prepared separately from care, so items are missed or entered twice, and payments sit in another record.",
+    fits: "Picks up after the consultation: charges follow from what was recorded during the visit.",
+    value:
+      "Billing staff prepare bills from the visit, finance tracks payments and balances, and management sees collections.",
+    steps: [4],
     icon: Receipt,
   },
   {
@@ -90,6 +124,12 @@ export const modules: PlatformModule[] = [
     points: ["Department-level operations", "Staff coordination", "Resource visibility"],
     detail:
       "Give every department its own working view while keeping the whole hospital connected. See who is on duty, what is queued, and which resources are in use.",
+    problem:
+      "Each department keeps its own list, so workload and staffing are invisible to anyone outside it.",
+    fits: "Runs alongside consultation and documentation, giving each department a working view of the same visits.",
+    value:
+      "Department heads see workload and who is on duty, and administrators see capacity across the hospital.",
+    steps: [2, 3],
     icon: Building2,
   },
   {
@@ -99,6 +139,11 @@ export const modules: PlatformModule[] = [
     points: ["Operational dashboards", "Performance insights", "Management reports"],
     detail:
       "Because every workflow runs on the same platform, reporting draws on one consistent set of data: visits, departments, billing, and trends over time.",
+    problem: "Reports are compiled by hand from several places, so they arrive late and disagree.",
+    fits: "The last step of every visit: each earlier stage feeds the same reporting data.",
+    value:
+      "Management reads visits, department activity, and collections from one consistent source.",
+    steps: [5],
     icon: BarChart3,
   },
 ];
@@ -111,7 +156,12 @@ export type Solution = {
   heading: string;
   points: string[];
   intro: string;
-  problems: { title: string; body: string }[];
+  /** Each problem names the product screen that answers it. */
+  problems: { title: string; body: string; screen: ScreenId }[];
+  /** Indexes into `workflowSteps` where this team does its work. */
+  steps: number[];
+  /** One line on the team's place in a visit. */
+  role: string;
   icon: LucideIcon;
 };
 
@@ -128,16 +178,21 @@ export const solutions: Solution[] = [
       {
         title: "Information scattered across departments",
         body: "A single operational view shows patient flow, department load, and activity across the organization.",
+        screen: "overview",
       },
       {
         title: "Coordination that depends on phone calls",
         body: "Departments work from shared, current information, so handoffs do not rely on chasing updates.",
+        screen: "departments",
       },
       {
         title: "Reports assembled by hand",
         body: "Management reports draw directly on day-to-day operational data instead of manual compilation.",
+        screen: "analytics",
       },
     ],
+    steps: [0, 1, 2, 3, 4, 5],
+    role: "Oversees every step of the visit and reads the reporting that comes out of it.",
     icon: Building2,
   },
   {
@@ -151,16 +206,21 @@ export const solutions: Solution[] = [
       {
         title: "Patient history that is hard to find",
         body: "Previous encounters, notes, and details open alongside the current case sheet.",
+        screen: "patients",
       },
       {
         title: "Documentation that interrupts care",
         body: "Structured case sheets follow the order of a consultation, so recording an encounter is part of the visit.",
+        screen: "clinical",
       },
       {
         title: "Unclear queues and handoffs",
         body: "Clinicians see who is waiting and what comes next, and the following department sees what was done.",
+        screen: "appointments",
       },
     ],
+    steps: [2, 3],
+    role: "Sees the patient, records the encounter, and hands the visit on.",
     icon: Stethoscope,
   },
   {
@@ -174,16 +234,21 @@ export const solutions: Solution[] = [
       {
         title: "Repeated data entry at registration",
         body: "Patients are registered once; returning patients are found and checked in from their existing profile.",
+        screen: "patients",
       },
       {
         title: "Booking without seeing availability",
         body: "Schedules show each doctor's availability, so appointments are booked into slots that exist.",
+        screen: "appointments",
       },
       {
         title: "Crowded, unpredictable waiting areas",
         body: "A live queue shows who has arrived, who is with a doctor, and who is next.",
+        screen: "appointments",
       },
     ],
+    steps: [0, 1],
+    role: "Opens the visit: finds or creates the patient record and books the appointment.",
     icon: ConciergeBell,
   },
   {
@@ -197,16 +262,21 @@ export const solutions: Solution[] = [
       {
         title: "Charges disconnected from care",
         body: "Bills are prepared from the services recorded during the visit, reducing missed or duplicated items.",
+        screen: "billing",
       },
       {
         title: "Payments tracked in separate records",
         body: "Payments and outstanding balances sit against each bill, with a clear record of what was received.",
+        screen: "billing",
       },
       {
         title: "Limited financial visibility",
         body: "Collections and pending amounts are visible by day and by department for finance and management.",
+        screen: "analytics",
       },
     ],
+    steps: [4, 5],
+    role: "Closes the visit: bills what was recorded and accounts for what was paid.",
     icon: Wallet,
   },
 ];

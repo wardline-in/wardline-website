@@ -2,14 +2,15 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { ScreenPreview } from "@/components/dashboard/ScreenPreview";
 import { WorkflowDiagram } from "@/components/home/WorkflowVisualization";
+import { ModuleNav } from "@/components/platform/ModuleNav";
+import { ModuleStory } from "@/components/platform/ModuleStory";
 import { CTAButtons } from "@/components/site/CTAButtons";
 import { FinalCTA } from "@/components/site/FinalCTA";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
-import { Container, Eyebrow, PointList, Section, SectionHeading } from "@/components/site/Section";
+import { Container, PointList, Section, SectionHeading } from "@/components/site/Section";
 import { modules } from "@/content/site";
 import { pageHead } from "@/lib/page-head";
-import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/platform")({
   component: PlatformPage,
@@ -56,38 +57,21 @@ function PlatformPage() {
         </div>
       </Section>
 
-      <section id="features" className="border-t border-border bg-surface py-20 sm:py-24 lg:py-28">
+      <section id="features" className="border-t border-border bg-surface pt-20 sm:pt-24 lg:pt-28">
         <Container>
           <Reveal>
             <SectionHeading
               eyebrow="Features"
               title="Six modules, one system."
-              lead="Each module does its own job well and shares what it knows with the others."
+              lead="Each module does its own job well and shares what it knows with the others. For each one: what it does, the problem it addresses, where it sits in a visit, and what your teams gain."
             />
           </Reveal>
-          <div className="mt-16 flex flex-col gap-20 lg:gap-28">
-            {modules.map(({ id, title, summary, detail, points, icon: Icon }, i) => (
-              <article
-                key={id}
-                id={id}
-                className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14"
-              >
-                <Reveal className={cn("lg:col-span-4", i % 2 === 1 && "lg:order-2")}>
-                  <span className="flex size-12 items-center justify-center rounded-xl border border-border bg-card text-primary-dark shadow-card">
-                    <Icon className="size-6" aria-hidden="true" />
-                  </span>
-                  <Eyebrow className="mt-6">
-                    Module {i + 1} of {modules.length}
-                  </Eyebrow>
-                  <h3 className="mt-3 text-2xl leading-tight font-bold sm:text-3xl">{title}</h3>
-                  <p className="mt-3 text-lg leading-relaxed text-foreground/80">{summary}</p>
-                  <p className="mt-4 leading-relaxed text-muted-foreground">{detail}</p>
-                  <PointList points={points} className="mt-6" />
-                </Reveal>
-                <Reveal delay={100} className="lg:col-span-8">
-                  <ScreenPreview screen={id} />
-                </Reveal>
-              </article>
+        </Container>
+        <ModuleNav />
+        <Container className="pt-16 pb-20 sm:pb-24 lg:pb-28">
+          <div className="flex flex-col gap-24 lg:gap-32">
+            {modules.map((module, i) => (
+              <ModuleStory key={module.id} module={module} index={i} />
             ))}
           </div>
         </Container>

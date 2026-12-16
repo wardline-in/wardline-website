@@ -53,7 +53,7 @@ export function HeroSection() {
               aria-hidden="true"
               className="ambient-glow-reverse absolute -bottom-12 left-[6%] size-48 rounded-full bg-primary/15 blur-3xl sm:size-64"
             />
-            <ScreenPreview screen="overview" caption={false} className="relative" />
+            <ScreenPreview screen="overview" className="relative" />
 
             {/* Outer wrapper: one-off entrance. Inner frame: the endless float. */}
             <div className="animate-rise-in absolute -bottom-10 -left-4 hidden w-[38%] [animation-delay:520ms] sm:block lg:-left-10">
@@ -77,10 +77,6 @@ export function HeroSection() {
                 <QueuePanel className="rounded-none border-0" />
               </PreviewFrame>
             </div>
-
-            <p className="relative mt-14 text-xs text-muted-foreground sm:mt-16 sm:text-right">
-              Product preview with illustrative data.
-            </p>
           </div>
         </div>
       </Container>

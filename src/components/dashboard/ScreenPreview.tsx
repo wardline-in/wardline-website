@@ -54,21 +54,13 @@ const screens: Record<ScreenId, { label: string; node: ReactNode }> = {
 export function ScreenPreview({
   screen,
   className,
-  caption = true,
 }: {
   screen: ScreenId;
   className?: string | undefined;
-  caption?: boolean;
 }) {
   const { label, node } = screens[screen];
   return (
-    <PreviewFrame
-      base={980}
-      compactBase={560}
-      label={label}
-      caption={caption}
-      {...(className ? { className } : {})}
-    >
+    <PreviewFrame base={980} compactBase={560} label={label} {...(className ? { className } : {})}>
       {node}
     </PreviewFrame>
   );
