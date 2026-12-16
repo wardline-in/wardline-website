@@ -315,7 +315,7 @@ export const socialLinks: { label: SocialLabel; href: string }[] = [
 /** Official website and email. */
 export const contactDetails = {
   website: { label: "wardline.in", href: "https://wardline.in" },
-  email: "wardlin.in@gmail.com",
+  email: "wardline.in@gmail.com",
 };
 
 /**
