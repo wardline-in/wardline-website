@@ -231,6 +231,13 @@
   }
 }
 
+/* Faint dotted backdrop that fades out away from the hero's product preview. */
+.hero-grid {
+  background-image: radial-gradient(circle at 1px 1px, var(--color-border) 1px, transparent 0);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 65% 70% at 68% 32%, black 10%, transparent 72%);
+}
+
 /*
  * Motion. Timing tokens mirror src/lib/motion.ts. Motion for React drives reveals, page and tab
  * transitions; GSAP drives the dashboard preview timeline; the CSS below covers what must run at
@@ -282,6 +289,12 @@
   }
 }
 
+@keyframes slow-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
 @keyframes fade-swap {
   from {
     opacity: 0;
@@ -329,6 +342,10 @@
 
   .ambient-glow-reverse {
     animation: glow-drift 20s ease-in-out -6s infinite alternate-reverse;
+  }
+
+  .ambient-spin {
+    animation: slow-spin 90s linear infinite;
   }
 
   .contour-drift {

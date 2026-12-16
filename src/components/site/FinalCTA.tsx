@@ -1,5 +1,5 @@
 import { CTAButtons } from "./CTAButtons";
-import { Reveal } from "./Reveal";
+import { Reveal, RevealItem } from "./Reveal";
 import { Container } from "./Section";
 import { TextReveal } from "./TextReveal";
 
@@ -36,13 +36,23 @@ export function FinalCTA({
                 vectorEffect="non-scaling-stroke"
               />
             </svg>
-            <div className="relative mx-auto max-w-2xl">
-              <h2 className="text-3xl leading-[1.12] font-bold text-balance text-ink-foreground sm:text-4xl lg:text-[2.75rem]">
-                <TextReveal text={title} />
-              </h2>
-              <p className="mt-5 text-lg leading-relaxed text-ink-foreground/75">{body}</p>
-              <CTAButtons lead="demo" inverse className="mt-9 justify-center" />
-            </div>
+            <div
+              aria-hidden="true"
+              className="ambient-glow pointer-events-none absolute -top-28 -right-20 size-72 rounded-full bg-primary/30 blur-3xl"
+            />
+            <Reveal stagger delay={120} className="relative mx-auto max-w-2xl">
+              <RevealItem>
+                <h2 className="text-3xl leading-[1.12] font-bold text-balance text-ink-foreground sm:text-4xl lg:text-[2.75rem]">
+                  <TextReveal text={title} />
+                </h2>
+              </RevealItem>
+              <RevealItem>
+                <p className="mt-5 text-lg leading-relaxed text-ink-foreground/75">{body}</p>
+              </RevealItem>
+              <RevealItem>
+                <CTAButtons lead="demo" inverse className="mt-9 justify-center" />
+              </RevealItem>
+            </Reveal>
           </div>
         </Reveal>
       </Container>

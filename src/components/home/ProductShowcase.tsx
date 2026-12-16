@@ -7,7 +7,12 @@ import { ScreenPreview, type ScreenId } from "@/components/dashboard/ScreenPrevi
 import { Reveal } from "@/components/site/Reveal";
 import { PointList, Section, SectionHeading } from "@/components/site/Section";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { swapGroupVariants, swapItemVariants } from "@/lib/motion";
+import {
+  swapGroupVariants,
+  swapItemVariants,
+  swapPreviewVariants,
+  tabIndicatorTransition,
+} from "@/lib/motion";
 
 const tabs: {
   value: string;
@@ -58,6 +63,16 @@ const tabs: {
 export function ProductShowcase() {
   // The first tab is server-rendered and stays put; tabs opened afterwards animate in.
   const [switched, setSwitched] = useState(false);
+  const [active, setActive] = useState("patients");
+  // 1 when the visitor moved to a later tab, -1 to an earlier one: the preview slides in from that side.
+  const [direction, setDirection] = useState(1);
+  const select = (value: string) => {
+    const from = tabs.findIndex((tab) => tab.value === active);
+    const to = tabs.findIndex((tab) => tab.value === value);
+    setDirection(to >= from ? 1 : -1);
+    setActive(value);
+    setSwitched(true);
+  };
 
   return (
     <Section>
@@ -70,16 +85,25 @@ export function ProductShowcase() {
       </Reveal>
 
       <Reveal delay={100}>
-        <Tabs defaultValue="patients" className="mt-12" onValueChange={() => setSwitched(true)}>
+        <Tabs value={active} className="mt-12" onValueChange={select}>
           <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
             <TabsList className="h-auto w-max gap-1 rounded-xl border border-border bg-surface p-1.5">
               {tabs.map((tab) => (
                 <TabsTrigger
                   key={tab.value}
                   value={tab.value}
-                  className="min-h-11 rounded-lg px-4 text-sm font-semibold text-muted-foreground transition-[color,background-color,box-shadow] duration-200 data-[state=active]:bg-card data-[state=active]:text-primary-dark data-[state=active]:shadow-card sm:px-5"
+                  className="relative min-h-11 rounded-lg px-4 text-sm font-semibold text-muted-foreground transition-colors duration-200 hover:text-foreground data-[state=active]:bg-transparent data-[state=active]:text-primary-dark data-[state=active]:shadow-none sm:px-5"
                 >
-                  {tab.label}
+                  {tab.value === active ? (
+                    <motion.span
+                      layoutId="showcase-tab-indicator"
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-lg bg-card shadow-card"
+                      initial={false}
+                      transition={tabIndicatorTransition}
+                    />
+                  ) : null}
+                  <span className="relative">{tab.label}</span>
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -123,7 +147,7 @@ export function ProductShowcase() {
                     </Link>
                   </motion.div>
                 </div>
-                <motion.div variants={swapItemVariants}>
+                <motion.div variants={swapPreviewVariants} custom={direction}>
                   <ScreenPreview screen={tab.screen} />
                 </motion.div>
               </motion.div>

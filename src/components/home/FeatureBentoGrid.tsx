@@ -64,7 +64,7 @@ function FeatureCard({ module, index }: { module: PlatformModule; index: number 
       <article className="group flex h-full flex-col rounded-[1.25rem] border border-border bg-card p-6 shadow-card transition-[border-color,box-shadow,translate] duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-float motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8">
         <div className={cn("flex flex-1 flex-col gap-8", split && "lg:flex-row lg:items-center")}>
           <div className={cn(split && "lg:w-[42%] lg:shrink-0")}>
-            <span className="flex size-11 items-center justify-center rounded-xl bg-accent text-primary-dark">
+            <span className="flex size-11 items-center justify-center rounded-xl bg-accent text-primary-dark transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground motion-reduce:transition-none">
               <Icon className="size-5" aria-hidden="true" />
             </span>
             <h3 className="mt-5 text-xl font-bold">

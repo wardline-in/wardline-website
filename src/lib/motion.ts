@@ -43,6 +43,15 @@ export const swapItemVariants: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: DURATION.standard + 0.05, ease: EASE_OUT } },
 };
 
+/** The preview of a swapped tab slides in from the side the visitor moved towards (`custom`: 1 or -1). */
+export const swapPreviewVariants: Variants = {
+  hidden: (direction: number = 1) => ({ opacity: 0, x: direction * 28 }),
+  visible: { opacity: 1, x: 0, transition: { duration: DURATION.reveal - 0.1, ease: EASE_OUT } },
+};
+
+/** Moving highlight behind the active tab. */
+export const tabIndicatorTransition: Transition = { duration: DURATION.standard, ease: EASE_OUT };
+
 /** Page enter on client navigation. */
 export const pageEnter = {
   initial: { opacity: 0, y: 8 },
@@ -78,6 +87,12 @@ export function loadGsap(): Promise<GsapBundle> {
     },
   );
   return gsapBundle;
+}
+
+/** How many of `total` sequential steps a scroll progress of 0 to 1 has reached. */
+export function stepsReached(progress: number, total: number) {
+  if (!(progress > 0)) return 0;
+  return Math.min(total, Math.ceil(progress * total));
 }
 
 /**

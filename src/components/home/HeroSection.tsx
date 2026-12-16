@@ -9,11 +9,12 @@ import { TextReveal } from "@/components/site/TextReveal";
 
 export function HeroSection() {
   return (
-    <section className="overflow-x-clip pt-32 pb-20 sm:pt-36 lg:pt-40 lg:pb-28">
+    <section className="relative isolate overflow-x-clip pt-32 pb-20 sm:pt-36 lg:pt-40 lg:pb-28">
+      <div aria-hidden="true" className="hero-grid absolute inset-x-0 top-0 -z-10 h-[46rem]" />
       <Container>
         <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
           <div>
-            <Eyebrow className="mb-5">Healthcare technology, reimagined</Eyebrow>
+            <Eyebrow className="animate-rise-in mb-5">Healthcare technology, reimagined</Eyebrow>
             <h1 className="text-[2.5rem] leading-[1.06] font-extrabold text-balance sm:text-5xl xl:text-[3.75rem]">
               <TextReveal text="Healthcare operations, brought together." />
             </h1>
@@ -28,7 +29,17 @@ export function HeroSection() {
             </p>
           </div>
 
-          <div className="relative">
+          <div className="animate-rise-in relative [animation-delay:120ms]">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 200 200"
+              className="ambient-spin absolute -top-20 -right-20 hidden size-80 text-aqua sm:block"
+              fill="none"
+              stroke="currentColor"
+            >
+              <circle cx="100" cy="100" r="98" strokeWidth="0.6" strokeDasharray="2 7" />
+              <circle cx="100" cy="100" r="74" strokeWidth="0.6" opacity="0.6" />
+            </svg>
             <div
               aria-hidden="true"
               className="absolute -inset-x-4 -top-4 -bottom-6 rounded-[1.5rem] bg-surface sm:-inset-x-6 sm:-top-6 sm:-bottom-10"
@@ -44,23 +55,28 @@ export function HeroSection() {
             />
             <ScreenPreview screen="overview" caption={false} className="relative" />
 
-            <PreviewFrame
-              base={270}
-              label="Doctor availability panel listing four doctors and their current status"
-              className="motion-float absolute -bottom-10 -left-4 hidden w-[38%] sm:block lg:-left-10"
-              frameClassName="rounded-xl shadow-float"
-            >
-              <DoctorsPanel className="rounded-none border-0" />
-            </PreviewFrame>
+            {/* Outer wrapper: one-off entrance. Inner frame: the endless float. */}
+            <div className="animate-rise-in absolute -bottom-10 -left-4 hidden w-[38%] [animation-delay:520ms] sm:block lg:-left-10">
+              <PreviewFrame
+                base={270}
+                label="Doctor availability panel listing four doctors and their current status"
+                className="motion-float"
+                frameClassName="rounded-xl shadow-float"
+              >
+                <DoctorsPanel className="rounded-none border-0" />
+              </PreviewFrame>
+            </div>
 
-            <PreviewFrame
-              base={250}
-              label="Waiting queue panel showing three patients waiting"
-              className="motion-float-alt absolute top-[33%] -right-3 hidden w-[31%] md:block xl:-right-8"
-              frameClassName="rounded-xl shadow-float"
-            >
-              <QueuePanel className="rounded-none border-0" />
-            </PreviewFrame>
+            <div className="animate-rise-in absolute top-[33%] -right-3 hidden w-[31%] [animation-delay:660ms] md:block xl:-right-8">
+              <PreviewFrame
+                base={250}
+                label="Waiting queue panel showing three patients waiting"
+                className="motion-float-alt"
+                frameClassName="rounded-xl shadow-float"
+              >
+                <QueuePanel className="rounded-none border-0" />
+              </PreviewFrame>
+            </div>
 
             <p className="relative mt-14 text-xs text-muted-foreground sm:mt-16 sm:text-right">
               Product preview with illustrative data.
