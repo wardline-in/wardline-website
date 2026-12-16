@@ -319,12 +319,11 @@ export const contactDetails = {
 };
 
 /**
- * Leadership profile on /about. `name` is a placeholder until the official name is provided.
+ * Leadership profile on /about.
  * Do not add qualifications, specializations, employment history or achievements without a source.
  */
 export const founder = {
-  name: "Dr. [Full name]",
-  namePending: true,
+  name: "Suresh Kumar",
   designation: "Doctor & Chief Executive Officer, Wardline",
   intro: [
     "As Doctor and Chief Executive Officer, he leads Wardline and sets the direction for the platform: bringing registration, scheduling, clinical documentation, billing, and reporting together as one connected system.",

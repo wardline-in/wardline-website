@@ -24,7 +24,7 @@ export function LeadershipSection() {
             />
             <img
               src={portrait.url}
-              alt="Portrait of Wardline's Doctor and Chief Executive Officer in a white coat with a stethoscope"
+              alt={`Portrait of ${founder.name}, Doctor and Chief Executive Officer of Wardline, in a white coat with a stethoscope`}
               width={1086}
               height={1448}
               loading="lazy"
@@ -42,11 +42,6 @@ export function LeadershipSection() {
             <p className="mt-3 font-display text-lg font-semibold text-primary-dark">
               {founder.designation}
             </p>
-            {founder.namePending ? (
-              <p className="mt-2 text-sm text-muted-foreground">
-                Name placeholder, to be replaced with the official name.
-              </p>
-            ) : null}
           </RevealItem>
 
           <RevealItem className="mt-8 flex max-w-xl flex-col gap-5 text-lg leading-relaxed text-muted-foreground">
