@@ -38,4 +38,5 @@ use the editor.
 - Each preview is one `role="img"` with a descriptive label and `aria-hidden` contents. Why: sample UI must not pollute headings, tables or tab order.
 - Per-page metadata goes through `pageHead()` in `src/lib/page-head.ts`. Why: every route needs the same set of tags.
 - The demo form validates with `src/lib/demo-request.ts` and sends nothing; its confirmation must say so until real delivery is wired. Why: the prototype must not imply a request was received.
+- The interactive bed demo (`src/components/demo/`) is real, focusable UI, not a `PreviewFrame`; its state rules live in the pure reducer `src/lib/bed-demo.ts` (tested in `src/test/bed-demo.test.ts`) and its sample data in `src/content/bed-demo-data.ts`. Why: visitors operate it, so it must be accessible and its rules testable without the DOM.
 - No invented customers, statistics, testimonials or compliance claims in site copy. Why: brief restriction.

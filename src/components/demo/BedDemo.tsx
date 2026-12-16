@@ -1,0 +1,378 @@
+import { useReducer } from "react";
+import { ArrowRight, BedDouble, Check, RotateCcw, Sparkles, Stethoscope, UserRound, Users, X } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import { rosters, shifts, wards, type Bed, type BedStatus } from "@/content/bed-demo-data";
+import {
+  bedDemoReducer,
+  guides,
+  guideTarget,
+  initialState,
+  nextAction,
+  selectedBed,
+  statusLabel,
+  statusOrder,
+  wardSummary,
+  type GuideId,
+} from "@/lib/bed-demo";
+import { cn } from "@/lib/utils";
+
+const tileTone: Record<BedStatus, string> = {
+  occupied: "border-primary/30 bg-accent",
+  discharging: "border-warning/40 bg-warning/10",
+  cleaning: "border-info/30 bg-info/10",
+  available: "border-dashed border-input bg-card",
+};
+
+const dotTone: Record<BedStatus, string> = {
+  occupied: "bg-primary",
+  discharging: "bg-warning",
+  cleaning: "bg-info",
+  available: "bg-muted-foreground/40",
+};
+
+const focusRing = "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden";
+
+function Segmented<T extends string>({
+  label,
+  options,
+  value,
+  onChange,
+  hint,
+}: {
+  label: string;
+  options: { id: T; label: string }[];
+  value: T;
+  onChange: (id: T) => void;
+  hint?: T | undefined;
+}) {
+  return (
+    <div role="group" aria-label={label} className="flex w-max gap-1 rounded-lg border border-border bg-surface p-1">
+      {options.map((o) => (
+        <button
+          key={o.id}
+          type="button"
+          aria-pressed={o.id === value}
+          onClick={() => onChange(o.id)}
+          className={cn(
+            "min-h-9 rounded-md px-3 text-sm font-semibold whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground",
+            focusRing,
+            o.id === value && "bg-card text-primary-dark shadow-card",
+            o.id === hint && o.id !== value && "text-primary-dark ring-2 ring-primary/50",
+          )}
+        >
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function Counter({ label, value, note }: { label: string; value: string; note: string }) {
+  return (
+    <div className="rounded-xl border border-border bg-card p-4">
+      <p className="text-xs font-medium text-muted-foreground">{label}</p>
+      <p className="mt-1 font-display text-2xl font-bold tracking-tight tabular-nums">{value}</p>
+      <p className="mt-0.5 text-xs text-muted-foreground">{note}</p>
+    </div>
+  );
+}
+
+function BedTile({
+  bed,
+  selected,
+  changed,
+  hinted,
+  onSelect,
+}: {
+  bed: Bed;
+  selected: boolean;
+  changed: boolean;
+  hinted: boolean;
+  onSelect: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={selected}
+      aria-label={`Bed ${bed.id}, ${statusLabel[bed.status]}${bed.patient ? `, ${bed.patient}` : ""}`}
+      onClick={onSelect}
+      className={cn(
+        "flex min-h-20 flex-col rounded-xl border p-3 text-left transition-[border-color,background-color,box-shadow] duration-300 hover:shadow-float",
+        focusRing,
+        tileTone[bed.status],
+        selected && "border-solid border-primary ring-2 ring-primary",
+        hinted && !selected && "ring-2 ring-primary/50 motion-safe:animate-pulse",
+      )}
+    >
+      <span className="flex items-center justify-between gap-2">
+        <span className="font-display text-sm font-bold">{bed.id}</span>
+        <span
+          key={changed ? bed.status : undefined}
+          className={cn("size-2 rounded-full", dotTone[bed.status], changed && "animate-fade-swap")}
+          aria-hidden="true"
+        />
+      </span>
+      <span className="mt-auto pt-2 text-xs font-semibold">{statusLabel[bed.status]}</span>
+      <span className="truncate text-xs text-muted-foreground">{bed.patient ?? "No patient"}</span>
+    </button>
+  );
+}
+
+/** Hands-on bed management demo. Everything runs in the page on sample data; nothing is saved. */
+export function BedDemo() {
+  const [state, dispatch] = useReducer(bedDemoReducer, undefined, initialState);
+  const summary = wardSummary(state.beds, state.ward);
+  const ward = wards.find((w) => w.id === state.ward);
+  const shift = shifts.find((s) => s.id === state.shift);
+  const roster = rosters[state.ward][state.shift];
+  const waiting = state.incoming[state.ward];
+  const bed = selectedBed(state);
+  const target = guideTarget(state);
+  const guide = state.guide ? guides[state.guide.id] : null;
+  const guideDone = guide !== null && state.guide !== null && state.guide.step >= guide.steps.length;
+  const action = bed ? nextAction[bed.status] : null;
+  const blocked = bed?.status === "available" && waiting.length === 0;
+  const actionHinted =
+    state.guide !== null && !guideDone && bed !== undefined && state.guide.step > (state.guide.id === "admit" ? 1 : 0);
+
+  return (
+    <div className="rounded-2xl border border-border bg-card shadow-preview">
+      <div className="flex flex-col gap-4 border-b border-border p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="-mx-4 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0">
+          <Segmented
+            label="Ward"
+            options={wards}
+            value={state.ward}
+            onChange={(id) => dispatch({ type: "ward", ward: id })}
+            hint={state.guide?.id === "admit" && state.guide.step === 0 ? "emergency" : undefined}
+          />
+        </div>
+        <div className="flex items-center gap-3">
+          <Segmented
+            label="Shift"
+            options={shifts}
+            value={state.shift}
+            onChange={(id) => dispatch({ type: "shift", shift: id })}
+          />
+          <Button
+            variant="ghost"
+            size="sm"
+            className="ml-auto text-muted-foreground"
+            onClick={() => dispatch({ type: "reset" })}
+          >
+            <RotateCcw aria-hidden="true" /> Reset
+          </Button>
+        </div>
+      </div>
+
+      <div className="grid gap-5 bg-surface p-4 sm:p-5 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="min-w-0">
+          <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+            <Counter
+              label="Occupancy"
+              value={`${summary.occupancy}%`}
+              note={`${summary.patients} of ${summary.total} beds`}
+            />
+            <Counter label="Awaiting cleaning" value={String(summary.cleaning)} note="Beds being sanitized" />
+            <Counter label="Available" value={String(summary.available)} note="Ready for admission" />
+            <Counter label="Incoming" value={String(waiting.length)} note="Patients waiting for a bed" />
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <h3 className="text-base font-bold">{ward?.label} beds</h3>
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+              {statusOrder.map((s) => (
+                <li key={s} className="flex items-center gap-1.5">
+                  <span className={cn("size-2 rounded-full", dotTone[s])} aria-hidden="true" />
+                  {statusLabel[s]}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {state.beds
+              .filter((b) => b.ward === state.ward)
+              .map((b) => (
+                <BedTile
+                  key={b.id}
+                  bed={b}
+                  selected={b.id === state.selected}
+                  changed={b.id === state.last?.bedId}
+                  hinted={target?.ward === b.ward && target.status === b.status}
+                  onSelect={() => dispatch({ type: "select", bedId: b.id })}
+                />
+              ))}
+          </div>
+
+          <div className="mt-5 grid gap-3 rounded-xl border border-border bg-card p-4 text-sm sm:grid-cols-3">
+            <div className="flex items-start gap-2.5">
+              <Users className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+              <div>
+                <p className="text-xs text-muted-foreground">
+                  {shift?.label} shift · {shift?.hours}
+                </p>
+                <p className="font-semibold">
+                  {roster.nurses} nurses ·{" "}
+                  {summary.patients
+                    ? `1 to ${(summary.patients / roster.nurses).toFixed(1).replace(/\.0$/, "")} patients`
+                    : "no patients"}
+                </p>
+              </div>
+            </div>
+            <div className="flex items-start gap-2.5">
+              <UserRound className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+              <div>
+                <p className="text-xs text-muted-foreground">Charge nurse</p>
+                <p className="font-semibold">{roster.chargeNurse}</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-2.5">
+              <Stethoscope className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+              <div>
+                <p className="text-xs text-muted-foreground">Consultant on call</p>
+                <p className="font-semibold">{roster.consultant}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-4">
+          <div className="rounded-xl border border-border bg-card p-4">
+            {bed && action ? (
+              <>
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-base font-bold">Bed {bed.id}</h3>
+                  <span className="flex items-center gap-1.5 text-xs font-semibold">
+                    <span className={cn("size-2 rounded-full", dotTone[bed.status])} aria-hidden="true" />
+                    {statusLabel[bed.status]}
+                  </span>
+                </div>
+                <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-sm">
+                  <dt className="text-muted-foreground">Patient</dt>
+                  <dd className="truncate font-medium">{bed.patient ?? "None"}</dd>
+                  <dt className="text-muted-foreground">Doctor</dt>
+                  <dd className="truncate font-medium">{bed.doctor ?? "Not assigned"}</dd>
+                  <dt className="text-muted-foreground">Admitted</dt>
+                  <dd className="truncate font-medium">{bed.admitted ?? "Not applicable"}</dd>
+                </dl>
+                <ol className="mt-4 flex gap-1" aria-label="Bed status steps">
+                  {statusOrder.map((s) => (
+                    <li
+                      key={s}
+                      aria-current={s === bed.status ? "step" : undefined}
+                      className={cn(
+                        "flex-1 border-t-2 pt-1.5 text-[0.6875rem] font-medium",
+                        s === bed.status ? "border-primary text-primary-dark" : "border-border text-muted-foreground",
+                      )}
+                    >
+                      {statusLabel[s]}
+                    </li>
+                  ))}
+                </ol>
+                <Button
+                  className={cn("mt-4 w-full", actionHinted && !blocked && "ring-2 ring-primary/40 ring-offset-2")}
+                  disabled={blocked}
+                  onClick={() => dispatch({ type: "advance", bedId: bed.id })}
+                >
+                  {blocked ? "No incoming patients" : action.label}
+                  {blocked ? null : <ArrowRight aria-hidden="true" />}
+                </Button>
+                {bed.status === "available" && waiting[0] ? (
+                  <p className="mt-2 text-xs text-muted-foreground">
+                    Next: {waiting[0].name}, from {waiting[0].from}.
+                  </p>
+                ) : null}
+              </>
+            ) : (
+              <div className="flex flex-col items-center py-6 text-center">
+                <BedDouble className="size-6 text-primary" aria-hidden="true" />
+                <p className="mt-3 text-sm font-semibold">Select a bed</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Pick any bed to see who is in it and move it to its next step.
+                </p>
+              </div>
+            )}
+          </div>
+
+          <p role="status" className="min-h-5 px-1 text-xs text-muted-foreground">
+            {state.last
+              ? `Bed ${state.last.bedId}: ${statusLabel[state.last.from]} to ${statusLabel[state.last.to]}.`
+              : ""}
+          </p>
+
+          <div className="rounded-xl border border-border bg-card p-4">
+            {guide && state.guide ? (
+              <>
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-base font-bold">{guide.title}</h3>
+                  <button
+                    type="button"
+                    aria-label="Close walkthrough"
+                    onClick={() => dispatch({ type: "endGuide" })}
+                    className={cn("-m-1.5 rounded-md p-1.5 text-muted-foreground hover:text-foreground", focusRing)}
+                  >
+                    <X className="size-4" aria-hidden="true" />
+                  </button>
+                </div>
+                <p className="mt-1 text-sm text-muted-foreground">{guide.summary}</p>
+                <ol className="mt-4 flex flex-col gap-2.5">
+                  {guide.steps.map((step, i) => {
+                    const done = i < (state.guide?.step ?? 0);
+                    const current = i === state.guide?.step;
+                    return (
+                      <li
+                        key={step.label}
+                        aria-current={current ? "step" : undefined}
+                        className={cn(
+                          "flex items-center gap-2.5 text-sm",
+                          current ? "font-semibold" : "text-muted-foreground",
+                        )}
+                      >
+                        <span
+                          className={cn(
+                            "flex size-5 shrink-0 items-center justify-center rounded-full border text-[0.6875rem] font-semibold",
+                            done && "border-primary bg-primary text-primary-foreground",
+                            current && "border-primary text-primary-dark",
+                          )}
+                        >
+                          {done ? <Check className="size-3" aria-label="Done" /> : i + 1}
+                        </span>
+                        {step.label}
+                      </li>
+                    );
+                  })}
+                </ol>
+                {guideDone ? (
+                  <p className="mt-4 rounded-lg bg-accent px-3 py-2 text-sm font-medium text-primary-dark">
+                    Done. The counters above updated as you worked.
+                  </p>
+                ) : null}
+              </>
+            ) : (
+              <>
+                <h3 className="flex items-center gap-2 text-base font-bold">
+                  <Sparkles className="size-4 text-primary" aria-hidden="true" /> Try a workflow
+                </h3>
+                <p className="mt-1 text-sm text-muted-foreground">Three clicks, start to finish.</p>
+                <div className="mt-3 flex flex-col gap-2">
+                  {(Object.keys(guides) as GuideId[]).map((id) => (
+                    <Button
+                      key={id}
+                      variant="outline"
+                      className="h-auto min-h-10 justify-between py-2 text-left whitespace-normal"
+                      onClick={() => dispatch({ type: "guide", id })}
+                    >
+                      {guides[id].title}
+                      <ArrowRight aria-hidden="true" />
+                    </Button>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
