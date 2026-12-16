@@ -8,7 +8,7 @@ export function PositioningSection() {
       <Reveal>
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
           <SectionHeading title="Technology that brings healthcare together." />
-          <p className="max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground lg:pt-2">
+          <p className="type-lead max-w-xl text-muted-foreground lg:pt-2">
             Hospitals run on many moving parts: registration desks, consulting rooms, departments,
             and billing counters, each with its own way of working. Wardline's mission is to
             simplify these workflows by connecting them, so information moves with the patient and
@@ -28,7 +28,7 @@ export function PositioningSection() {
               }
             >
               <Icon className="size-5 text-primary" aria-hidden="true" />
-              <dt className="mt-4 font-display text-xl font-bold">{title}</dt>
+              <dt className="type-card mt-4">{title}</dt>
               <dd className="mt-2 leading-relaxed text-muted-foreground">{body}</dd>
             </div>
           ))}

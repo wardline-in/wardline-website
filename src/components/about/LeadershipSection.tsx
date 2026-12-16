@@ -36,24 +36,20 @@ export function LeadershipSection() {
         <div>
           <RevealItem>
             <Eyebrow className="mb-4">Leadership</Eyebrow>
-            <h2 className="text-3xl leading-[1.12] font-bold text-balance sm:text-4xl lg:text-[2.75rem]">
-              {founder.name}
-            </h2>
+            <h2 className="type-h2">{founder.name}</h2>
             <p className="mt-3 font-display text-lg font-semibold text-primary-dark">
               {founder.designation}
             </p>
           </RevealItem>
 
-          <RevealItem className="mt-8 flex max-w-xl flex-col gap-5 text-lg leading-relaxed text-muted-foreground">
+          <RevealItem className="type-lead mt-8 flex max-w-xl flex-col gap-5 text-muted-foreground">
             {founder.intro.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </RevealItem>
 
           <RevealItem className="mt-10 border-t border-border pt-8">
-            <h3 className="font-sans text-xs font-semibold tracking-[0.14em] text-foreground uppercase">
-              Wardline online
-            </h3>
+            <h3 className="type-eyebrow text-foreground">Wardline online</h3>
             <div className="mt-4 flex flex-wrap gap-x-8 gap-y-3">
               <a
                 href={contactDetails.website.href}

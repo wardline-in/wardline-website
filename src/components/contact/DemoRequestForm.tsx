@@ -115,9 +115,7 @@ export function DemoRequestForm() {
         className="animate-fade-swap rounded-[1.25rem] border border-border bg-card p-8 shadow-card sm:p-10"
       >
         <CheckCircle2 className="size-10 text-primary" aria-hidden="true" />
-        <h2 className="mt-6 text-2xl font-bold">
-          Thanks, {submitted.fullName}. Your details look good.
-        </h2>
+        <h2 className="type-h3 mt-6">Thanks, {submitted.fullName}. Your details look good.</h2>
         <p className="mt-3 leading-relaxed text-muted-foreground">
           Your demo request for {submitted.organization} passed all checks.
         </p>
@@ -150,7 +148,7 @@ export function DemoRequestForm() {
       onSubmit={onSubmit}
       className="rounded-[1.25rem] border border-border bg-card p-6 shadow-card sm:p-10"
     >
-      <h2 className="text-2xl font-bold">Request a demo</h2>
+      <h2 className="type-h3">Request a demo</h2>
       <p className="mt-2 text-muted-foreground">All fields are required unless marked optional.</p>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2">

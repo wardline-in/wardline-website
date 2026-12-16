@@ -32,10 +32,8 @@ function AboutPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           <Reveal>
             <article className="flex h-full flex-col rounded-[1.25rem] bg-ink p-8 text-ink-foreground sm:p-12">
-              <p className="text-xs font-semibold tracking-[0.16em] text-aqua uppercase">
-                Our mission
-              </p>
-              <h2 className="mt-6 text-2xl leading-snug font-bold text-balance sm:text-[2rem]">
+              <p className="type-eyebrow text-aqua">Our mission</p>
+              <h2 className="type-h3 mt-6">
                 Make healthcare operations simpler, more connected, and more accessible.
               </h2>
             </article>
@@ -43,7 +41,7 @@ function AboutPage() {
           <Reveal delay={100}>
             <article className="flex h-full flex-col rounded-[1.25rem] border border-border bg-surface p-8 sm:p-12">
               <Eyebrow>Our vision</Eyebrow>
-              <h2 className="mt-6 text-2xl leading-snug font-bold text-balance sm:text-[2rem]">
+              <h2 className="type-h3 mt-6">
                 Build technology that helps healthcare organizations operate with greater clarity
                 and efficiency.
               </h2>
@@ -53,7 +51,7 @@ function AboutPage() {
 
         <Reveal className="mt-20 grid gap-8 lg:mt-28 lg:grid-cols-2 lg:gap-16">
           <SectionHeading title="What we work on." />
-          <div className="flex max-w-xl flex-col gap-5 text-lg leading-relaxed text-muted-foreground">
+          <div className="type-lead flex max-w-xl flex-col gap-5 text-muted-foreground">
             <p>
               Wardline is the company and technology brand behind a platform for healthcare
               operations: patient management, appointments, clinical workflows, billing,
@@ -85,7 +83,7 @@ function AboutPage() {
                   0{i + 1}
                 </span>
                 <div>
-                  <h3 className="text-xl font-bold">{title}</h3>
+                  <h3 className="type-card">{title}</h3>
                   <p className="mt-2 leading-relaxed text-muted-foreground">{body}</p>
                 </div>
               </Reveal>

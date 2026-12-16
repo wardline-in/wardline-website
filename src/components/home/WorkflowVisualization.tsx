@@ -79,7 +79,7 @@ export function WorkflowDiagram() {
                   on ? "opacity-100" : "opacity-60",
                 )}
               >
-                <h3 className="font-display text-base font-bold">{title}</h3>
+                <h3 className="type-label">{title}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{body}</p>
               </div>
             </li>

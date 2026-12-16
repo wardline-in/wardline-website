@@ -23,7 +23,7 @@ export function SolutionsGrid() {
           <RevealItem key={id} className="bg-card">
             <article className="group relative flex h-full flex-col p-7 transition-colors duration-300 hover:bg-surface sm:p-8">
               <Icon className="size-6 text-primary" aria-hidden="true" />
-              <h3 className="mt-6 text-xl font-bold">{audience}</h3>
+              <h3 className="type-card mt-6">{audience}</h3>
               <PointList points={points} className="mt-5 mb-8" />
               <Link
                 to="/solutions"

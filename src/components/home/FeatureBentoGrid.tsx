@@ -67,7 +67,7 @@ function FeatureCard({ module, index }: { module: PlatformModule; index: number 
             <span className="flex size-11 items-center justify-center rounded-xl bg-accent text-primary-dark transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground motion-reduce:transition-none">
               <Icon className="size-5" aria-hidden="true" />
             </span>
-            <h3 className="mt-5 text-xl font-bold">
+            <h3 className="type-card mt-5">
               <Link
                 to="/platform"
                 hash={id}

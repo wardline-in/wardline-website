@@ -24,9 +24,7 @@ function Soon({ children }: { children: string }) {
 function Column({ title, id, children }: { title: string; id?: string; children: ReactNode }) {
   return (
     <div id={id}>
-      <h2 className="font-sans text-xs font-semibold tracking-[0.14em] text-ink-foreground uppercase">
-        {title}
-      </h2>
+      <h2 className="type-eyebrow text-ink-foreground">{title}</h2>
       <ul className="mt-4 flex flex-col gap-3">{children}</ul>
     </div>
   );

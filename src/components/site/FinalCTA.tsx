@@ -42,12 +42,12 @@ export function FinalCTA({
             />
             <Reveal stagger delay={120} className="relative mx-auto max-w-2xl">
               <RevealItem>
-                <h2 className="text-3xl leading-[1.12] font-bold text-balance text-ink-foreground sm:text-4xl lg:text-[2.75rem]">
+                <h2 className="type-h2 text-ink-foreground">
                   <TextReveal text={title} />
                 </h2>
               </RevealItem>
               <RevealItem>
-                <p className="mt-5 text-lg leading-relaxed text-ink-foreground/75">{body}</p>
+                <p className="type-lead mt-5 text-ink-foreground/75">{body}</p>
               </RevealItem>
               <RevealItem>
                 <CTAButtons lead="demo" inverse className="mt-9 justify-center" />

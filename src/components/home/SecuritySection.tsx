@@ -21,7 +21,7 @@ export function SecuritySection() {
                   <Icon className="size-5" aria-hidden="true" />
                 </span>
                 <div>
-                  <h3 className="font-display text-base font-bold">{title}</h3>
+                  <h3 className="type-label">{title}</h3>
                   <p className="mt-1 text-[0.9375rem] leading-relaxed text-muted-foreground">
                     {body}
                   </p>

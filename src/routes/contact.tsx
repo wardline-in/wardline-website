@@ -43,10 +43,8 @@ function ContactPage() {
         <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <div>
             <Eyebrow className="mb-5">Contact</Eyebrow>
-            <h1 className="text-4xl leading-[1.08] font-extrabold text-balance sm:text-5xl">
-              Book a demo of Wardline.
-            </h1>
-            <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
+            <h1 className="type-title">Book a demo of Wardline.</h1>
+            <p className="type-lead mt-6 text-muted-foreground">
               Discover how Wardline can help bring your healthcare workflows together. Fill in the
               form and tell us a little about your organization.
             </p>
@@ -57,14 +55,14 @@ function ContactPage() {
                     <Icon className="size-5" aria-hidden="true" />
                   </span>
                   <div>
-                    <h2 className="font-display text-base font-bold">{title}</h2>
+                    <h2 className="type-label">{title}</h2>
                     <p className="mt-1 leading-relaxed text-muted-foreground">{body}</p>
                   </div>
                 </li>
               ))}
             </ul>
             <div className="mt-8 border-t border-border pt-8">
-              <h2 className="font-display text-base font-bold">Reach Wardline directly</h2>
+              <h2 className="type-label">Reach Wardline directly</h2>
               <ul className="mt-4 flex flex-col gap-3">
                 <li>
                   <a

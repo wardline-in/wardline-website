@@ -24,8 +24,8 @@ export function ModuleStory({ module, index }: { module: PlatformModule; index: 
           <Eyebrow className="mt-6">
             Module {index + 1} of {modules.length}
           </Eyebrow>
-          <h3 className="mt-3 text-2xl leading-tight font-bold sm:text-3xl">{title}</h3>
-          <p className="mt-3 text-lg leading-relaxed text-foreground/80">{summary}</p>
+          <h3 className="type-h3 mt-3">{title}</h3>
+          <p className="type-lead mt-4 text-foreground/80">{summary}</p>
           <p className="mt-4 leading-relaxed text-muted-foreground">{detail}</p>
           <PointList points={points} className="mt-6" />
         </Reveal>

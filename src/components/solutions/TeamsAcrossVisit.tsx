@@ -36,9 +36,7 @@ export function TeamsAcrossVisit() {
                 <Icon className="size-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="text-xs font-semibold tracking-[0.14em] text-primary-dark uppercase">
-                  Cross-workflow oversight
-                </p>
+                <p className="type-eyebrow text-primary-dark">Cross-workflow oversight</p>
                 <a
                   href={`#${id}`}
                   className="rounded-sm font-display text-lg font-bold transition-colors hover:text-primary-dark focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"

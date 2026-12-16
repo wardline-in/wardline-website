@@ -96,9 +96,7 @@ function MobileGroup({
 }) {
   return (
     <div>
-      <p className="px-3 text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-        {title}
-      </p>
+      <p className="type-eyebrow px-3 text-muted-foreground">{title}</p>
       <ul className="mt-2 flex flex-col">
         {items.map((item) => (
           <li key={item.label}>
@@ -216,9 +214,7 @@ export function Navbar() {
                   onNavigate={close}
                 />
                 <div>
-                  <p className="px-3 text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-                    Company
-                  </p>
+                  <p className="type-eyebrow px-3 text-muted-foreground">Company</p>
                   <ul className="mt-2 flex flex-col">
                     <li>
                       <Link

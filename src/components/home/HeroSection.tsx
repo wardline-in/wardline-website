@@ -15,10 +15,10 @@ export function HeroSection() {
         <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
           <div>
             <Eyebrow className="animate-rise-in mb-5">Healthcare technology, reimagined</Eyebrow>
-            <h1 className="text-[2.5rem] leading-[1.06] font-extrabold text-balance sm:text-5xl xl:text-[3.75rem]">
+            <h1 className="type-display">
               <TextReveal text="Healthcare operations, brought together." />
             </h1>
-            <p className="animate-rise-in mt-6 max-w-xl text-lg [animation-delay:160ms] leading-relaxed text-pretty text-muted-foreground sm:text-xl">
+            <p className="type-lead animate-rise-in mt-6 max-w-xl text-muted-foreground [animation-delay:160ms]">
               Manage hospital workflows, clinical operations, and patient experiences through one
               connected healthcare platform.
             </p>

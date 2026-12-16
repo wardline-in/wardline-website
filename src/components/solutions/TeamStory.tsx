@@ -26,12 +26,10 @@ export function TeamStory({ solution, index }: { solution: Solution; index: numb
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
           <Reveal className={cn("lg:col-span-5", flipped && "lg:order-2")}>
             <Eyebrow className="mb-4">{audience}</Eyebrow>
-            <h2 className="text-3xl leading-[1.12] font-bold text-balance sm:text-4xl">
-              {heading}
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{intro}</p>
+            <h2 className="type-h2">{heading}</h2>
+            <p className="type-lead mt-5 text-muted-foreground">{intro}</p>
 
-            <p className="mt-10 text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+            <p className="type-eyebrow mt-10 text-muted-foreground">
               Choose a problem to see the screen that answers it
             </p>
             <ul className="mt-4 flex flex-col gap-2">

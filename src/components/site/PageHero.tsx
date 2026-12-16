@@ -20,12 +20,10 @@ export function PageHero({
       <Container>
         <div className="max-w-3xl">
           <Eyebrow className="mb-5">{eyebrow}</Eyebrow>
-          <h1 className="text-4xl leading-[1.08] font-extrabold text-balance sm:text-5xl lg:text-[3.5rem]">
+          <h1 className="type-title">
             <TextReveal text={title} />
           </h1>
-          <p className="animate-rise-in mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl">
-            {lead}
-          </p>
+          <p className="type-lead animate-rise-in mt-6 max-w-2xl text-muted-foreground">{lead}</p>
           {children ? (
             <div className="animate-rise-in mt-9 [animation-delay:120ms]">{children}</div>
           ) : null}
