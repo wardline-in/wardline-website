@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 
 const facetIcon = "size-4 shrink-0 text-primary-dark";
 
-/** One module: what it does beside its live preview, then the problem, its place in a visit, and who gains. */
+/** One module: what it does beside its preview, then the problem, its place in a visit, and who gains. */
 export function ModuleStory({ module, index }: { module: PlatformModule; index: number }) {
   const { id, title, summary, detail, points, problem, fits, value, steps, icon: Icon } = module;
   const flipped = index % 2 === 1;

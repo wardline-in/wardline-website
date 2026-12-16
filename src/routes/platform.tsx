@@ -46,7 +46,7 @@ function PlatformPage() {
               className="mt-8"
               points={[
                 "One patient record shared by every team",
-                "A live overview of the day's activity",
+                "One overview of the day's recorded activity",
                 "Modules that hand off to each other",
               ]}
             />

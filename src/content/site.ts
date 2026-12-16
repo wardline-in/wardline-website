@@ -75,15 +75,15 @@ export const modules: PlatformModule[] = [
   {
     id: "appointments",
     title: "Appointment Management",
-    summary: "Schedules, availability, and queues in a single view.",
-    points: ["Appointment scheduling", "Doctor availability", "Queue management"],
+    summary: "Schedules, doctor timetables, and queues in a single view.",
+    points: ["Appointment scheduling", "Doctor schedules", "Queue management"],
     detail:
-      "Book against real doctor availability, manage walk-ins alongside scheduled visits, and keep the waiting queue visible to the front desk and the consulting room.",
+      "Schedule appointments against each doctor's recorded timetable, manage walk-ins alongside scheduled visits, and keep the waiting queue visible to the front desk and the consulting room.",
     problem:
-      "Bookings are made without sight of who is actually available, and the waiting queue lives in someone's head.",
+      "Bookings are made without sight of each doctor's schedule, and the waiting queue lives in someone's head.",
     fits: "Follows registration and decides when, and with whom, the consultation happens.",
     value:
-      "Reception books into slots that exist, doctors see their day, and the queue is visible to everyone who needs it.",
+      "Reception books into scheduled slots, doctors see their day, and the queue is visible to everyone who needs it.",
     steps: [1],
     icon: CalendarClock,
   },
@@ -140,7 +140,7 @@ export const modules: PlatformModule[] = [
     detail:
       "Because every workflow runs on the same platform, reporting draws on one consistent set of data: visits, departments, billing, and trends over time.",
     problem: "Reports are compiled by hand from several places, so they arrive late and disagree.",
-    fits: "The last step of every visit: each earlier stage feeds the same reporting data.",
+    fits: "Across the workflow: activity from each stage contributes to operational reporting.",
     value:
       "Management reads visits, department activity, and collections from one consistent source.",
     steps: [5],
@@ -162,6 +162,8 @@ export type Solution = {
   steps: number[];
   /** One line on the team's place in a visit. */
   role: string;
+  /** Whether the team supervises the steps it is marked on or carries them out. */
+  involvement: "oversight" | "operational";
   icon: LucideIcon;
 };
 
@@ -182,7 +184,7 @@ export const solutions: Solution[] = [
       },
       {
         title: "Coordination that depends on phone calls",
-        body: "Departments work from shared, current information, so handoffs do not rely on chasing updates.",
+        body: "Departments work from shared information, so handoffs do not rely on chasing updates.",
         screen: "departments",
       },
       {
@@ -193,6 +195,7 @@ export const solutions: Solution[] = [
     ],
     steps: [0, 1, 2, 3, 4, 5],
     role: "Oversees every step of the visit and reads the reporting that comes out of it.",
+    involvement: "oversight",
     icon: Building2,
   },
   {
@@ -221,6 +224,7 @@ export const solutions: Solution[] = [
     ],
     steps: [2, 3],
     role: "Sees the patient, records the encounter, and hands the visit on.",
+    involvement: "operational",
     icon: Stethoscope,
   },
   {
@@ -237,18 +241,19 @@ export const solutions: Solution[] = [
         screen: "patients",
       },
       {
-        title: "Booking without seeing availability",
-        body: "Schedules show each doctor's availability, so appointments are booked into slots that exist.",
+        title: "Booking without seeing the schedule",
+        body: "Schedules show each doctor's recorded slots, so appointments are booked into the timetable.",
         screen: "appointments",
       },
       {
         title: "Crowded, unpredictable waiting areas",
-        body: "A live queue shows who has arrived, who is with a doctor, and who is next.",
+        body: "The queue view lists who has arrived, who is with a doctor, and who is next, as recorded at the desk.",
         screen: "appointments",
       },
     ],
     steps: [0, 1],
     role: "Opens the visit: finds or creates the patient record and books the appointment.",
+    involvement: "operational",
     icon: ConciergeBell,
   },
   {
@@ -277,6 +282,7 @@ export const solutions: Solution[] = [
     ],
     steps: [4, 5],
     role: "Closes the visit: bills what was recorded and accounts for what was paid.",
+    involvement: "operational",
     icon: Wallet,
   },
 ];
@@ -289,7 +295,7 @@ export const workflowSteps: { title: string; body: string; icon: LucideIcon }[] 
   },
   {
     title: "Appointment",
-    body: "A visit is booked with an available doctor.",
+    body: "A visit is scheduled with a doctor.",
     icon: CalendarClock,
   },
   { title: "Consultation", body: "The clinician sees the patient and history.", icon: Stethoscope },
