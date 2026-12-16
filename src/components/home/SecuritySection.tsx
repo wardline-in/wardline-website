@@ -1,6 +1,8 @@
+import { Render3D } from "@/components/site/Render3D";
 import { Reveal } from "@/components/site/Reveal";
 import { Section, SectionHeading } from "@/components/site/Section";
 import { securityPoints } from "@/content/site";
+import { visuals } from "@/content/visuals";
 
 export function SecuritySection() {
   return (
@@ -11,6 +13,12 @@ export function SecuritySection() {
             eyebrow="Security and reliability"
             title="Built with healthcare operations in mind."
             lead="Healthcare information is sensitive and healthcare work is continuous. Wardline is designed with both in view, from who can see a record to how the platform behaves through a working day."
+          />
+          <Render3D
+            visual={visuals.abstractShield}
+            sizes="224px"
+            decorative
+            className="motion-float mt-10 hidden w-56 lg:block"
           />
         </Reveal>
         <Reveal delay={100}>

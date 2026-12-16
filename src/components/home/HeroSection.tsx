@@ -4,8 +4,11 @@ import { PreviewFrame } from "@/components/dashboard/kit";
 import { DoctorsPanel, QueuePanel } from "@/components/dashboard/panels";
 import { ScreenPreview } from "@/components/dashboard/ScreenPreview";
 import { CTAButtons } from "@/components/site/CTAButtons";
+import { Parallax } from "@/components/site/Parallax";
+import { Render3D } from "@/components/site/Render3D";
 import { Container, Eyebrow } from "@/components/site/Section";
 import { TextReveal } from "@/components/site/TextReveal";
+import { visuals } from "@/content/visuals";
 
 export function HeroSection() {
   return (
@@ -53,7 +56,26 @@ export function HeroSection() {
               aria-hidden="true"
               className="ambient-glow-reverse absolute -bottom-12 left-[6%] size-48 rounded-full bg-primary/15 blur-3xl sm:size-64"
             />
+            {/* Depth: one object behind the dashboard, two in front. Wide screens only. */}
+            <Parallax
+              depth={0.5}
+              className="animate-rise-in pointer-events-none absolute -top-16 -left-14 hidden w-24 lg:block xl:w-28 [animation-delay:420ms]"
+            >
+              <Render3D visual={visuals.floatCross} sizes="112px" decorative eager />
+            </Parallax>
             <ScreenPreview screen="overview" className="relative" />
+            <Parallax
+              depth={1}
+              className="animate-rise-in pointer-events-none absolute -top-12 right-[24%] hidden w-16 lg:block xl:w-20 [animation-delay:600ms]"
+            >
+              <Render3D visual={visuals.floatCalendar} sizes="80px" decorative eager />
+            </Parallax>
+            <Parallax
+              depth={0.8}
+              className="animate-rise-in pointer-events-none absolute right-[9%] -bottom-12 hidden w-16 lg:block xl:w-20 [animation-delay:740ms]"
+            >
+              <Render3D visual={visuals.floatPulse} sizes="80px" decorative eager />
+            </Parallax>
 
             {/* Outer wrapper: one-off entrance. Inner frame: the endless float. */}
             <div className="animate-rise-in absolute -bottom-10 -left-4 hidden w-[38%] [animation-delay:520ms] sm:block lg:-left-10">

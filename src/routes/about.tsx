@@ -3,9 +3,11 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LeadershipSection } from "@/components/about/LeadershipSection";
 import { FinalCTA } from "@/components/site/FinalCTA";
 import { PageHero } from "@/components/site/PageHero";
+import { Render3D } from "@/components/site/Render3D";
 import { Reveal } from "@/components/site/Reveal";
 import { Eyebrow, Section, SectionHeading } from "@/components/site/Section";
 import { values } from "@/content/site";
+import { visuals } from "@/content/visuals";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/about")({
@@ -29,6 +31,15 @@ function AboutPage() {
         eyebrow="About Wardline"
         title="A healthcare technology company focused on simpler operations."
         lead="Wardline builds connected software for hospitals and healthcare organizations. We believe the work behind patient care runs better when the systems supporting it work together."
+        visual={
+          <Render3D
+            visual={visuals.abstractCluster}
+            sizes="320px"
+            decorative
+            eager
+            className="motion-float mx-auto hidden w-80 lg:block"
+          />
+        }
       />
 
       <Section>
@@ -53,7 +64,15 @@ function AboutPage() {
         </div>
 
         <Reveal className="mt-20 grid gap-8 lg:mt-28 lg:grid-cols-2 lg:gap-16">
-          <SectionHeading title="What we work on." />
+          <div>
+            <SectionHeading title="What we work on." />
+            <Render3D
+              visual={visuals.featDepartments}
+              sizes="160px"
+              decorative
+              className="mt-8 hidden w-40 lg:block"
+            />
+          </div>
           <div className="type-lead flex max-w-xl flex-col gap-5 text-muted-foreground">
             <p>
               Wardline is the company and technology brand behind a platform for healthcare

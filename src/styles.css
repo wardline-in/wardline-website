@@ -464,6 +464,18 @@
   .contour-drift-reverse {
     animation: contour-drift 18s ease-in-out -5s infinite alternate-reverse;
   }
+
+  /* 3D renders lean slightly when their card (a `group`) or the render itself is hovered. */
+  .render-tilt {
+    transition: transform var(--dur-standard) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .group:hover .render-tilt,
+    .render-tilt:hover {
+      transform: perspective(600px) rotateX(6deg) rotateY(-8deg) translateY(-3px);
+    }
+  }
 }
 
 /*

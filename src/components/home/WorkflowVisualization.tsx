@@ -1,9 +1,11 @@
 import { Link2 } from "lucide-react";
 import { useRef } from "react";
 
+import { Render3D } from "@/components/site/Render3D";
 import { Reveal } from "@/components/site/Reveal";
 import { Section, SectionHeading } from "@/components/site/Section";
 import { workflowSteps } from "@/content/site";
+import { stepVisuals } from "@/content/visuals";
 import { cn } from "@/lib/utils";
 
 import { useWorkflowProgress } from "./use-workflow-progress";
@@ -27,6 +29,7 @@ export function WorkflowDiagram() {
           const last = i === total - 1;
           const on = i < reached;
           const current = on && i === reached - 1 && reached < total;
+          const render = stepVisuals[i];
           return (
             <li
               key={title}
@@ -37,7 +40,7 @@ export function WorkflowDiagram() {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute top-14 bottom-0 left-7 w-px overflow-hidden bg-border sm:top-7 sm:bottom-auto sm:left-[calc(50%+2.25rem)] sm:h-px sm:w-[calc(100%-4.5rem)]",
+                    "absolute top-20 bottom-0 left-10 w-px overflow-hidden bg-border sm:top-12 sm:bottom-auto sm:left-[calc(50%+3.25rem)] sm:h-px sm:w-[calc(100%-6.5rem)]",
                     i === 2 && "sm:max-lg:hidden",
                   )}
                 >
@@ -51,18 +54,27 @@ export function WorkflowDiagram() {
               ) : null}
               <span
                 className={cn(
-                  "relative flex size-14 shrink-0 items-center justify-center rounded-2xl border bg-card shadow-card transition-[color,border-color,box-shadow]",
-                  ease,
-                  on
-                    ? "border-primary/40 text-primary-dark"
-                    : "border-border text-muted-foreground",
-                  current && "ring-4 ring-primary/15",
+                  "group relative flex size-20 shrink-0 items-center justify-center text-muted-foreground sm:size-24",
                 )}
               >
-                <Icon className="size-6" aria-hidden="true" />
+                {render ? (
+                  <Render3D
+                    visual={render}
+                    sizes="96px"
+                    decorative
+                    className={cn(
+                      "render-tilt w-full transition-[opacity,filter,scale]",
+                      ease,
+                      on ? "opacity-100" : "opacity-45 grayscale",
+                      current && "scale-110",
+                    )}
+                  />
+                ) : (
+                  <Icon className="size-6" aria-hidden="true" />
+                )}
                 <span
                   className={cn(
-                    "absolute -top-2 -right-2 flex size-5 items-center justify-center rounded-full text-[0.6875rem] font-bold transition-colors",
+                    "absolute top-0 right-0 flex size-5 items-center justify-center rounded-full text-[0.6875rem] font-bold transition-colors",
                     ease,
                     on
                       ? "bg-primary text-primary-foreground"

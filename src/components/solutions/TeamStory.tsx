@@ -2,9 +2,11 @@ import { motion } from "motion/react";
 import { useState } from "react";
 
 import { ScreenPreview } from "@/components/dashboard/ScreenPreview";
+import { Render3D } from "@/components/site/Render3D";
 import { Reveal } from "@/components/site/Reveal";
 import { Container, Eyebrow } from "@/components/site/Section";
 import type { Solution } from "@/content/site";
+import { teamVisuals } from "@/content/visuals";
 import { swapPreviewVariants } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -25,6 +27,11 @@ export function TeamStory({ solution, index }: { solution: Solution; index: numb
       <Container>
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-14">
           <Reveal className={cn("lg:col-span-5", flipped && "lg:order-2")}>
+            <Render3D
+              visual={teamVisuals[id]}
+              sizes="144px"
+              className="render-tilt mb-6 -ml-2 w-32 sm:w-36"
+            />
             <Eyebrow className="mb-4">{audience}</Eyebrow>
             <h2 className="type-h2">{heading}</h2>
             <p className="type-lead mt-5 text-muted-foreground">{intro}</p>

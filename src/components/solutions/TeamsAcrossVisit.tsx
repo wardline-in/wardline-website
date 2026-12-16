@@ -1,9 +1,11 @@
 import { ArrowRight } from "lucide-react";
 import { Fragment } from "react";
 
+import { Render3D } from "@/components/site/Render3D";
 import { Reveal } from "@/components/site/Reveal";
 import { Section, SectionHeading } from "@/components/site/Section";
 import { solutions, workflowSteps } from "@/content/site";
+import { teamVisuals } from "@/content/visuals";
 
 /**
  * A visit as a relay: each operational team owns a stage of consecutive steps and hands on to the
@@ -27,14 +29,17 @@ export function TeamsAcrossVisit() {
 
       <Reveal delay={100} className="mt-12">
         <div className="rounded-3xl border-2 border-dashed border-primary/30 bg-accent/40 p-4 sm:p-6">
-          {overseers.map(({ id, audience, icon: Icon }) => (
+          {overseers.map(({ id, audience }) => (
             <div
               key={id}
               className="flex flex-wrap items-center gap-x-4 gap-y-2 px-1 pb-4 sm:px-2 sm:pb-6"
             >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-primary/30 bg-card text-primary-dark">
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
+              <Render3D
+                visual={teamVisuals[id]}
+                sizes="80px"
+                decorative
+                className="w-20 shrink-0"
+              />
               <div className="min-w-0">
                 <p className="type-eyebrow text-primary-dark">Cross-workflow oversight</p>
                 <a
@@ -51,7 +56,7 @@ export function TeamsAcrossVisit() {
           ))}
 
           <ol className="flex flex-col items-stretch gap-3 lg:flex-row">
-            {stages.map(({ id, audience, steps, icon: Icon }, n) => (
+            {stages.map(({ id, audience, steps }, n) => (
               <Fragment key={id}>
                 {n > 0 ? (
                   <li aria-hidden="true" className="flex items-center justify-center">
@@ -60,9 +65,12 @@ export function TeamsAcrossVisit() {
                 ) : null}
                 <li className="flex-1 rounded-2xl border border-border bg-card p-6 shadow-card transition-[transform,border-color] duration-(--dur-standard) ease-(--ease-out) hover:-translate-y-1 hover:border-primary/40 motion-reduce:transform-none motion-reduce:transition-none">
                   <div className="flex items-center gap-3">
-                    <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                      <Icon className="size-5" aria-hidden="true" />
-                    </span>
+                    <Render3D
+                      visual={teamVisuals[id]}
+                      sizes="72px"
+                      decorative
+                      className="-ml-1 w-[4.5rem] shrink-0"
+                    />
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-muted-foreground">
                         Operational responsibility

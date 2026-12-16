@@ -11,6 +11,10 @@ export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 export const GSAP_EASE = { out: "power3.out", inOut: "power2.inOut" } as const;
 export const STAGGER = 0.08;
 export const REVEAL_OFFSET = 16;
+/** Pixels a depth-1 `Parallax` layer travels while its section crosses the screen. */
+export const PARALLAX_DISTANCE = 56;
+/** Parallax runs only on wide screens, for visitors who accept motion. */
+export const PARALLAX_QUERY = "(min-width: 1024px) and (prefers-reduced-motion: no-preference)";
 
 const revealTransition: Transition = { duration: DURATION.reveal, ease: EASE_OUT };
 

@@ -7,9 +7,12 @@ import { ModuleStory } from "@/components/platform/ModuleStory";
 import { CTAButtons } from "@/components/site/CTAButtons";
 import { FinalCTA } from "@/components/site/FinalCTA";
 import { PageHero } from "@/components/site/PageHero";
+import { Parallax } from "@/components/site/Parallax";
+import { Render3D } from "@/components/site/Render3D";
 import { Reveal } from "@/components/site/Reveal";
 import { Container, PointList, Section, SectionHeading } from "@/components/site/Section";
 import { modules } from "@/content/site";
+import { visuals } from "@/content/visuals";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/platform")({
@@ -32,6 +35,16 @@ function PlatformPage() {
         eyebrow="Platform"
         title="One connected platform for healthcare operations."
         lead="Wardline brings the everyday work of a hospital into a single system, so patients, clinical teams, departments, and finance all work from the same information."
+        visual={
+          <Parallax depth={0.4} className="mx-auto w-full max-w-md lg:max-w-none">
+            <Render3D
+              visual={visuals.hospital}
+              sizes="(min-width: 1024px) 480px, (min-width: 480px) 448px, 90vw"
+              priority
+              className="w-full"
+            />
+          </Parallax>
+        }
       >
         <CTAButtons lead="demo" />
       </PageHero>

@@ -1,4 +1,7 @@
+import { visuals } from "@/content/visuals";
+
 import { CTAButtons } from "./CTAButtons";
+import { Render3D } from "./Render3D";
 import { Reveal, RevealItem } from "./Reveal";
 import { Container } from "./Section";
 import { TextReveal } from "./TextReveal";
@@ -39,6 +42,12 @@ export function FinalCTA({
             <div
               aria-hidden="true"
               className="ambient-glow pointer-events-none absolute -top-28 -right-20 size-72 rounded-full bg-primary/30 blur-3xl"
+            />
+            <Render3D
+              visual={visuals.abstractGlass}
+              sizes="256px"
+              decorative
+              className="pointer-events-none absolute -bottom-16 -left-12 hidden w-64 opacity-45 lg:block"
             />
             <Reveal stagger delay={120} className="relative mx-auto max-w-2xl">
               <RevealItem>

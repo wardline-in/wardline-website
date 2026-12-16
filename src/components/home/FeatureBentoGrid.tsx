@@ -4,11 +4,19 @@ import type { ReactNode } from "react";
 
 import { PreviewFrame, TrendChart, Panel } from "@/components/dashboard/kit";
 import { InvoicePanel, PatientListPanel, SchedulePanel } from "@/components/dashboard/panels";
+import { Render3D } from "@/components/site/Render3D";
 import { Reveal } from "@/components/site/Reveal";
 import { PointList, Section, SectionHeading } from "@/components/site/Section";
 import { visitsLastWeek, visitsThisWeek, weekdays } from "@/content/sample-data";
 import { modules, type ModuleId, type PlatformModule } from "@/content/site";
+import { visuals, type Visual } from "@/content/visuals";
 import { cn } from "@/lib/utils";
+
+/** Text-only cards that carry a small render instead of an interface preview. */
+const renders: Partial<Record<ModuleId, Visual>> = {
+  clinical: visuals.teamClinicians,
+  departments: visuals.featDepartments,
+};
 
 const previews: Partial<Record<ModuleId, { label: string; base: number; node: ReactNode }>> = {
   patients: {
@@ -55,13 +63,22 @@ const layout: Record<ModuleId, { cell: string; split: boolean }> = {
 function FeatureCard({ module, index }: { module: PlatformModule; index: number }) {
   const { id, title, summary, points, icon: Icon } = module;
   const preview = previews[id];
+  const render = renders[id];
   const { cell, split } = layout[id];
   // Billing keeps its preview for the wider tablet layout only; on desktop it is a compact text card.
   const previewClass = id === "billing" ? "lg:hidden" : "";
 
   return (
     <Reveal delay={(index % 3) * 80} className={cn("md:col-span-1", cell)}>
-      <article className="group flex h-full flex-col rounded-[1.25rem] border border-border bg-card p-6 shadow-card transition-[border-color,box-shadow,translate] duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-float motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8">
+      <article className="group relative flex h-full flex-col rounded-[1.25rem] border border-border bg-card p-6 shadow-card transition-[border-color,box-shadow,translate] duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-float motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8">
+        {render ? (
+          <Render3D
+            visual={render}
+            sizes="72px"
+            decorative
+            className="render-tilt pointer-events-none absolute top-3 right-5 w-[4.5rem]"
+          />
+        ) : null}
         <div className={cn("flex flex-1 flex-col gap-8", split && "lg:flex-row lg:items-center")}>
           <div className={cn(split && "lg:w-[42%] lg:shrink-0")}>
             <span className="flex size-11 items-center justify-center rounded-xl bg-accent text-primary-dark transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground motion-reduce:transition-none">

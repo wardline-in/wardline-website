@@ -2,9 +2,11 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { FinalCTA } from "@/components/site/FinalCTA";
 import { PageHero } from "@/components/site/PageHero";
+import { Render3D } from "@/components/site/Render3D";
 import { TeamStory } from "@/components/solutions/TeamStory";
 import { TeamsAcrossVisit } from "@/components/solutions/TeamsAcrossVisit";
 import { solutions } from "@/content/site";
+import { teamVisuals } from "@/content/visuals";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/solutions")({
@@ -27,6 +29,23 @@ function SolutionsPage() {
         eyebrow="Solutions"
         title="Built for the people who keep healthcare moving."
         lead="Different teams face different problems during the same patient visit. Wardline gives each of them a view built for their work, on one shared platform."
+        visual={
+          <div
+            aria-hidden="true"
+            className="hidden max-w-md grid-cols-2 gap-x-6 gap-y-2 justify-self-end lg:grid"
+          >
+            {solutions.map(({ id }, i) => (
+              <Render3D
+                key={id}
+                visual={teamVisuals[id]}
+                sizes="216px"
+                decorative
+                eager
+                className={i % 2 === 1 ? "mt-10 w-full" : "w-full"}
+              />
+            ))}
+          </div>
+        }
       >
         <nav aria-label="Solutions by team">
           <ul className="flex flex-wrap gap-2">
