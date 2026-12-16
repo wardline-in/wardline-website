@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Building2, LayoutDashboard, MessagesSquare } from "lucide-react";
+import { Building2, Globe, LayoutDashboard, Mail, MessagesSquare } from "lucide-react";
 
 import { DemoRequestForm } from "@/components/contact/DemoRequestForm";
 import { Container, Eyebrow } from "@/components/site/Section";
+import { SocialLinks } from "@/components/site/SocialLinks";
+import { contactDetails } from "@/content/site";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/contact")({
@@ -61,6 +63,33 @@ function ContactPage() {
                 </li>
               ))}
             </ul>
+            <div className="mt-8 border-t border-border pt-8">
+              <h2 className="font-display text-base font-bold">Reach Wardline directly</h2>
+              <ul className="mt-4 flex flex-col gap-3">
+                <li>
+                  <a
+                    href={`mailto:${contactDetails.email}`}
+                    className="inline-flex items-center gap-3 text-foreground underline-offset-4 transition-colors hover:text-primary-dark hover:underline"
+                  >
+                    <Mail className="size-4 shrink-0 text-primary-dark" aria-hidden="true" />
+                    <span className="break-all">{contactDetails.email}</span>
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={contactDetails.website.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3 text-foreground underline-offset-4 transition-colors hover:text-primary-dark hover:underline"
+                  >
+                    <Globe className="size-4 shrink-0 text-primary-dark" aria-hidden="true" />
+                    {contactDetails.website.label}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                </li>
+              </ul>
+              <SocialLinks className="mt-5" />
+            </div>
           </div>
           <DemoRequestForm />
         </div>

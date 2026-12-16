@@ -1,17 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { Linkedin, Twitter, Youtube, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { company, socialLinks } from "@/content/site";
+import { company, contactDetails } from "@/content/site";
 
 import { Logo } from "./Logo";
 import { Container } from "./Section";
-
-const socialIcons: Record<(typeof socialLinks)[number]["label"], LucideIcon> = {
-  LinkedIn: Linkedin,
-  X: Twitter,
-  YouTube: Youtube,
-};
+import { SocialLinks } from "./SocialLinks";
 
 const linkClass =
   "text-sm text-ink-foreground/70 transition-colors hover:text-ink-foreground focus-visible:outline-hidden focus-visible:underline";
@@ -48,36 +42,25 @@ export function Footer() {
             <p className="mt-5 text-sm leading-relaxed text-ink-foreground/70">
               {company.description}
             </p>
-            <ul className="mt-6 flex gap-2" aria-label="Social media">
-              {socialLinks.map(({ label, href }) => {
-                const Icon = socialIcons[label];
-                const box =
-                  "flex size-10 items-center justify-center rounded-lg border border-ink-foreground/15";
-                return (
-                  <li key={label}>
-                    {href ? (
-                      <a
-                        href={href}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`Wardline on ${label}`}
-                        className={`${box} text-ink-foreground/70 transition-colors hover:bg-ink-foreground/10 hover:text-ink-foreground`}
-                      >
-                        <Icon className="size-4" aria-hidden="true" />
-                      </a>
-                    ) : (
-                      <span
-                        title={`${label} link not set yet`}
-                        className={`${box} text-ink-foreground/40`}
-                      >
-                        <Icon className="size-4" aria-hidden="true" />
-                        <span className="sr-only">{label} (link not set yet)</span>
-                      </span>
-                    )}
-                  </li>
-                );
-              })}
+            <ul className="mt-6 flex flex-col gap-2">
+              <li>
+                <a href={`mailto:${contactDetails.email}`} className={linkClass}>
+                  {contactDetails.email}
+                </a>
+              </li>
+              <li>
+                <a
+                  href={contactDetails.website.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  {contactDetails.website.label}
+                  <span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
             </ul>
+            <SocialLinks tone="ink" className="mt-6" />
           </div>
 
           <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">

@@ -301,12 +301,33 @@ export const values: { title: string; body: string; icon: LucideIcon }[] = [
   },
 ];
 
-/**
- * Social profiles. Leave `href` empty until the real profile URL is known;
- * empty entries render as inactive placeholders.
- */
-export const socialLinks: { label: "LinkedIn" | "X" | "YouTube"; href: string }[] = [
-  { label: "LinkedIn", href: "" },
-  { label: "X", href: "" },
-  { label: "YouTube", href: "" },
+/** Official Wardline profiles, shown in the footer, on Contact and beside the leadership profile. */
+export type SocialLabel = "LinkedIn" | "Instagram" | "YouTube" | "X" | "Facebook";
+
+export const socialLinks: { label: SocialLabel; href: string }[] = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/ward-line/" },
+  { label: "Instagram", href: "https://www.instagram.com/wardline.in/" },
+  { label: "YouTube", href: "https://www.youtube.com/@wardline_in" },
+  { label: "X", href: "https://x.com/wardline_in" },
+  { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61597532369630" },
 ];
+
+/** Official website and email. */
+export const contactDetails = {
+  website: { label: "wardline.in", href: "https://wardline.in" },
+  email: "wardlin.in@gmail.com",
+};
+
+/**
+ * Leadership profile on /about. `name` is a placeholder until the official name is provided.
+ * Do not add qualifications, specializations, employment history or achievements without a source.
+ */
+export const founder = {
+  name: "Dr. [Full name]",
+  namePending: true,
+  designation: "Doctor & Chief Executive Officer, Wardline",
+  intro: [
+    "As Doctor and Chief Executive Officer, he leads Wardline and sets the direction for the platform: bringing registration, scheduling, clinical documentation, billing, and reporting together as one connected system.",
+    "His role is to keep what Wardline builds close to the everyday work of healthcare teams, so that the operations behind patient care become simpler to run and easier to see.",
+  ],
+};

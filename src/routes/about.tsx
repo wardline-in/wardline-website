@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { LeadershipSection } from "@/components/about/LeadershipSection";
 import { FinalCTA } from "@/components/site/FinalCTA";
 import { PageHero } from "@/components/site/PageHero";
 import { Reveal } from "@/components/site/Reveal";
@@ -66,6 +67,8 @@ function AboutPage() {
           </div>
         </Reveal>
       </Section>
+
+      <LeadershipSection />
 
       <Section tone="surface">
         <Reveal>
