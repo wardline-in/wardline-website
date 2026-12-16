@@ -70,42 +70,67 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-primary-dark: var(--primary-dark);
+  --color-aqua: var(--aqua);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --shadow-card: var(--shadow-card-value);
+  --shadow-preview: var(--shadow-preview-value);
+  --shadow-float: var(--shadow-float-value);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  /* Wardline brand palette (hex source values in comments) */
+  --radius: 0.75rem;
+  --background: oklch(1 0 0); /* #FFFFFF */
+  --foreground: oklch(0.213 0 89.9); /* #191919 */
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.213 0 89.9);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --popover-foreground: oklch(0.213 0 89.9);
+  --primary: oklch(0.603 0.109 176.3); /* #14967F */
+  --primary-foreground: oklch(1 0 0);
+  --primary-dark: oklch(0.528 0.096 177.7); /* #087D6B */
+  --aqua: oklch(0.816 0.099 180); /* #73D8C5 */
+  --surface: oklch(0.976 0.004 179.7); /* #F4F8F7 */
+  --ink: oklch(0.319 0.051 182.9); /* deep teal for dark sections */
+  --ink-foreground: oklch(0.976 0.004 179.7);
+  --secondary: oklch(0.976 0.004 179.7);
+  --secondary-foreground: oklch(0.213 0 89.9);
+  --muted: oklch(0.976 0.004 179.7);
+  --muted-foreground: oklch(0.559 0.018 182.3); /* #697875 */
+  --accent: oklch(0.959 0.016 177.1);
+  --accent-foreground: oklch(0.528 0.096 177.7);
+  --destructive: oklch(0.566 0.159 28.3);
+  --destructive-foreground: oklch(1 0 0);
+  --warning: oklch(0.68 0.137 74.7);
+  --info: oklch(0.568 0.115 250.9);
+  --border: oklch(0.938 0.007 174.4); /* #E6ECEA */
+  --input: oklch(0.9 0.01 174.4);
+  --ring: oklch(0.603 0.109 176.3);
+  --chart-1: oklch(0.603 0.109 176.3);
+  --chart-2: oklch(0.816 0.099 180);
+  --chart-3: oklch(0.319 0.051 182.9);
+  --chart-4: oklch(0.68 0.137 74.7);
+  --chart-5: oklch(0.568 0.115 250.9);
+  --sidebar: oklch(0.976 0.004 179.7);
+  --sidebar-foreground: oklch(0.213 0 89.9);
+  --sidebar-primary: oklch(0.603 0.109 176.3);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.959 0.016 177.1);
+  --sidebar-accent-foreground: oklch(0.528 0.096 177.7);
+  --sidebar-border: oklch(0.938 0.007 174.4);
+  --sidebar-ring: oklch(0.603 0.109 176.3);
+  --shadow-card-value: 0 1px 2px oklch(0.319 0.051 182.9 / 4%);
+  --shadow-preview-value:
+    0 1px 2px oklch(0.319 0.051 182.9 / 4%), 0 24px 48px -24px oklch(0.319 0.051 182.9 / 18%);
+  --shadow-float-value:
+    0 1px 2px oklch(0.319 0.051 182.9 / 6%), 0 16px 32px -12px oklch(0.319 0.051 182.9 / 22%);
 }
 
 .dark {
@@ -149,8 +174,110 @@
     border-color: var(--color-border);
   }
 
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Small type sizes used inside product previews; scale with the preview (see .ui-scale). */
+@utility text-2xs {
+  font-size: calc(var(--u, 1px) * 10);
+  line-height: 1.4;
+}
+
+@utility text-3xs {
+  font-size: calc(var(--u, 1px) * 9);
+  line-height: 1.35;
+}
+
+/*
+ * Product previews are laid out at a virtual width (--base, in px) and scaled to their container:
+ * --u is one virtual pixel. Spacing, type and radius tokens are re-based on it, so ordinary
+ * Tailwind classes inside a preview shrink and grow with it, with no JavaScript.
+ */
+.ui-scale {
+  --b: var(--base);
+  --u: max(calc(100cqw / var(--b)), 0.5px);
+  --spacing: calc(var(--u) * 4);
+  --radius: calc(var(--u) * 10);
+  --text-xs: calc(var(--u) * 12);
+  --text-sm: calc(var(--u) * 14);
+  --text-base: calc(var(--u) * 16);
+  --text-lg: calc(var(--u) * 18);
+  --text-xl: calc(var(--u) * 20);
+  --text-2xl: calc(var(--u) * 24);
+  width: calc(var(--u) * var(--b));
+  font-size: calc(var(--u) * 13);
+  line-height: 1.45;
+}
+
+@container (max-width: 520px) {
+  .ui-scale {
+    --b: var(--base-compact, var(--base));
+  }
+}
+
+/* Scroll reveal: content is visible by default; only elements below the fold are hidden, after hydration. */
+[data-reveal] {
+  transition:
+    opacity 600ms ease,
+    translate 600ms ease;
+}
+
+[data-reveal="pending"] {
+  opacity: 0;
+  translate: 0 16px;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+@keyframes fade-swap {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .animate-page-in {
+    animation: page-in 320ms ease both;
+  }
+
+  .animate-fade-swap {
+    animation: fade-swap 320ms ease both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    transition: none;
+  }
+
+  [data-reveal="pending"] {
+    opacity: 1;
+    translate: none;
   }
 }

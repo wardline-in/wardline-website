@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Routing is TanStack Router file routes in `src/routes/`; the brief asked for React Router, which this stack does not support. Why: the template's router is fixed.
+- Shared header and footer live in `src/routes/__root.tsx` around `<Outlet />`; pages never render their own. Why: one navigation system for every route.
+- Marketing copy, navigation items and placeholders live in `src/content/site.ts`; preview sample data in `src/content/sample-data.ts`. Why: copy and placeholders change in one place.
+- Product previews are real components in `src/components/dashboard/`, wrapped in `PreviewFrame`, which scales them with the `.ui-scale` rules in `src/styles.css`. Inside a preview use Tailwind spacing/text classes (they scale) and `text-2xs`/`text-3xs`, never fixed px or a nested `@container`. Why: previews scale by re-basing tokens on container width, with no JS.
+- Each preview is one `role="img"` with a descriptive label and `aria-hidden` contents. Why: sample UI must not pollute headings, tables or tab order.
+- Per-page metadata goes through `pageHead()` in `src/lib/page-head.ts`. Why: every route needs the same set of tags.
+- The demo form validates with `src/lib/demo-request.ts` and sends nothing; its confirmation must say so until real delivery is wired. Why: the prototype must not imply a request was received.
+- No invented customers, statistics, testimonials or compliance claims in site copy. Why: brief restriction.

@@ -1,0 +1,105 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
+
+import { ScreenPreview, type ScreenId } from "@/components/dashboard/ScreenPreview";
+import { Reveal } from "@/components/site/Reveal";
+import { PointList, Section, SectionHeading } from "@/components/site/Section";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+const tabs: {
+  value: string;
+  label: string;
+  screen: ScreenId;
+  title: string;
+  body: string;
+  points: string[];
+}[] = [
+  {
+    value: "patients",
+    label: "Patient Operations",
+    screen: "patients",
+    title: "Every patient, one continuous record",
+    body: "From registration to discharge, the patient's profile and current status stay in one place, so nobody has to ask where a patient is or what happened last.",
+    points: [
+      "Register once, find returning patients quickly",
+      "See each patient's status across departments",
+      "Follow the patient journey step by step",
+    ],
+  },
+  {
+    value: "clinical",
+    label: "Clinical Workflows",
+    screen: "clinical",
+    title: "Case sheets built around the consultation",
+    body: "Clinicians work from a case sheet that already holds the patient's history, with vitals, notes, and the plan recorded in the order a consultation happens.",
+    points: [
+      "Vitals, notes, and plan on one sheet",
+      "Previous encounters alongside the current one",
+      "Clear handoff to the next department",
+    ],
+  },
+  {
+    value: "administration",
+    label: "Hospital Administration",
+    screen: "departments",
+    title: "A working view of every department",
+    body: "Administrators see workload, staffing, and capacity for each department side by side, and can spot where attention is needed during the day.",
+    points: [
+      "Department workload at a glance",
+      "Staff on duty by department",
+      "Capacity in use across the hospital",
+    ],
+  },
+];
+
+export function ProductShowcase() {
+  return (
+    <Section>
+      <Reveal>
+        <SectionHeading
+          eyebrow="Product"
+          title="Designed around the way hospitals work."
+          lead="Wardline follows the real structure of hospital work: patients, clinical care, and the administration that holds them together."
+        />
+      </Reveal>
+
+      <Reveal delay={100}>
+        <Tabs defaultValue="patients" className="mt-12">
+          <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+            <TabsList className="h-auto w-max gap-1 rounded-xl border border-border bg-surface p-1.5">
+              {tabs.map((tab) => (
+                <TabsTrigger
+                  key={tab.value}
+                  value={tab.value}
+                  className="min-h-11 rounded-lg px-4 text-sm font-semibold text-muted-foreground data-[state=active]:bg-card data-[state=active]:text-primary-dark data-[state=active]:shadow-card sm:px-5"
+                >
+                  {tab.label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </div>
+
+          {tabs.map((tab) => (
+            <TabsContent key={tab.value} value={tab.value} className="mt-8 focus-visible:outline-hidden">
+              <div className="animate-fade-swap grid items-start gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
+                <div className="lg:pt-6">
+                  <h3 className="text-2xl leading-tight font-bold sm:text-[1.75rem]">{tab.title}</h3>
+                  <p className="mt-4 leading-relaxed text-muted-foreground">{tab.body}</p>
+                  <PointList points={tab.points} className="mt-6" />
+                  <Link
+                    to="/platform"
+                    className="mt-8 inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-primary-dark hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+                  >
+                    See the full platform
+                    <ArrowRight className="size-4" aria-hidden="true" />
+                  </Link>
+                </div>
+                <ScreenPreview screen={tab.screen} />
+              </div>
+            </TabsContent>
+          ))}
+        </Tabs>
+      </Reveal>
+    </Section>
+  );
+}
