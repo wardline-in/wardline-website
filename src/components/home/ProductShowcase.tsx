@@ -1,10 +1,13 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
+import { motion } from "motion/react";
+import { useState } from "react";
 
 import { ScreenPreview, type ScreenId } from "@/components/dashboard/ScreenPreview";
 import { Reveal } from "@/components/site/Reveal";
 import { PointList, Section, SectionHeading } from "@/components/site/Section";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { swapGroupVariants, swapItemVariants } from "@/lib/motion";
 
 const tabs: {
   value: string;
@@ -53,6 +56,9 @@ const tabs: {
 ];
 
 export function ProductShowcase() {
+  // The first tab is server-rendered and stays put; tabs opened afterwards animate in.
+  const [switched, setSwitched] = useState(false);
+
   return (
     <Section>
       <Reveal>
@@ -64,14 +70,14 @@ export function ProductShowcase() {
       </Reveal>
 
       <Reveal delay={100}>
-        <Tabs defaultValue="patients" className="mt-12">
+        <Tabs defaultValue="patients" className="mt-12" onValueChange={() => setSwitched(true)}>
           <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
             <TabsList className="h-auto w-max gap-1 rounded-xl border border-border bg-surface p-1.5">
               {tabs.map((tab) => (
                 <TabsTrigger
                   key={tab.value}
                   value={tab.value}
-                  className="min-h-11 rounded-lg px-4 text-sm font-semibold text-muted-foreground data-[state=active]:bg-card data-[state=active]:text-primary-dark data-[state=active]:shadow-card sm:px-5"
+                  className="min-h-11 rounded-lg px-4 text-sm font-semibold text-muted-foreground transition-[color,background-color,box-shadow] duration-200 data-[state=active]:bg-card data-[state=active]:text-primary-dark data-[state=active]:shadow-card sm:px-5"
                 >
                   {tab.label}
                 </TabsTrigger>
@@ -80,22 +86,47 @@ export function ProductShowcase() {
           </div>
 
           {tabs.map((tab) => (
-            <TabsContent key={tab.value} value={tab.value} className="mt-8 focus-visible:outline-hidden">
-              <div className="animate-fade-swap grid items-start gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
+            <TabsContent
+              key={tab.value}
+              value={tab.value}
+              className="mt-8 focus-visible:outline-hidden"
+            >
+              <motion.div
+                className="grid items-start gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14"
+                variants={swapGroupVariants}
+                initial={switched ? "hidden" : false}
+                animate="visible"
+              >
                 <div className="lg:pt-6">
-                  <h3 className="text-2xl leading-tight font-bold sm:text-[1.75rem]">{tab.title}</h3>
-                  <p className="mt-4 leading-relaxed text-muted-foreground">{tab.body}</p>
-                  <PointList points={tab.points} className="mt-6" />
-                  <Link
-                    to="/platform"
-                    className="mt-8 inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-primary-dark hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+                  <motion.h3
+                    variants={swapItemVariants}
+                    className="text-2xl leading-tight font-bold sm:text-[1.75rem]"
                   >
-                    See the full platform
-                    <ArrowRight className="size-4" aria-hidden="true" />
-                  </Link>
+                    {tab.title}
+                  </motion.h3>
+                  <motion.p
+                    variants={swapItemVariants}
+                    className="mt-4 leading-relaxed text-muted-foreground"
+                  >
+                    {tab.body}
+                  </motion.p>
+                  <motion.div variants={swapItemVariants}>
+                    <PointList points={tab.points} className="mt-6" />
+                  </motion.div>
+                  <motion.div variants={swapItemVariants}>
+                    <Link
+                      to="/platform"
+                      className="mt-8 inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-primary-dark hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+                    >
+                      See the full platform
+                      <ArrowRight className="size-4" aria-hidden="true" />
+                    </Link>
+                  </motion.div>
                 </div>
-                <ScreenPreview screen={tab.screen} />
-              </div>
+                <motion.div variants={swapItemVariants}>
+                  <ScreenPreview screen={tab.screen} />
+                </motion.div>
+              </motion.div>
             </TabsContent>
           ))}
         </Tabs>

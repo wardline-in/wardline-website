@@ -76,7 +76,9 @@ function PlatformPage() {
                   <span className="flex size-12 items-center justify-center rounded-xl border border-border bg-card text-primary-dark shadow-card">
                     <Icon className="size-6" aria-hidden="true" />
                   </span>
-                  <Eyebrow className="mt-6">Module {i + 1} of {modules.length}</Eyebrow>
+                  <Eyebrow className="mt-6">
+                    Module {i + 1} of {modules.length}
+                  </Eyebrow>
                   <h3 className="mt-3 text-2xl leading-tight font-bold sm:text-3xl">{title}</h3>
                   <p className="mt-3 text-lg leading-relaxed text-foreground/80">{summary}</p>
                   <p className="mt-4 leading-relaxed text-muted-foreground">{detail}</p>

@@ -2,7 +2,15 @@ import type { ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-export function Container({ className, children }: { className?: string | undefined; children: ReactNode }) {
+import { TextReveal } from "./TextReveal";
+
+export function Container({
+  className,
+  children,
+}: {
+  className?: string | undefined;
+  children: ReactNode;
+}) {
   return <div className={cn("mx-auto w-full max-w-7xl px-5 sm:px-8", className)}>{children}</div>;
 }
 
@@ -57,7 +65,7 @@ export function SectionHeading({
     <div className={cn("max-w-2xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow ? <Eyebrow className="mb-4">{eyebrow}</Eyebrow> : null}
       <h2 className="text-3xl leading-[1.12] font-bold text-balance sm:text-4xl lg:text-[2.75rem]">
-        {title}
+        <TextReveal text={title} />
       </h2>
       {lead ? (
         <p className="mt-5 text-lg leading-relaxed text-pretty text-muted-foreground">{lead}</p>

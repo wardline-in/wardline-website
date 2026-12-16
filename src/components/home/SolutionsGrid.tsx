@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-import { Reveal } from "@/components/site/Reveal";
+import { Reveal, RevealItem } from "@/components/site/Reveal";
 import { PointList, Section, SectionHeading } from "@/components/site/Section";
 import { solutions } from "@/content/site";
 
@@ -15,10 +15,13 @@ export function SolutionsGrid() {
           lead="Each team gets a view designed for its work, connected to everyone else's."
         />
       </Reveal>
-      <div className="mt-14 grid gap-px overflow-hidden rounded-[1.25rem] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-        {solutions.map(({ id, audience, points, icon: Icon }, i) => (
-          <Reveal key={id} delay={i * 80} className="bg-card">
-            <article className="group relative flex h-full flex-col p-7 transition-colors hover:bg-surface sm:p-8">
+      <Reveal
+        stagger
+        className="mt-14 grid gap-px overflow-hidden rounded-[1.25rem] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4"
+      >
+        {solutions.map(({ id, audience, points, icon: Icon }) => (
+          <RevealItem key={id} className="bg-card">
+            <article className="group relative flex h-full flex-col p-7 transition-colors duration-300 hover:bg-surface sm:p-8">
               <Icon className="size-6 text-primary" aria-hidden="true" />
               <h3 className="mt-6 text-xl font-bold">{audience}</h3>
               <PointList points={points} className="mt-5 mb-8" />
@@ -35,9 +38,9 @@ export function SolutionsGrid() {
                 />
               </Link>
             </article>
-          </Reveal>
+          </RevealItem>
         ))}
-      </div>
+      </Reveal>
     </Section>
   );
 }

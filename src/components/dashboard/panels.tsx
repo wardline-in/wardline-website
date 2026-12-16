@@ -38,12 +38,22 @@ export function VisitsPanel({ className }: { className?: string }) {
   );
 }
 
-export function SchedulePanel({ className, rows = 5 }: { className?: string | undefined; rows?: number }) {
+export function SchedulePanel({
+  className,
+  rows = 5,
+}: {
+  className?: string | undefined;
+  rows?: number;
+}) {
   return (
     <Panel title="Appointment schedule" meta="Today" className={className}>
       <div className="flex flex-col divide-y divide-border">
         {schedule.slice(0, rows).map((a) => (
-          <div key={a.time} className="flex items-center gap-3 py-2 first:pt-0 last:pb-0">
+          <div
+            key={a.time}
+            data-anim="row"
+            className="flex items-center gap-3 py-2 first:pt-0 last:pb-0"
+          >
             <span className="w-9 text-2xs font-semibold text-muted-foreground">{a.time}</span>
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-medium">{a.patient}</p>
@@ -59,7 +69,13 @@ export function SchedulePanel({ className, rows = 5 }: { className?: string | un
   );
 }
 
-export function ActivityPanel({ className, rows = 5 }: { className?: string | undefined; rows?: number }) {
+export function ActivityPanel({
+  className,
+  rows = 5,
+}: {
+  className?: string | undefined;
+  rows?: number;
+}) {
   return (
     <Panel title="Recent patient activity" meta="Live" className={className}>
       <div className="grid grid-cols-[1.4fr_1.5fr_1.1fr_auto] gap-x-3 text-2xs">
@@ -72,7 +88,11 @@ export function ActivityPanel({ className, rows = 5 }: { className?: string | un
           </span>
         ))}
         {activity.slice(0, rows).map((row) => (
-          <div key={row.id} className="col-span-4 grid grid-cols-subgrid items-center border-b border-border py-2 last:border-b-0 last:pb-0">
+          <div
+            key={row.id}
+            data-anim="row"
+            className="col-span-4 grid grid-cols-subgrid items-center border-b border-border py-2 last:border-b-0 last:pb-0"
+          >
             <span className="flex min-w-0 items-center gap-2">
               <Avatar name={row.patient} className="size-5" />
               <span className="min-w-0">
@@ -92,12 +112,18 @@ export function ActivityPanel({ className, rows = 5 }: { className?: string | un
   );
 }
 
-export function DepartmentPanel({ className, rows = 5 }: { className?: string | undefined; rows?: number }) {
+export function DepartmentPanel({
+  className,
+  rows = 5,
+}: {
+  className?: string | undefined;
+  rows?: number;
+}) {
   return (
     <Panel title="Department activity" meta="Patients today" className={className}>
       <div className="flex flex-col gap-2.5">
         {departments.slice(0, rows).map((d) => (
-          <div key={d.name}>
+          <div key={d.name} data-anim="row">
             <div className="mb-1 flex items-center justify-between text-2xs">
               <span className="font-medium">{d.name}</span>
               <span className="text-muted-foreground">{d.patients}</span>
@@ -115,7 +141,7 @@ export function DoctorsPanel({ className }: { className?: string }) {
     <Panel title="Doctor availability" meta="Now" className={className}>
       <div className="flex flex-col gap-2.5">
         {doctors.map((d) => (
-          <div key={d.name} className="flex items-center gap-2.5">
+          <div key={d.name} data-anim="row" className="flex items-center gap-2.5">
             <Avatar name={d.name} />
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs font-medium">{d.name}</p>
@@ -136,6 +162,7 @@ export function QueuePanel({ className }: { className?: string }) {
         {queue.map((q, i) => (
           <div
             key={q.token}
+            data-anim="row"
             className={cn(
               "flex items-center gap-2.5 rounded-md border border-border px-2.5 py-2",
               i === 0 && "border-primary/40 bg-accent/60",
@@ -156,7 +183,13 @@ export function QueuePanel({ className }: { className?: string }) {
   );
 }
 
-export function PatientListPanel({ className, rows = 7 }: { className?: string | undefined; rows?: number }) {
+export function PatientListPanel({
+  className,
+  rows = 7,
+}: {
+  className?: string | undefined;
+  rows?: number;
+}) {
   return (
     <Panel title="Patients" meta="Today's visits" className={className}>
       <div className="grid grid-cols-[1.5fr_0.6fr_1.2fr_auto] gap-x-3 text-2xs">
@@ -171,6 +204,7 @@ export function PatientListPanel({ className, rows = 7 }: { className?: string |
         {patients.slice(0, rows).map((p, i) => (
           <div
             key={p.id}
+            data-anim="row"
             className={cn(
               "col-span-4 -mx-2 grid grid-cols-subgrid items-center rounded-md border-b border-border px-2 py-2 last:border-b-0",
               i === 1 && "border-transparent bg-accent/60",
@@ -210,7 +244,7 @@ export function PatientProfilePanel({ className }: { className?: string }) {
           ["Visit type", "Follow-up"],
           ["Last visit", "02 Nov"],
         ].map(([k, v]) => (
-          <div key={k} className="rounded-md bg-surface px-2.5 py-2">
+          <div key={k} data-anim="row" className="rounded-md bg-surface px-2.5 py-2">
             <p className="text-3xs text-muted-foreground">{k}</p>
             <p className="font-medium">{v}</p>
           </div>
@@ -226,7 +260,7 @@ export function JourneyList() {
   return (
     <ol className="flex flex-col">
       {journey.map((j, i) => (
-        <li key={j.step} className="flex gap-2.5">
+        <li key={j.step} data-anim="row" className="flex gap-2.5">
           <span className="flex flex-col items-center">
             <span
               className={cn(
@@ -252,7 +286,13 @@ export function JourneyList() {
   );
 }
 
-export function InvoicePanel({ className, rows = 6 }: { className?: string | undefined; rows?: number }) {
+export function InvoicePanel({
+  className,
+  rows = 6,
+}: {
+  className?: string | undefined;
+  rows?: number;
+}) {
   return (
     <Panel title="Bills" meta="Today" className={className}>
       <div className="grid grid-cols-[0.8fr_1.2fr_1.5fr_0.7fr_auto] gap-x-3 text-2xs">
@@ -267,6 +307,7 @@ export function InvoicePanel({ className, rows = 6 }: { className?: string | und
         {invoices.slice(0, rows).map((inv) => (
           <div
             key={inv.no}
+            data-anim="row"
             className="col-span-5 grid grid-cols-subgrid items-center border-b border-border py-2 last:border-b-0 last:pb-0"
           >
             <span className="font-medium text-muted-foreground">{inv.no}</span>

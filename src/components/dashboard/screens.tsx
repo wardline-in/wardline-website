@@ -24,7 +24,17 @@ import {
 } from "@/content/sample-data";
 import { cn } from "@/lib/utils";
 
-import { AppShell, Avatar, BarChart, Donut, Panel, ProgressBar, StatCard, StatusPill, TrendChart } from "./kit";
+import {
+  AppShell,
+  Avatar,
+  BarChart,
+  Donut,
+  Panel,
+  ProgressBar,
+  StatCard,
+  StatusPill,
+  TrendChart,
+} from "./kit";
 import {
   ActivityPanel,
   DepartmentPanel,
@@ -51,7 +61,11 @@ export function StatRow() {
 /** Hospital overview: statistics, visits, schedule, patient activity, departments. */
 export function OverviewScreen() {
   return (
-    <AppShell active="Overview" title="Hospital overview" subtitle="Monday, 16 November · All departments">
+    <AppShell
+      active="Overview"
+      title="Hospital overview"
+      subtitle="Monday, 16 November · All departments"
+    >
       <StatRow />
       <div className="mt-3 grid grid-cols-12 gap-3">
         <VisitsPanel className="col-span-7 @max-[520px]:col-span-12" />
@@ -93,14 +107,17 @@ export function CalendarPanel({ className }: { className?: string }) {
       <div className="grid grid-cols-[auto_repeat(4,minmax(0,1fr))] gap-x-2">
         <span />
         {calendar.map((c) => (
-          <div key={c.doctor} className="pb-2">
+          <div key={c.doctor} data-anim="row" className="pb-2">
             <p className="truncate text-xs font-semibold">{c.doctor}</p>
             <p className="truncate text-3xs text-muted-foreground">{c.dept}</p>
           </div>
         ))}
         <div className="grid grid-rows-6 pr-1">
           {calendarTimes.map((t) => (
-            <span key={t} className="h-9 border-t border-border pt-1 text-3xs text-muted-foreground">
+            <span
+              key={t}
+              className="h-9 border-t border-border pt-1 text-3xs text-muted-foreground"
+            >
               {t}
             </span>
           ))}
@@ -115,10 +132,19 @@ export function CalendarPanel({ className }: { className?: string }) {
                 <div
                   key={t}
                   className="border-t border-border p-0.5"
-                  style={{ gridRow: `span ${slot?.span ?? 1}`, minHeight: "calc(var(--spacing) * 9)" }}
+                  style={{
+                    gridRow: `span ${slot?.span ?? 1}`,
+                    minHeight: "calc(var(--spacing) * 9)",
+                  }}
                 >
                   {slot ? (
-                    <div className={cn("h-full rounded-sm border px-1.5 py-1 text-3xs font-medium", slotTone[slot.tone])}>
+                    <div
+                      data-anim="pop"
+                      className={cn(
+                        "h-full rounded-sm border px-1.5 py-1 text-3xs font-medium",
+                        slotTone[slot.tone],
+                      )}
+                    >
                       <span className="block truncate">{slot.patient}</span>
                     </div>
                   ) : null}
@@ -161,7 +187,7 @@ export function CaseSheetPanel({ className }: { className?: string }) {
       </div>
       <div className="mt-3 grid grid-cols-4 gap-2">
         {vitals.map((v) => (
-          <div key={v.label} className="rounded-md bg-surface px-2.5 py-2">
+          <div key={v.label} data-anim="row" className="rounded-md bg-surface px-2.5 py-2">
             <p className="text-3xs text-muted-foreground">{v.label}</p>
             <p className="text-sm font-semibold">
               {v.value} <span className="text-3xs font-normal text-muted-foreground">{v.unit}</span>
@@ -191,8 +217,16 @@ export function CaseSheetPanel({ className }: { className?: string }) {
         Plan
       </p>
       <div className="flex flex-col gap-1.5 text-2xs">
-        {["Physiotherapy, 2 sessions a week", "Review in 3 weeks", "X-ray not required at this visit"].map((p) => (
-          <span key={p} className="flex items-center gap-2 rounded-md border border-border px-2.5 py-1.5">
+        {[
+          "Physiotherapy, 2 sessions a week",
+          "Review in 3 weeks",
+          "X-ray not required at this visit",
+        ].map((p) => (
+          <span
+            key={p}
+            data-anim="row"
+            className="flex items-center gap-2 rounded-md border border-border px-2.5 py-1.5"
+          >
             <span className="size-1.5 rounded-full bg-primary" />
             {p}
           </span>
@@ -209,6 +243,7 @@ export function EncounterPanel({ className }: { className?: string }) {
         {encounters.map((e, i) => (
           <div
             key={e.title}
+            data-anim="row"
             className={cn(
               "rounded-md border border-border px-2.5 py-2",
               i === 0 && "border-primary/40 bg-accent/60",
@@ -248,17 +283,23 @@ export function ClinicalScreen() {
 export function CollectionsPanel({ className }: { className?: string }) {
   return (
     <Panel title="Collections" meta="Last 7 days" className={className}>
-      <p className="font-display text-2xl font-bold tracking-tight">₹79,200</p>
+      <p data-count className="font-display text-2xl font-bold tracking-tight tabular-nums">
+        ₹79,200
+      </p>
       <p className="mb-3 text-2xs text-muted-foreground">Collected today</p>
       <BarChart values={collections} labels={weekdays} className="h-24" />
       <div className="mt-3 grid grid-cols-2 gap-2 text-2xs">
         <div className="rounded-md bg-surface px-2.5 py-2">
           <p className="text-3xs text-muted-foreground">Outstanding</p>
-          <p className="text-xs font-semibold">₹18,450</p>
+          <p data-count className="text-xs font-semibold tabular-nums">
+            ₹18,450
+          </p>
         </div>
         <div className="rounded-md bg-surface px-2.5 py-2">
           <p className="text-3xs text-muted-foreground">Bills today</p>
-          <p className="text-xs font-semibold">114</p>
+          <p data-count className="text-xs font-semibold tabular-nums">
+            114
+          </p>
         </div>
       </div>
     </Panel>
@@ -281,7 +322,13 @@ export function BillingScreen() {
   );
 }
 
-export function DepartmentCards({ className, count = 6 }: { className?: string | undefined; count?: number }) {
+export function DepartmentCards({
+  className,
+  count = 6,
+}: {
+  className?: string | undefined;
+  count?: number;
+}) {
   return (
     <div className={cn("grid grid-cols-3 gap-3 @max-[520px]:grid-cols-2", className)}>
       {departments.slice(0, count).map((d) => (
@@ -295,16 +342,20 @@ export function DepartmentCards({ className, count = 6 }: { className?: string |
           <div className="mt-3 grid grid-cols-2 gap-2 text-2xs">
             <div>
               <p className="text-3xs text-muted-foreground">Patients today</p>
-              <p className="text-sm font-semibold">{d.patients}</p>
+              <p data-count className="text-sm font-semibold tabular-nums">
+                {d.patients}
+              </p>
             </div>
             <div>
               <p className="text-3xs text-muted-foreground">Staff on duty</p>
-              <p className="text-sm font-semibold">{d.staff}</p>
+              <p data-count className="text-sm font-semibold tabular-nums">
+                {d.staff}
+              </p>
             </div>
           </div>
           <div className="mt-3 flex items-center justify-between text-3xs text-muted-foreground">
             <span>Capacity in use</span>
-            <span>{d.load}%</span>
+            <span data-count className="tabular-nums">{`${d.load}%`}</span>
           </div>
           <ProgressBar value={d.load} className="mt-1" />
         </Panel>
@@ -330,7 +381,11 @@ export function ReportListPanel({ className }: { className?: string }) {
     <Panel title="Management reports" meta="Saved" className={className}>
       <div className="flex flex-col divide-y divide-border">
         {reports.map((r) => (
-          <div key={r.name} className="flex items-center gap-2.5 py-2 first:pt-0 last:pb-0">
+          <div
+            key={r.name}
+            data-anim="row"
+            className="flex items-center gap-2.5 py-2 first:pt-0 last:pb-0"
+          >
             <span className="flex size-6 items-center justify-center rounded-md bg-accent text-primary-dark">
               <FileText className="size-3.5" />
             </span>
@@ -355,7 +410,11 @@ export function ReportsScreen() {
       action="Export"
     >
       <div className="grid grid-cols-12 gap-3">
-        <Panel title="Patient visits" meta="This week vs last week" className="col-span-8 @max-[520px]:col-span-12">
+        <Panel
+          title="Patient visits"
+          meta="This week vs last week"
+          className="col-span-8 @max-[520px]:col-span-12"
+        >
           <TrendChart
             series={visitsThisWeek}
             compare={visitsLastWeek}
@@ -363,7 +422,11 @@ export function ReportsScreen() {
             className="[&>svg]:h-32"
           />
         </Panel>
-        <Panel title="Appointment utilization" meta="Today" className="col-span-4 @max-[520px]:hidden">
+        <Panel
+          title="Appointment utilization"
+          meta="Today"
+          className="col-span-4 @max-[520px]:hidden"
+        >
           <Donut value={86} label="of slots used" className="mx-auto size-32" />
         </Panel>
         <ReportListPanel className="col-span-7 @max-[520px]:col-span-12" />

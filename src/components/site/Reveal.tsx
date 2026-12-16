@@ -1,19 +1,25 @@
+import { motion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+import { revealGroupVariants, revealVariants } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /**
  * Fades content in as it scrolls into view. Content renders visible on the server; only elements
  * that start below the viewport are hidden after hydration, and never for reduced-motion visitors.
+ * With `stagger`, the wrapper stays put and its `RevealItem` children enter one after another.
  */
 export function Reveal({
   children,
   className,
   delay = 0,
+  stagger = false,
 }: {
   children: ReactNode;
   className?: string | undefined;
+  /** Milliseconds. */
   delay?: number;
+  stagger?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<"idle" | "pending" | "shown">("idle");
@@ -39,13 +45,25 @@ export function Reveal({
   }, []);
 
   return (
-    <div
+    <motion.div
       ref={ref}
       data-reveal={state}
       className={cn(className)}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      initial={false}
+      animate={state}
+      variants={stagger ? revealGroupVariants : revealVariants}
+      custom={delay / 1000}
     >
       {children}
-    </div>
+    </motion.div>
+  );
+}
+
+/** One staggered child of `<Reveal stagger>`. */
+export function RevealItem({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <motion.div className={className} variants={revealVariants}>
+      {children}
+    </motion.div>
   );
 }

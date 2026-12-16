@@ -26,8 +26,7 @@ const screens: Record<ScreenId, { label: string; node: ReactNode }> = {
     node: <PatientsScreen />,
   },
   appointments: {
-    label:
-      "Wardline appointments screen showing a schedule by doctor beside the waiting queue",
+    label: "Wardline appointments screen showing a schedule by doctor beside the waiting queue",
     node: <AppointmentsScreen />,
   },
   clinical: {

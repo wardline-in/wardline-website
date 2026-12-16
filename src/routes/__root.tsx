@@ -9,11 +9,13 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
+import { MotionConfig } from "motion/react";
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { Footer } from "../components/site/Footer";
 import { Navbar } from "../components/site/Navbar";
+import { PageTransition } from "../components/site/PageTransition";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -144,10 +146,12 @@ function RootComponent() {
         Skip to content
       </a>
       <Navbar />
-      {/* Keyed by path so each page fades in; nested routes render in the Outlet. */}
-      <main id="main" key={pathname} className="animate-page-in flex-1">
-        <Outlet />
-      </main>
+      <MotionConfig reducedMotion="user">
+        {/* Keyed by path so each page fades in; nested routes render in the Outlet. */}
+        <PageTransition pathname={pathname}>
+          <Outlet />
+        </PageTransition>
+      </MotionConfig>
       <Footer />
     </QueryClientProvider>
   );

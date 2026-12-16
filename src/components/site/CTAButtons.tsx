@@ -18,17 +18,27 @@ export function CTAButtons({
   const secondary = inverse ? "outline-inverse" : "outline";
   const platform = (
     <Button asChild size="lg" variant={lead === "platform" ? primary : secondary} key="platform">
-      <Link to="/platform">
+      <Link to="/platform" className="group/cta">
         Explore Platform
-        {lead === "platform" ? <ArrowRight aria-hidden="true" /> : null}
+        {lead === "platform" ? (
+          <ArrowRight
+            aria-hidden="true"
+            className="transition-transform duration-200 group-hover/cta:translate-x-0.5 motion-reduce:transition-none"
+          />
+        ) : null}
       </Link>
     </Button>
   );
   const demo = (
     <Button asChild size="lg" variant={lead === "demo" ? primary : secondary} key="demo">
-      <Link to="/contact">
+      <Link to="/contact" className="group/cta">
         Book a Demo
-        {lead === "demo" ? <ArrowRight aria-hidden="true" /> : null}
+        {lead === "demo" ? (
+          <ArrowRight
+            aria-hidden="true"
+            className="transition-transform duration-200 group-hover/cta:translate-x-0.5 motion-reduce:transition-none"
+          />
+        ) : null}
       </Link>
     </Button>
   );

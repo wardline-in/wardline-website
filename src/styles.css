@@ -231,22 +231,54 @@
   }
 }
 
-/* Scroll reveal: content is visible by default; only elements below the fold are hidden, after hydration. */
-[data-reveal] {
-  transition:
-    opacity 600ms ease,
-    translate 600ms ease;
+/*
+ * Motion. Timing tokens mirror src/lib/motion.ts. Motion for React drives reveals, page and tab
+ * transitions; GSAP drives the dashboard preview timeline; the CSS below covers what must run at
+ * first paint without JavaScript (heading words, hero copy) and endless ambient loops.
+ */
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 180ms;
+  --dur-standard: 300ms;
+  --dur-reveal: 600ms;
 }
 
-[data-reveal="pending"] {
-  opacity: 0;
-  translate: 0 16px;
-}
-
-@keyframes page-in {
+@keyframes word-in {
   from {
     opacity: 0;
-    translate: 0 6px;
+    translate: 0 0.35em;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+@keyframes preview-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes float-y {
+  50% {
+    translate: 0 -6px;
+  }
+}
+
+@keyframes glow-drift {
+  to {
+    translate: 6% -8%;
+    scale: 1.1;
+  }
+}
+
+@keyframes contour-drift {
+  to {
+    translate: -3% 4%;
   }
 }
 
@@ -262,22 +294,63 @@
     scroll-behavior: smooth;
   }
 
-  .animate-page-in {
-    animation: page-in 320ms ease both;
+  .animate-fade-swap {
+    animation: fade-swap var(--dur-standard) var(--ease-out) both;
   }
 
-  .animate-fade-swap {
-    animation: fade-swap 320ms ease both;
+  /* Above-the-fold copy: rises in at first paint. */
+  .animate-rise-in {
+    animation: rise-in var(--dur-reveal) var(--ease-out) both;
+  }
+
+  /* Heading words (TextReveal): start at first paint, or when their Reveal is shown. */
+  .tr-word {
+    display: inline-block;
+    animation: word-in var(--dur-reveal) var(--ease-out) both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+
+  [data-reveal="pending"] .tr-word {
+    animation: none;
+    opacity: 0;
+  }
+
+  .motion-float {
+    animation: float-y 7s ease-in-out infinite;
+  }
+
+  .motion-float-alt {
+    animation: float-y 9s ease-in-out -3s infinite;
+  }
+
+  .ambient-glow {
+    animation: glow-drift 16s ease-in-out infinite alternate;
+  }
+
+  .ambient-glow-reverse {
+    animation: glow-drift 20s ease-in-out -6s infinite alternate-reverse;
+  }
+
+  .contour-drift {
+    animation: contour-drift 14s ease-in-out infinite alternate;
+  }
+
+  .contour-drift-reverse {
+    animation: contour-drift 18s ease-in-out -5s infinite alternate-reverse;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal] {
-    transition: none;
+/*
+ * Dashboard previews wait hidden for their entrance timeline, only when scripts can run and motion
+ * is welcome. If the page never hydrates, the server-rendered ("idle") contents show themselves.
+ */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  [data-preview="idle"] [data-anim],
+  [data-preview="armed"] [data-anim] {
+    opacity: 0;
   }
 
-  [data-reveal="pending"] {
-    opacity: 1;
-    translate: none;
+  [data-preview="idle"] [data-anim] {
+    animation: preview-failsafe 1ms linear 6s forwards;
   }
 }

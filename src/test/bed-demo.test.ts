@@ -23,16 +23,28 @@ describe("bed demo", () => {
   });
 
   it("does not admit when no patient is waiting for the ward", () => {
-    const s: BedDemoState = { ...initialState(), incoming: { emergency: [], icu: [], general: [] } };
+    const s: BedDemoState = {
+      ...initialState(),
+      incoming: { emergency: [], icu: [], general: [] },
+    };
     expect(advance(s, "G-05")).toBe(s);
   });
 
   it("counts discharging beds as occupied until the patient leaves", () => {
     let s = initialState();
     // General Inpatient sample: 7 occupied + 2 discharging of 12 beds.
-    expect(wardSummary(s.beds, "general")).toMatchObject({ occupancy: 75, discharging: 2, cleaning: 1, available: 2 });
+    expect(wardSummary(s.beds, "general")).toMatchObject({
+      occupancy: 75,
+      discharging: 2,
+      cleaning: 1,
+      available: 2,
+    });
     s = advance(s, "G-02");
-    expect(wardSummary(s.beds, "general")).toMatchObject({ occupancy: 67, discharging: 1, cleaning: 2 });
+    expect(wardSummary(s.beds, "general")).toMatchObject({
+      occupancy: 67,
+      discharging: 1,
+      cleaning: 2,
+    });
   });
 
   it("walks the emergency allocation guide in three steps", () => {

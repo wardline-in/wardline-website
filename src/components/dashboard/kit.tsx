@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useId, useRef, type CSSProperties, type ReactNode } from "react";
 import {
   BarChart3,
   Bell,
@@ -17,10 +17,13 @@ import markAsset from "@/assets/wardline-mark.png.asset.json";
 import type { Tone } from "@/content/sample-data";
 import { cn } from "@/lib/utils";
 
+import { usePreviewMotion } from "./use-preview-motion";
+
 /**
  * Frame for a product preview. Children are laid out at `base` virtual pixels wide and scaled
  * to the frame (see .ui-scale in styles.css). The preview is one labelled image for assistive
- * technology; its contents are decorative sample UI.
+ * technology; its contents are decorative sample UI. Elements marked data-anim* play one entrance
+ * timeline when the frame scrolls into view (see use-preview-motion.ts).
  */
 export function PreviewFrame({
   base,
@@ -44,6 +47,8 @@ export function PreviewFrame({
     "--base": String(base),
     ...(compactBase ? { "--base-compact": String(compactBase) } : {}),
   } as CSSProperties;
+  const scaleRef = useRef<HTMLDivElement>(null);
+  const phase = usePreviewMotion(scaleRef);
 
   return (
     <figure className={className}>
@@ -55,7 +60,13 @@ export function PreviewFrame({
           frameClassName,
         )}
       >
-        <div className="ui-scale select-none" style={vars} aria-hidden="true">
+        <div
+          ref={scaleRef}
+          data-preview={phase}
+          className="ui-scale select-none"
+          style={vars}
+          aria-hidden="true"
+        >
           {children}
         </div>
       </div>
@@ -97,7 +108,10 @@ export function AppShell({
 }) {
   return (
     <div className="flex bg-surface text-foreground">
-      <aside className="flex w-44 shrink-0 flex-col border-r border-border bg-card px-3 py-4 @max-[520px]:hidden">
+      <aside
+        data-anim="side"
+        className="flex w-44 shrink-0 flex-col border-r border-border bg-card px-3 py-4 @max-[520px]:hidden"
+      >
         <div className="flex items-center gap-2 px-2">
           <img src={markAsset.url} alt="" className="h-5 w-auto" />
           <span className="font-display text-sm font-bold tracking-wide">WARDLINE</span>
@@ -109,6 +123,7 @@ export function AppShell({
           {appNav.map(({ label, icon: Icon }) => (
             <span
               key={label}
+              data-anim="nav"
               className={cn(
                 "flex items-center gap-2 rounded-md px-2 py-1.5 text-xs font-medium",
                 label === active ? "bg-accent text-primary-dark" : "text-muted-foreground",
@@ -126,7 +141,10 @@ export function AppShell({
       </aside>
 
       <div className="min-w-0 flex-1">
-        <div className="flex items-center gap-3 border-b border-border bg-card px-5 py-2.5">
+        <div
+          data-anim="top"
+          className="flex items-center gap-3 border-b border-border bg-card px-5 py-2.5"
+        >
           <div className="flex h-7 w-64 items-center gap-2 rounded-md border border-border bg-surface px-2.5 text-xs text-muted-foreground">
             <Search className="size-3.5" />
             Search patients, appointments, bills
@@ -138,7 +156,7 @@ export function AppShell({
           <Avatar name="Priya Shah" />
         </div>
         <div className="p-5">
-          <div className="mb-4 flex items-end justify-between gap-4">
+          <div data-anim="head" className="mb-4 flex items-end justify-between gap-4">
             <div>
               <p className="font-display text-lg font-bold tracking-tight">{title}</p>
               <p className="text-xs text-muted-foreground">{subtitle}</p>
@@ -168,7 +186,7 @@ export function Panel({
   children: ReactNode;
 }) {
   return (
-    <div className={cn("rounded-lg border border-border bg-card p-4", className)}>
+    <div data-anim="card" className={cn("rounded-lg border border-border bg-card p-4", className)}>
       {title ? (
         <div className="mb-3 flex items-center justify-between gap-3">
           <p className="text-xs font-semibold">{title}</p>
@@ -192,14 +210,16 @@ export function StatCard({
   icon: LucideIcon;
 }) {
   return (
-    <div className="rounded-lg border border-border bg-card p-4">
+    <div data-anim="card" className="rounded-lg border border-border bg-card p-4">
       <div className="flex items-center justify-between">
         <p className="text-2xs font-medium text-muted-foreground">{label}</p>
         <span className="flex size-6 items-center justify-center rounded-md bg-accent text-primary-dark">
           <Icon className="size-3.5" />
         </span>
       </div>
-      <p className="mt-2 font-display text-2xl font-bold tracking-tight">{value}</p>
+      <p data-count className="mt-2 font-display text-2xl font-bold tracking-tight tabular-nums">
+        {value}
+      </p>
       <p className="mt-0.5 text-2xs text-muted-foreground">{note}</p>
     </div>
   );
@@ -250,7 +270,11 @@ export function Avatar({ name, className }: { name: string; className?: string }
 export function ProgressBar({ value, className }: { value: number; className?: string }) {
   return (
     <span className={cn("block h-1.5 overflow-hidden rounded-full bg-surface", className)}>
-      <span className="block h-full rounded-full bg-primary" style={{ width: `${value}%` }} />
+      <span
+        data-anim-fill
+        className="block h-full rounded-full bg-primary"
+        style={{ width: `${value}%` }}
+      />
     </span>
   );
 }
@@ -285,6 +309,7 @@ export function TrendChart({
   const hi = Math.max(...all);
   const main = toPoints(series, lo, hi, W, H);
   const other = compare ? toPoints(compare, lo, hi, W, H) : null;
+  const clipId = useId();
 
   return (
     <div className={className}>
@@ -301,25 +326,32 @@ export function TrendChart({
             vectorEffect="non-scaling-stroke"
           />
         ))}
-        <polygon points={`0,${H} ${main.join(" ")} ${W},${H}`} className="fill-primary/10" />
-        {other ? (
+        <defs>
+          <clipPath id={clipId}>
+            <rect data-anim-clip data-w={W} x="0" y="0" width={W} height={H} />
+          </clipPath>
+        </defs>
+        <g clipPath={`url(#${clipId})`}>
+          <polygon points={`0,${H} ${main.join(" ")} ${W},${H}`} className="fill-primary/10" />
+          {other ? (
+            <polyline
+              points={other.join(" ")}
+              fill="none"
+              className="stroke-aqua"
+              strokeWidth="1.5"
+              strokeDasharray="4 4"
+              vectorEffect="non-scaling-stroke"
+            />
+          ) : null}
           <polyline
-            points={other.join(" ")}
+            points={main.join(" ")}
             fill="none"
-            className="stroke-aqua"
-            strokeWidth="1.5"
-            strokeDasharray="4 4"
+            className="stroke-primary"
+            strokeWidth="2"
+            strokeLinejoin="round"
             vectorEffect="non-scaling-stroke"
           />
-        ) : null}
-        <polyline
-          points={main.join(" ")}
-          fill="none"
-          className="stroke-primary"
-          strokeWidth="2"
-          strokeLinejoin="round"
-          vectorEffect="non-scaling-stroke"
-        />
+        </g>
       </svg>
       {labels ? (
         <div className="mt-1.5 flex justify-between text-3xs text-muted-foreground">
@@ -348,6 +380,7 @@ export function BarChart({
         {values.map((v, i) => (
           <span
             key={i}
+            data-anim-bar
             className={cn(
               "flex-1 rounded-t-sm",
               i === values.length - 1 ? "bg-primary" : "bg-aqua/60",
@@ -390,6 +423,7 @@ export function Donut({
           cy="50"
           r={r}
           fill="none"
+          data-anim-donut
           className="stroke-primary"
           strokeWidth="12"
           strokeLinecap="round"
@@ -397,7 +431,10 @@ export function Donut({
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="font-display text-lg font-bold">{value}%</span>
+        <span
+          data-count
+          className="font-display text-lg font-bold tabular-nums"
+        >{`${value}%`}</span>
         <span className="text-3xs text-muted-foreground">{label}</span>
       </div>
     </div>

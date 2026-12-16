@@ -11,8 +11,8 @@ export function PositioningSection() {
           <p className="max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground lg:pt-2">
             Hospitals run on many moving parts: registration desks, consulting rooms, departments,
             and billing counters, each with its own way of working. Wardline's mission is to
-            simplify these workflows by connecting them, so information moves with the patient
-            and teams spend less time coordinating and more time on care.
+            simplify these workflows by connecting them, so information moves with the patient and
+            teams spend less time coordinating and more time on care.
           </p>
         </div>
       </Reveal>

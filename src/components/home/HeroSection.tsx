@@ -5,6 +5,7 @@ import { DoctorsPanel, QueuePanel } from "@/components/dashboard/panels";
 import { ScreenPreview } from "@/components/dashboard/ScreenPreview";
 import { CTAButtons } from "@/components/site/CTAButtons";
 import { Container, Eyebrow } from "@/components/site/Section";
+import { TextReveal } from "@/components/site/TextReveal";
 
 export function HeroSection() {
   return (
@@ -14,14 +15,14 @@ export function HeroSection() {
           <div>
             <Eyebrow className="mb-5">Healthcare technology, reimagined</Eyebrow>
             <h1 className="text-[2.5rem] leading-[1.06] font-extrabold text-balance sm:text-5xl xl:text-[3.75rem]">
-              Healthcare operations, brought together.
+              <TextReveal text="Healthcare operations, brought together." />
             </h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted-foreground sm:text-xl">
+            <p className="animate-rise-in mt-6 max-w-xl text-lg [animation-delay:160ms] leading-relaxed text-pretty text-muted-foreground sm:text-xl">
               Manage hospital workflows, clinical operations, and patient experiences through one
               connected healthcare platform.
             </p>
-            <CTAButtons lead="platform" className="mt-9" />
-            <p className="mt-8 flex items-center gap-2.5 text-sm text-muted-foreground">
+            <CTAButtons lead="platform" className="animate-rise-in mt-9 [animation-delay:260ms]" />
+            <p className="animate-rise-in mt-8 flex items-center gap-2.5 text-sm text-muted-foreground [animation-delay:340ms]">
               <ShieldCheck className="size-4 shrink-0 text-primary" aria-hidden="true" />
               Designed for connected, efficient healthcare operations.
             </p>
@@ -32,12 +33,21 @@ export function HeroSection() {
               aria-hidden="true"
               className="absolute -inset-x-4 -top-4 -bottom-6 rounded-[1.5rem] bg-surface sm:-inset-x-6 sm:-top-6 sm:-bottom-10"
             />
+            {/* Ambient colour: two soft brand-tinted glows drifting slowly behind the dashboard. */}
+            <div
+              aria-hidden="true"
+              className="ambient-glow absolute -top-10 right-[8%] size-56 rounded-full bg-aqua/35 blur-3xl sm:size-72"
+            />
+            <div
+              aria-hidden="true"
+              className="ambient-glow-reverse absolute -bottom-12 left-[6%] size-48 rounded-full bg-primary/15 blur-3xl sm:size-64"
+            />
             <ScreenPreview screen="overview" caption={false} className="relative" />
 
             <PreviewFrame
               base={270}
               label="Doctor availability panel listing four doctors and their current status"
-              className="absolute -bottom-10 -left-4 hidden w-[38%] sm:block lg:-left-10"
+              className="motion-float absolute -bottom-10 -left-4 hidden w-[38%] sm:block lg:-left-10"
               frameClassName="rounded-xl shadow-float"
             >
               <DoctorsPanel className="rounded-none border-0" />
@@ -46,7 +56,7 @@ export function HeroSection() {
             <PreviewFrame
               base={250}
               label="Waiting queue panel showing three patients waiting"
-              className="absolute top-[33%] -right-3 hidden w-[31%] md:block xl:-right-8"
+              className="motion-float-alt absolute top-[33%] -right-3 hidden w-[31%] md:block xl:-right-8"
               frameClassName="rounded-xl shadow-float"
             >
               <QueuePanel className="rounded-none border-0" />

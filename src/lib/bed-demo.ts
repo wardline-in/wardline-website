@@ -89,7 +89,14 @@ function advanceBed(state: BedDemoState, bedId: string): BedDemoState {
   if (bed.status === "available") {
     const [patient, ...rest] = state.incoming[bed.ward];
     if (!patient) return state;
-    next = { id: bed.id, ward: bed.ward, status: to, patient: patient.name, doctor: patient.doctor, admitted: "Just now" };
+    next = {
+      id: bed.id,
+      ward: bed.ward,
+      status: to,
+      patient: patient.name,
+      doctor: patient.doctor,
+      admitted: "Just now",
+    };
     incoming = { ...state.incoming, [bed.ward]: rest };
   } else if (bed.status === "discharging") {
     // The patient leaves when the bed goes for cleaning.
@@ -129,7 +136,10 @@ export const guides: Record<
     title: "Clear a discharge bottleneck",
     summary: "Two beds are held by patients ready to leave. Free one up for the next admission.",
     steps: [
-      { label: "Select a bed marked Discharging", done: (s) => selectedBed(s)?.status === "discharging" },
+      {
+        label: "Select a bed marked Discharging",
+        done: (s) => selectedBed(s)?.status === "discharging",
+      },
       { label: "Request sanitization", done: (s) => s.last?.to === "cleaning" },
       { label: "Mark the bed ready", done: (s) => s.last?.to === "available" },
     ],

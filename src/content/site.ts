@@ -217,7 +217,11 @@ export const workflowSteps: { title: string; body: string; icon: LucideIcon }[] 
     body: "A patient profile is created or found.",
     icon: UserPlus,
   },
-  { title: "Appointment", body: "A visit is booked with an available doctor.", icon: CalendarClock },
+  {
+    title: "Appointment",
+    body: "A visit is booked with an available doctor.",
+    icon: CalendarClock,
+  },
   { title: "Consultation", body: "The clinician sees the patient and history.", icon: Stethoscope },
   {
     title: "Clinical Documentation",

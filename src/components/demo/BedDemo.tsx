@@ -1,5 +1,15 @@
 import { useReducer } from "react";
-import { ArrowRight, BedDouble, Check, RotateCcw, Sparkles, Stethoscope, UserRound, Users, X } from "lucide-react";
+import {
+  ArrowRight,
+  BedDouble,
+  Check,
+  RotateCcw,
+  Sparkles,
+  Stethoscope,
+  UserRound,
+  Users,
+  X,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { rosters, shifts, wards, type Bed, type BedStatus } from "@/content/bed-demo-data";
@@ -31,7 +41,8 @@ const dotTone: Record<BedStatus, string> = {
   available: "bg-muted-foreground/40",
 };
 
-const focusRing = "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden";
+const focusRing =
+  "focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden";
 
 function Segmented<T extends string>({
   label,
@@ -47,7 +58,11 @@ function Segmented<T extends string>({
   hint?: T | undefined;
 }) {
   return (
-    <div role="group" aria-label={label} className="flex w-max gap-1 rounded-lg border border-border bg-surface p-1">
+    <div
+      role="group"
+      aria-label={label}
+      className="flex w-max gap-1 rounded-lg border border-border bg-surface p-1"
+    >
       {options.map((o) => (
         <button
           key={o.id}
@@ -130,11 +145,15 @@ export function BedDemo() {
   const bed = selectedBed(state);
   const target = guideTarget(state);
   const guide = state.guide ? guides[state.guide.id] : null;
-  const guideDone = guide !== null && state.guide !== null && state.guide.step >= guide.steps.length;
+  const guideDone =
+    guide !== null && state.guide !== null && state.guide.step >= guide.steps.length;
   const action = bed ? nextAction[bed.status] : null;
   const blocked = bed?.status === "available" && waiting.length === 0;
   const actionHinted =
-    state.guide !== null && !guideDone && bed !== undefined && state.guide.step > (state.guide.id === "admit" ? 1 : 0);
+    state.guide !== null &&
+    !guideDone &&
+    bed !== undefined &&
+    state.guide.step > (state.guide.id === "admit" ? 1 : 0);
 
   return (
     <div className="rounded-2xl border border-border bg-card shadow-preview">
@@ -174,9 +193,21 @@ export function BedDemo() {
               value={`${summary.occupancy}%`}
               note={`${summary.patients} of ${summary.total} beds`}
             />
-            <Counter label="Awaiting cleaning" value={String(summary.cleaning)} note="Beds being sanitized" />
-            <Counter label="Available" value={String(summary.available)} note="Ready for admission" />
-            <Counter label="Incoming" value={String(waiting.length)} note="Patients waiting for a bed" />
+            <Counter
+              label="Awaiting cleaning"
+              value={String(summary.cleaning)}
+              note="Beds being sanitized"
+            />
+            <Counter
+              label="Available"
+              value={String(summary.available)}
+              note="Ready for admission"
+            />
+            <Counter
+              label="Incoming"
+              value={String(waiting.length)}
+              note="Patients waiting for a bed"
+            />
           </div>
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
@@ -244,7 +275,10 @@ export function BedDemo() {
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="text-base font-bold">Bed {bed.id}</h3>
                   <span className="flex items-center gap-1.5 text-xs font-semibold">
-                    <span className={cn("size-2 rounded-full", dotTone[bed.status])} aria-hidden="true" />
+                    <span
+                      className={cn("size-2 rounded-full", dotTone[bed.status])}
+                      aria-hidden="true"
+                    />
                     {statusLabel[bed.status]}
                   </span>
                 </div>
@@ -263,7 +297,9 @@ export function BedDemo() {
                       aria-current={s === bed.status ? "step" : undefined}
                       className={cn(
                         "flex-1 border-t-2 pt-1.5 text-[0.6875rem] font-medium",
-                        s === bed.status ? "border-primary text-primary-dark" : "border-border text-muted-foreground",
+                        s === bed.status
+                          ? "border-primary text-primary-dark"
+                          : "border-border text-muted-foreground",
                       )}
                     >
                       {statusLabel[s]}
@@ -271,7 +307,10 @@ export function BedDemo() {
                   ))}
                 </ol>
                 <Button
-                  className={cn("mt-4 w-full", actionHinted && !blocked && "ring-2 ring-primary/40 ring-offset-2")}
+                  className={cn(
+                    "mt-4 w-full",
+                    actionHinted && !blocked && "ring-2 ring-primary/40 ring-offset-2",
+                  )}
                   disabled={blocked}
                   onClick={() => dispatch({ type: "advance", bedId: bed.id })}
                 >
@@ -310,7 +349,10 @@ export function BedDemo() {
                     type="button"
                     aria-label="Close walkthrough"
                     onClick={() => dispatch({ type: "endGuide" })}
-                    className={cn("-m-1.5 rounded-md p-1.5 text-muted-foreground hover:text-foreground", focusRing)}
+                    className={cn(
+                      "-m-1.5 rounded-md p-1.5 text-muted-foreground hover:text-foreground",
+                      focusRing,
+                    )}
                   >
                     <X className="size-4" aria-hidden="true" />
                   </button>

@@ -61,7 +61,7 @@ function FeatureCard({ module, index }: { module: PlatformModule; index: number 
 
   return (
     <Reveal delay={(index % 3) * 80} className={cn("md:col-span-1", cell)}>
-      <article className="group flex h-full flex-col rounded-[1.25rem] border border-border bg-card p-6 shadow-card transition-colors hover:border-primary/40 sm:p-8">
+      <article className="group flex h-full flex-col rounded-[1.25rem] border border-border bg-card p-6 shadow-card transition-[border-color,box-shadow,translate] duration-300 ease-out hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-float motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-8">
         <div className={cn("flex flex-1 flex-col gap-8", split && "lg:flex-row lg:items-center")}>
           <div className={cn(split && "lg:w-[42%] lg:shrink-0")}>
             <span className="flex size-11 items-center justify-center rounded-xl bg-accent text-primary-dark">
@@ -75,7 +75,7 @@ function FeatureCard({ module, index }: { module: PlatformModule; index: number 
               >
                 {title}
                 <ArrowUpRight
-                  className="size-4 text-muted-foreground transition-colors group-hover:text-primary"
+                  className="size-4 text-muted-foreground transition-[color,translate] duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary motion-reduce:transition-none"
                   aria-hidden="true"
                 />
               </Link>

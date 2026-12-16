@@ -27,13 +27,15 @@ export function LegalPage({
               <div>
                 <h2 className="font-display text-base font-bold">Placeholder page</h2>
                 <p className="mt-1 leading-relaxed text-muted-foreground">
-                  Wardline's {documentName} has not been published yet. This page reserves its
-                  place and is not a legal document.
+                  Wardline's {documentName} has not been published yet. This page reserves its place
+                  and is not a legal document.
                 </p>
               </div>
             </div>
 
-            <h2 className="mt-12 text-2xl font-bold">What the final document is expected to cover</h2>
+            <h2 className="mt-12 text-2xl font-bold">
+              What the final document is expected to cover
+            </h2>
             <ul className="mt-6 flex flex-col divide-y divide-border border-y border-border">
               {topics.map((topic) => (
                 <li key={topic} className="py-4 text-foreground/80">

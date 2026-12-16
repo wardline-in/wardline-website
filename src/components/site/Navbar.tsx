@@ -22,9 +22,8 @@ import { cn } from "@/lib/utils";
 import { Logo } from "./Logo";
 
 const linkBase =
-  "relative inline-flex h-10 items-center gap-1 rounded-md px-3 text-sm font-medium text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring cursor-pointer";
-const activeMark =
-  "text-foreground after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:rounded-full after:bg-primary";
+  "relative inline-flex h-10 items-center gap-1 rounded-md px-3 text-sm font-medium text-foreground/70 transition-colors duration-200 after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-200 hover:text-foreground hover:after:scale-x-100 motion-reduce:after:transition-none focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring cursor-pointer";
+const activeMark = "text-foreground after:scale-x-100!";
 
 type MenuItem = { label: string; description: string; hash?: string };
 
@@ -75,9 +74,7 @@ function NavDropdown({
               className="flex flex-col items-start gap-0.5 px-3 py-2.5"
             >
               <span className="text-sm font-semibold text-foreground">{item.label}</span>
-              <span className="line-clamp-1 text-xs text-muted-foreground">
-                {item.description}
-              </span>
+              <span className="line-clamp-1 text-xs text-muted-foreground">{item.description}</span>
             </Link>
           </DropdownMenuItem>
         ))}
@@ -192,7 +189,10 @@ export function Navbar() {
                 <Menu className="size-5" aria-hidden="true" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="flex w-[88%] flex-col gap-0 overflow-y-auto p-0 sm:max-w-sm">
+            <SheetContent
+              side="right"
+              className="flex w-[88%] flex-col gap-0 overflow-y-auto p-0 sm:max-w-sm"
+            >
               <div className="border-b border-border px-6 py-5">
                 <SheetTitle asChild>
                   <div>
@@ -203,8 +203,18 @@ export function Navbar() {
                 <SheetDescription className="sr-only">Site navigation</SheetDescription>
               </div>
               <nav aria-label="Mobile" className="flex flex-1 flex-col gap-6 px-3 py-6">
-                <MobileGroup title="Platform" to="/platform" items={platformItems} onNavigate={close} />
-                <MobileGroup title="Solutions" to="/solutions" items={solutionItems} onNavigate={close} />
+                <MobileGroup
+                  title="Platform"
+                  to="/platform"
+                  items={platformItems}
+                  onNavigate={close}
+                />
+                <MobileGroup
+                  title="Solutions"
+                  to="/solutions"
+                  items={solutionItems}
+                  onNavigate={close}
+                />
                 <div>
                   <p className="px-3 text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
                     Company

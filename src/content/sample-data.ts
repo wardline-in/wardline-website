@@ -21,11 +21,46 @@ export const schedule: {
   status: string;
   tone: Tone;
 }[] = [
-  { time: "09:00", patient: "Ananya Rao", doctor: "Dr. Menon", dept: "Cardiology", status: "Completed", tone: "muted" },
-  { time: "09:30", patient: "Rahul Verma", doctor: "Dr. Iyer", dept: "Orthopedics", status: "In consultation", tone: "primary" },
-  { time: "10:00", patient: "Meera Nair", doctor: "Dr. Khan", dept: "General Medicine", status: "Waiting", tone: "warning" },
-  { time: "10:15", patient: "Arjun Patel", doctor: "Dr. Menon", dept: "Cardiology", status: "Checked in", tone: "info" },
-  { time: "10:45", patient: "Fatima Sheikh", doctor: "Dr. Das", dept: "Pediatrics", status: "Scheduled", tone: "muted" },
+  {
+    time: "09:00",
+    patient: "Ananya Rao",
+    doctor: "Dr. Menon",
+    dept: "Cardiology",
+    status: "Completed",
+    tone: "muted",
+  },
+  {
+    time: "09:30",
+    patient: "Rahul Verma",
+    doctor: "Dr. Iyer",
+    dept: "Orthopedics",
+    status: "In consultation",
+    tone: "primary",
+  },
+  {
+    time: "10:00",
+    patient: "Meera Nair",
+    doctor: "Dr. Khan",
+    dept: "General Medicine",
+    status: "Waiting",
+    tone: "warning",
+  },
+  {
+    time: "10:15",
+    patient: "Arjun Patel",
+    doctor: "Dr. Menon",
+    dept: "Cardiology",
+    status: "Checked in",
+    tone: "info",
+  },
+  {
+    time: "10:45",
+    patient: "Fatima Sheikh",
+    doctor: "Dr. Das",
+    dept: "Pediatrics",
+    status: "Scheduled",
+    tone: "muted",
+  },
 ];
 
 export const activity: {
@@ -37,11 +72,51 @@ export const activity: {
   status: string;
   tone: Tone;
 }[] = [
-  { patient: "Ananya Rao", id: "WL-10482", event: "Consultation completed", dept: "Cardiology", time: "09:24", status: "Billing", tone: "info" },
-  { patient: "Rahul Verma", id: "WL-10477", event: "Case sheet updated", dept: "Orthopedics", time: "09:41", status: "In consultation", tone: "primary" },
-  { patient: "Meera Nair", id: "WL-10491", event: "Checked in", dept: "General Medicine", time: "09:52", status: "Waiting", tone: "warning" },
-  { patient: "Vikram Singh", id: "WL-10466", event: "Payment received", dept: "Radiology", time: "09:58", status: "Closed", tone: "muted" },
-  { patient: "Lakshmi Pillai", id: "WL-10493", event: "Registered", dept: "Front desk", time: "10:03", status: "New", tone: "primary" },
+  {
+    patient: "Ananya Rao",
+    id: "WL-10482",
+    event: "Consultation completed",
+    dept: "Cardiology",
+    time: "09:24",
+    status: "Billing",
+    tone: "info",
+  },
+  {
+    patient: "Rahul Verma",
+    id: "WL-10477",
+    event: "Case sheet updated",
+    dept: "Orthopedics",
+    time: "09:41",
+    status: "In consultation",
+    tone: "primary",
+  },
+  {
+    patient: "Meera Nair",
+    id: "WL-10491",
+    event: "Checked in",
+    dept: "General Medicine",
+    time: "09:52",
+    status: "Waiting",
+    tone: "warning",
+  },
+  {
+    patient: "Vikram Singh",
+    id: "WL-10466",
+    event: "Payment received",
+    dept: "Radiology",
+    time: "09:58",
+    status: "Closed",
+    tone: "muted",
+  },
+  {
+    patient: "Lakshmi Pillai",
+    id: "WL-10493",
+    event: "Registered",
+    dept: "Front desk",
+    time: "10:03",
+    status: "New",
+    tone: "primary",
+  },
 ];
 
 export const departments = [
@@ -68,13 +143,62 @@ export const patients: {
   status: string;
   tone: Tone;
 }[] = [
-  { name: "Ananya Rao", id: "WL-10482", meta: "34 · F", dept: "Cardiology", status: "Billing", tone: "info" },
-  { name: "Rahul Verma", id: "WL-10477", meta: "46 · M", dept: "Orthopedics", status: "In consultation", tone: "primary" },
-  { name: "Meera Nair", id: "WL-10491", meta: "29 · F", dept: "General Medicine", status: "Waiting", tone: "warning" },
-  { name: "Arjun Patel", id: "WL-10488", meta: "61 · M", dept: "Cardiology", status: "Checked in", tone: "info" },
-  { name: "Fatima Sheikh", id: "WL-10495", meta: "7 · F", dept: "Pediatrics", status: "Scheduled", tone: "muted" },
-  { name: "Vikram Singh", id: "WL-10466", meta: "52 · M", dept: "Radiology", status: "Closed", tone: "muted" },
-  { name: "Lakshmi Pillai", id: "WL-10493", meta: "68 · F", dept: "General Medicine", status: "New", tone: "primary" },
+  {
+    name: "Ananya Rao",
+    id: "WL-10482",
+    meta: "34 · F",
+    dept: "Cardiology",
+    status: "Billing",
+    tone: "info",
+  },
+  {
+    name: "Rahul Verma",
+    id: "WL-10477",
+    meta: "46 · M",
+    dept: "Orthopedics",
+    status: "In consultation",
+    tone: "primary",
+  },
+  {
+    name: "Meera Nair",
+    id: "WL-10491",
+    meta: "29 · F",
+    dept: "General Medicine",
+    status: "Waiting",
+    tone: "warning",
+  },
+  {
+    name: "Arjun Patel",
+    id: "WL-10488",
+    meta: "61 · M",
+    dept: "Cardiology",
+    status: "Checked in",
+    tone: "info",
+  },
+  {
+    name: "Fatima Sheikh",
+    id: "WL-10495",
+    meta: "7 · F",
+    dept: "Pediatrics",
+    status: "Scheduled",
+    tone: "muted",
+  },
+  {
+    name: "Vikram Singh",
+    id: "WL-10466",
+    meta: "52 · M",
+    dept: "Radiology",
+    status: "Closed",
+    tone: "muted",
+  },
+  {
+    name: "Lakshmi Pillai",
+    id: "WL-10493",
+    meta: "68 · F",
+    dept: "General Medicine",
+    status: "New",
+    tone: "primary",
+  },
 ];
 
 export const journey = [
@@ -93,12 +217,54 @@ export const invoices: {
   status: string;
   tone: Tone;
 }[] = [
-  { no: "INV-2291", patient: "Ananya Rao", items: "Consultation, ECG", amount: "₹2,400", status: "Paid", tone: "primary" },
-  { no: "INV-2292", patient: "Vikram Singh", items: "X-ray, Consultation", amount: "₹1,850", status: "Paid", tone: "primary" },
-  { no: "INV-2293", patient: "Rahul Verma", items: "Consultation", amount: "₹800", status: "Draft", tone: "muted" },
-  { no: "INV-2294", patient: "Arjun Patel", items: "Consultation, Lab panel", amount: "₹3,150", status: "Partially paid", tone: "warning" },
-  { no: "INV-2295", patient: "Meera Nair", items: "Consultation", amount: "₹800", status: "Unpaid", tone: "destructive" },
-  { no: "INV-2296", patient: "Lakshmi Pillai", items: "Registration", amount: "₹200", status: "Paid", tone: "primary" },
+  {
+    no: "INV-2291",
+    patient: "Ananya Rao",
+    items: "Consultation, ECG",
+    amount: "₹2,400",
+    status: "Paid",
+    tone: "primary",
+  },
+  {
+    no: "INV-2292",
+    patient: "Vikram Singh",
+    items: "X-ray, Consultation",
+    amount: "₹1,850",
+    status: "Paid",
+    tone: "primary",
+  },
+  {
+    no: "INV-2293",
+    patient: "Rahul Verma",
+    items: "Consultation",
+    amount: "₹800",
+    status: "Draft",
+    tone: "muted",
+  },
+  {
+    no: "INV-2294",
+    patient: "Arjun Patel",
+    items: "Consultation, Lab panel",
+    amount: "₹3,150",
+    status: "Partially paid",
+    tone: "warning",
+  },
+  {
+    no: "INV-2295",
+    patient: "Meera Nair",
+    items: "Consultation",
+    amount: "₹800",
+    status: "Unpaid",
+    tone: "destructive",
+  },
+  {
+    no: "INV-2296",
+    patient: "Lakshmi Pillai",
+    items: "Registration",
+    amount: "₹200",
+    status: "Paid",
+    tone: "primary",
+  },
 ];
 
 export const collections = [42, 58, 51, 66, 73, 61, 79];
