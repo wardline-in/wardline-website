@@ -161,7 +161,6 @@ export type Solution = {
   /** Indexes into `workflowSteps` where this team does its work. */
   steps: number[];
   /** One line on the team's place in a visit. */
-  role: string;
   /** Whether the team supervises the steps it is marked on or carries them out. */
   involvement: "oversight" | "operational";
   icon: LucideIcon;
@@ -194,7 +193,6 @@ export const solutions: Solution[] = [
       },
     ],
     steps: [0, 1, 2, 3, 4, 5],
-    role: "Oversees every step of the visit and reads the reporting that comes out of it.",
     involvement: "oversight",
     icon: Building2,
   },
@@ -223,7 +221,6 @@ export const solutions: Solution[] = [
       },
     ],
     steps: [2, 3],
-    role: "Sees the patient, records the encounter, and hands the visit on.",
     involvement: "operational",
     icon: Stethoscope,
   },
@@ -252,7 +249,6 @@ export const solutions: Solution[] = [
       },
     ],
     steps: [0, 1],
-    role: "Opens the visit: finds or creates the patient record and books the appointment.",
     involvement: "operational",
     icon: ConciergeBell,
   },
@@ -281,7 +277,6 @@ export const solutions: Solution[] = [
       },
     ],
     steps: [4, 5],
-    role: "Closes the visit: bills what was recorded and accounts for what was paid.",
     involvement: "operational",
     icon: Wallet,
   },

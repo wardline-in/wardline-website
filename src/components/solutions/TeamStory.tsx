@@ -4,17 +4,16 @@ import { useState } from "react";
 import { ScreenPreview } from "@/components/dashboard/ScreenPreview";
 import { Reveal } from "@/components/site/Reveal";
 import { Container, Eyebrow } from "@/components/site/Section";
-import { WorkflowStrip } from "@/components/site/WorkflowStrip";
 import type { Solution } from "@/content/site";
 import { swapPreviewVariants } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 /**
- * One team: its place in a visit, then the problems it faces. Choosing a problem swaps the preview
+ * One team and the problems it faces. Choosing a problem swaps the preview
  * to the screen that answers it; every problem's text stays readable without interacting.
  */
 export function TeamStory({ solution, index }: { solution: Solution; index: number }) {
-  const { id, audience, heading, intro, problems, steps, role } = solution;
+  const { id, audience, heading, intro, problems } = solution;
   const [selected, setSelected] = useState(0);
   // The first preview is server-rendered and stays put; previews chosen afterwards slide in.
   const [switched, setSwitched] = useState(false);
@@ -31,15 +30,6 @@ export function TeamStory({ solution, index }: { solution: Solution; index: numb
               {heading}
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-muted-foreground">{intro}</p>
-
-            <div className="mt-8">
-              <p className="text-sm font-semibold text-foreground">{role}</p>
-              <WorkflowStrip
-                className="mt-3"
-                active={steps}
-                label={`Steps of a patient visit handled by ${audience.toLowerCase()}`}
-              />
-            </div>
 
             <p className="mt-10 text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
               Choose a problem to see the screen that answers it
