@@ -76,7 +76,7 @@ export const privacyPolicy: LegalDocument = {
         "The website relies on outside services to operate. Those known from how the site is currently built are:",
         {
           list: [
-            "Lovable, which hosts the website and its database and sends the notification email.",
+            "Cloudflare, which hosts the website and its database and sends the notification email.",
             "Google Fonts, which supplies the typefaces. Your browser contacts Google to download them.",
           ],
         },

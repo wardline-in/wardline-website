@@ -1,1 +1,0 @@
-ALTER TABLE public.demo_requests ADD COLUMN suspected_spam boolean NOT NULL DEFAULT false;
