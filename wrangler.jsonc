@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wardline-website",
+  // SSR wrapper around @tanstack/react-start/server-entry (error page + security headers).
+  "main": "src/server.ts",
+  // Must not be newer than the installed workerd runtime (see node_modules/workerd/package.json).
+  "compatibility_date": "2026-12-08",
+  // TanStack Start keeps per-request context in node:async_hooks.
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "upload_source_maps": true,
+}
