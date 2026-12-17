@@ -8,6 +8,15 @@
   // TanStack Start keeps per-request context in node:async_hooks.
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
+
+  // Canonical site is https://wardline.in (SITE_URL); www redirects there via a zone Redirect Rule.
+  "routes": [
+    { "pattern": "wardline.in", "custom_domain": true },
+    { "pattern": "www.wardline.in", "custom_domain": true },
+  ],
+  // wardline-website.wardline-in.workers.dev stays on; previews need it. Preview URLs are public.
+  "workers_dev": true,
+  "preview_urls": true,
   "upload_source_maps": true,
 
   // Demo requests (D1 database wardline-website, created 2026-12-17, region APAC).

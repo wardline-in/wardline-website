@@ -1,11 +1,17 @@
 # Domain: wardline.in
 
-## Current state (verified 2026-12-17)
+## Current state (2026-12-17)
 
-- The nameservers are `davina.ns.cloudflare.com` and `hans.ns.cloudflare.com`, so the zone is on
-  Cloudflare.
-- `wardline.in` has no A or AAAA record, and `www.wardline.in` does not resolve. Nothing is live,
-  so connecting the Worker cannot break an existing site.
+- The zone is on Cloudflare: nameservers `davina.ns.cloudflare.com` and
+  `hans.ns.cloudflare.com`, Free plan.
+- `wardline.in` and `www.wardline.in` are **custom domains of the `wardline-website` Worker**,
+  declared in `routes` in `wrangler.jsonc`. Cloudflare manages their DNS records and certificates;
+  there are no hand-made A or CNAME records for them.
+- Other hosts in the zone belong to other systems. Leave them alone from this repo:
+  - `api.wardline.in` and `app.wardline.in` are CNAMEs to Railway. They are DNS-only, not proxied,
+    so zone TLS settings don't apply to them.
+  - The Email Sending records for this site are on `cf-bounce.wardline.in` and
+    `_dmarc.wardline.in` (see CLOUDFLARE.md).
 
 ## Target architecture
 
@@ -28,27 +34,29 @@ The code treats `https://wardline.in`, with no `www` and no trailing slash, as c
 
 ## DNS and routing setup
 
-Do this only when ready to go live. It changes production DNS.
+Both hostnames are declared in `wrangler.jsonc`, so every deploy keeps them attached:
 
-1. **Connect the apex:**
-   - In **Workers & Pages → wardline-website → Settings → Domains & Routes**, add the custom domain
-     `wardline.in`.
-   - Cloudflare creates the proxied DNS record and the edge certificate. You don't create an A
-     record yourself.
-2. **Connect `www`:**
-   - Add the custom domain `www.wardline.in` to the same Worker. This gives the hostname DNS and a
-     certificate.
-   - Then go to **Rules → Redirect Rules** and create a rule: when the hostname equals
-     `www.wardline.in`, do a dynamic redirect to
-     `concat("https://wardline.in", http.request.uri.path)`.
-   - Status 301, preserve the query string.
+```jsonc
+"routes": [
+  { "pattern": "wardline.in", "custom_domain": true },
+  { "pattern": "www.wardline.in", "custom_domain": true },
+],
+```
+
+1. **Attach or re-attach:** after a build, run `bunx wrangler triggers deploy`. This applies routes
+   without uploading code. A normal `wrangler deploy` applies them too.
+2. **www → apex:** `src/server.ts` answers any `www.wardline.in` request with a 301 to the same path
+   and query on `https://wardline.in` (tested in `src/test/server-redirect.test.ts`). Static files
+   on `www` are served without running the Worker, so they don't redirect. That is harmless:
+   pages redirect, and canonical tags point at the apex. A zone Redirect Rule would also cover
+   static files, but it lives outside the repo.
 3. **Email Service records:** onboarding `wardline.in` for sending adds SPF/DKIM (and, for Email
    Routing, MX) records. Before accepting them, check whether `wardline.in` already receives mail
    somewhere else. MX records from Email Routing would take over that mail.
 
 ## HTTPS
 
-Set these under **SSL/TLS**:
+Zone settings under **SSL/TLS** (all four confirmed or set on 2026-12-17; minimum TLS raised from 1.0):
 
 | Setting                  | Value         |
 | ------------------------ | ------------- |
@@ -59,7 +67,8 @@ Set these under **SSL/TLS**:
 
 - The Worker already sends `Strict-Transport-Security: max-age=31536000`, without
   `includeSubDomains` or `preload`.
-- Add `includeSubDomains` only once every `*.wardline.in` host serves HTTPS.
+- Add `includeSubDomains` only once every `*.wardline.in` host serves HTTPS, including the
+  Railway-hosted `api.` and `app.` subdomains.
 - Submit to the HSTS preload list only after that has been stable for months; leaving the list is
   slow.
 
