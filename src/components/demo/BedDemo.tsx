@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef } from "react";
+import { useReducer } from "react";
 import {
   ArrowRight,
   Check,
@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 
 import { Render3D } from "@/components/site/Render3D";
-import { useScrollFade } from "@/components/site/use-scroll-fade";
 import { Button } from "@/components/ui/button";
 import { rosters, shifts, wards, type Bed, type BedStatus } from "@/content/bed-demo-data";
 import { bedVisuals, wardVisuals, type Visual } from "@/content/visuals";
@@ -30,7 +29,6 @@ import {
   type GuideId,
   type LogEntry,
 } from "@/lib/bed-demo";
-import { prefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const tileTone: Record<BedStatus, string> = {
@@ -70,7 +68,11 @@ function Segmented<T extends string>({
     <div
       role="group"
       aria-label={label}
-      className="flex w-max gap-1 rounded-lg border border-border bg-surface p-1"
+      className={cn(
+        "gap-1 rounded-lg border border-border bg-surface p-1",
+        // With images, phones get one column per option so every option stays on screen.
+        images ? "grid grid-cols-3 sm:flex sm:w-max" : "flex w-max",
+      )}
     >
       {options.map((o) => (
         <button
@@ -80,7 +82,8 @@ function Segmented<T extends string>({
           onClick={() => onChange(o.id)}
           className={cn(
             "inline-flex min-h-9 items-center gap-1.5 rounded-md px-3 text-sm font-semibold whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground",
-            images && "pl-1.5",
+            images &&
+              "flex-col px-1.5 py-1.5 text-center text-xs leading-tight whitespace-normal sm:flex-row sm:py-0 sm:pr-3 sm:text-left sm:text-sm sm:whitespace-nowrap",
             focusRing,
             o.id === value && "bg-card text-primary-dark shadow-card",
             o.id === hint && o.id !== value && "text-primary-dark ring-2 ring-primary/50",
@@ -191,17 +194,6 @@ function BedTile({
 /** Hands-on bed management demo. Everything runs in the page on sample data; nothing is saved. */
 export function BedDemo() {
   const [state, dispatch] = useReducer(bedDemoReducer, undefined, initialState);
-  const wardStripRef = useRef<HTMLDivElement>(null);
-  useScrollFade(wardStripRef);
-
-  // On narrow screens the ward strip scrolls sideways: keep the selected ward in view.
-  useEffect(() => {
-    const strip = wardStripRef.current;
-    const option = strip?.querySelector<HTMLElement>('[aria-pressed="true"]');
-    if (!strip || !option || strip.scrollWidth <= strip.clientWidth) return;
-    const left = option.offsetLeft - (strip.clientWidth - option.offsetWidth) / 2;
-    strip.scrollTo({ left, behavior: prefersReducedMotion() ? "auto" : "smooth" });
-  }, [state.ward]);
   const summary = wardSummary(state.beds, state.ward);
   const changedBed = state.undid?.bedId ?? state.last?.bedId;
   const live = state.moves > 0;
@@ -225,10 +217,7 @@ export function BedDemo() {
   return (
     <div className="rounded-2xl border border-border bg-card shadow-preview">
       <div className="flex flex-col gap-4 border-b border-border p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
-        <div
-          ref={wardStripRef}
-          className="scroll-fade-x relative -mx-4 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0"
-        >
+        <div className="py-1">
           <Segmented
             label="Ward"
             options={wards}
@@ -331,6 +320,36 @@ export function BedDemo() {
                 />
               ))}
           </div>
+
+          {bed && action ? (
+            // Phones and tablets: the bed panel sits below the grid, so keep its next step in reach.
+            <div className="sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-10 mt-3 flex items-center gap-3 rounded-xl border border-border bg-card p-2.5 pl-3 shadow-float animate-fade-swap lg:hidden">
+              <div className="min-w-0 flex-1">
+                <p className="flex items-center gap-1.5 text-sm font-bold whitespace-nowrap">
+                  Bed {bed.id}
+                  <span
+                    className={cn("size-2 rounded-full", dotTone[bed.status])}
+                    aria-hidden="true"
+                  />
+                </p>
+                <p className="truncate text-xs text-muted-foreground">
+                  {statusLabel[bed.status]} · {bed.patient ?? "No patient"}
+                </p>
+              </div>
+              <Button
+                size="sm"
+                className={cn(
+                  "shrink-0",
+                  actionHinted && !blocked && "ring-2 ring-primary/40 ring-offset-2",
+                )}
+                disabled={blocked}
+                onClick={() => dispatch({ type: "advance", bedId: bed.id })}
+              >
+                {blocked ? "No incoming patients" : action.label}
+                {blocked ? null : <ArrowRight aria-hidden="true" />}
+              </Button>
+            </div>
+          ) : null}
 
           <div className="mt-5 grid gap-3 rounded-xl border border-border bg-card p-4 text-sm sm:grid-cols-3">
             <div className="flex items-start gap-2.5">
