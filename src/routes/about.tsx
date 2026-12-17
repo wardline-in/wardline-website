@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 
 import { LeadershipSection } from "@/components/about/LeadershipSection";
 import { FinalCTA } from "@/components/site/FinalCTA";
+import { HeroPhoto } from "@/components/site/HeroPhoto";
 import { PageHero } from "@/components/site/PageHero";
 import { Render3D } from "@/components/site/Render3D";
 import { Reveal } from "@/components/site/Reveal";
@@ -31,15 +32,7 @@ function AboutPage() {
         eyebrow="About Wardline"
         title="A healthcare technology company focused on simpler operations."
         lead="Wardline builds connected software for hospitals and healthcare organizations. We believe the work behind patient care runs better when the systems supporting it work together."
-        visual={
-          <Render3D
-            visual={visuals.abstractCluster}
-            sizes="320px"
-            decorative
-            eager
-            className="motion-float mx-auto hidden w-80 lg:block"
-          />
-        }
+        visual={<HeroPhoto page="about" />}
       />
 
       <Section>
