@@ -4,19 +4,19 @@
 
 I looked at every page at desktop width. These sections are text-only and feel empty or flat:
 
-| Page | Section | What is missing |
-| --- | --- | --- |
-| Home | "Technology that brings healthcare together." | Text and three small icons in a tall white band |
-| Home | Clinical Operations, Billing and Department cards in the feature grid | Three near-identical text cards in a row |
-| Home | "Every workflow, working together." | Six small flat icons on a line |
-| Home | "Built for the people who keep healthcare moving." | Four identical text columns |
-| Home | "Built with healthcare operations in mind." | Empty left half under the heading |
-| Platform | Opening block | Right half of the page is blank |
-| Platform | "How a visit moves through the platform." | Same flat icon row as the homepage |
-| Solutions | Opening block | Right half blank; the four team sections share one layout |
-| Solutions | "Four teams, one visit." | Text cards only |
-| About | Opening block, "What we work on." and the values list | Text only, wide empty columns |
-| All | Final call-to-action panel | Flat dark panel |
+| Page      | Section                                                               | What is missing                                           |
+| --------- | --------------------------------------------------------------------- | --------------------------------------------------------- |
+| Home      | "Technology that brings healthcare together."                         | Text and three small icons in a tall white band           |
+| Home      | Clinical Operations, Billing and Department cards in the feature grid | Three near-identical text cards in a row                  |
+| Home      | "Every workflow, working together."                                   | Six small flat icons on a line                            |
+| Home      | "Built for the people who keep healthcare moving."                    | Four identical text columns                               |
+| Home      | "Built with healthcare operations in mind."                           | Empty left half under the heading                         |
+| Platform  | Opening block                                                         | Right half of the page is blank                           |
+| Platform  | "How a visit moves through the platform."                             | Same flat icon row as the homepage                        |
+| Solutions | Opening block                                                         | Right half blank; the four team sections share one layout |
+| Solutions | "Four teams, one visit."                                              | Text cards only                                           |
+| About     | Opening block, "What we work on." and the values list                 | Text only, wide empty columns                             |
+| All       | Final call-to-action panel                                            | Flat dark panel                                           |
 
 Left as they are, on purpose: the main product previews, the interactive bed demo, the product tabs, the module stories on Platform, the leadership block, the Contact page and the legal pages. Their whitespace is doing its job, or the form needs to stay undistracted.
 
