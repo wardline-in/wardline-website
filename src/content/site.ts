@@ -31,6 +31,34 @@ export const company = {
     "Connected healthcare technology that simplifies hospital operations, clinical workflows, and patient management.",
 };
 
+/** Copy for /demo, the full-page bed demo. Its guided tasks come from `guides` in lib/bed-demo. */
+export const demoPage = {
+  eyebrow: "Interactive demo",
+  title: "Run a ward for a minute.",
+  lead: "Select a bed, move it through discharge and cleaning, and admit the next patient. The counters and staffing ratio follow every change.",
+  note: "Interactive demo with illustrative data. Nothing you do here is saved.",
+  tryEyebrow: "Things to try",
+  tryTitle: "Three ways into the ward.",
+  shiftTip: {
+    title: "Change the shift",
+    summary:
+      "Switch between morning, evening and night to see the nurses on duty and the staffing ratio change.",
+  },
+};
+
+/** Copy for the header's Platform and Solutions menus. */
+export const navigation = {
+  platform: { intro: "How the Wardline platform fits together", overview: "Platform overview" },
+  solutions: { intro: "Wardline for every healthcare team", overview: "All solutions" },
+  demo: {
+    navLabel: "Try it",
+    eyebrow: "Try it",
+    title: "Run a ward for a minute.",
+    body: "Move beds through discharge and cleaning, then admit the next patient.",
+    cta: "Open the bed demo",
+  },
+};
+
 export type ModuleId =
   "patients" | "appointments" | "clinical" | "billing" | "departments" | "analytics";
 
@@ -154,6 +182,8 @@ export type Solution = {
   id: SolutionId;
   audience: string;
   heading: string;
+  /** One line for the navigation menu. */
+  summary: string;
   points: string[];
   intro: string;
   /** Each problem names the product screen that answers it. */
@@ -172,6 +202,7 @@ export const solutions: Solution[] = [
     id: "administrators",
     audience: "Hospital Administrators",
     heading: "For hospital administrators",
+    summary: "Answers that cut across departments, in one place.",
     points: ["Operational visibility", "Department coordination", "Management reporting"],
     intro:
       "Running a hospital means answering questions that cut across departments. Wardline keeps those answers in one place.",
@@ -200,6 +231,7 @@ export const solutions: Solution[] = [
     id: "clinicians",
     audience: "Doctors and Clinicians",
     heading: "For doctors and clinicians",
+    summary: "Documentation that stays close to the consultation.",
     points: ["Clinical documentation", "Patient information", "Consultation workflows"],
     intro:
       "Time with patients is limited. Wardline is designed to keep documentation close to the consultation and out of its way.",
@@ -228,6 +260,7 @@ export const solutions: Solution[] = [
     id: "front-desk",
     audience: "Front Desk Teams",
     heading: "For front-desk teams",
+    summary: "A fast, clear starting point for every visit.",
     points: ["Patient registration", "Appointment scheduling", "Queue coordination"],
     intro:
       "The front desk sets the pace for the rest of the visit. Wardline gives it a fast, clear starting point.",
@@ -256,6 +289,7 @@ export const solutions: Solution[] = [
     id: "finance",
     audience: "Finance and Billing Teams",
     heading: "For finance teams",
+    summary: "Bills that reflect what happened during the visit.",
     points: ["Billing workflows", "Payment records", "Financial operations"],
     intro:
       "Billing works best when it reflects what actually happened during a visit. Wardline connects the two.",
@@ -356,25 +390,47 @@ export const securityPoints: { title: string; body: string; icon: LucideIcon }[]
 export const values: { title: string; body: string; icon: LucideIcon }[] = [
   {
     title: "Simplicity",
-    body: "Healthcare is complex enough. Software should reduce steps, not add them.",
+    body: "Every task should take fewer steps, not more. Healthcare is complex enough without software adding to it.",
     icon: FileText,
   },
   {
     title: "Reliability",
-    body: "Hospitals do not pause. The tools they depend on should be dependable.",
+    body: "Hospitals do not pause, so the tools behind patient care have to be dependable through every shift.",
     icon: ShieldCheck,
   },
   {
     title: "Connected thinking",
-    body: "We design for how departments work together, not for one screen at a time.",
+    body: "We design for how work passes between departments, not for one screen at a time.",
     icon: Activity,
   },
   {
     title: "Continuous improvement",
-    body: "We keep refining the platform as we learn from the people who use it.",
+    body: "We keep refining Wardline as we learn more about how healthcare teams actually work.",
     icon: LineChart,
   },
 ];
+
+/** Section copy for /about. The founder profile is `founder`; the values list is `values`. */
+export const aboutPage = {
+  work: {
+    eyebrow: "What we work on",
+    title: "The operational side of healthcare.",
+    lead: "Wardline is a platform for healthcare operations. Registration, appointments, clinical documentation, billing, departments, and reporting are built as parts of one system, so each step of a visit starts from what the last one recorded.",
+  },
+  purpose: {
+    eyebrow: "Mission and vision",
+    title: "Why Wardline exists.",
+    mission:
+      "Make healthcare operations simpler, more connected, and easier to access for every team that runs them.",
+    vision:
+      "Healthcare organizations that run with clarity, with every team working from the same current information.",
+  },
+  values: {
+    eyebrow: "Values",
+    title: "How we build.",
+    lead: "Four principles we apply to every screen and workflow in Wardline.",
+  },
+};
 
 /** Official Wardline profiles, shown in the footer, on Contact and beside the leadership profile. */
 export type SocialLabel = "LinkedIn" | "Instagram" | "YouTube" | "X" | "Facebook";

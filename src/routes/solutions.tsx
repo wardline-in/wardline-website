@@ -40,6 +40,8 @@ function SolutionsPage() {
                 visual={teamVisuals[id]}
                 sizes="216px"
                 decorative
+                stage
+                stageDelay={i * 1.7}
                 className={i % 2 === 1 ? "mt-10 w-full" : "w-full"}
               />
             ))}

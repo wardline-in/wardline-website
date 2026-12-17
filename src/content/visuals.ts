@@ -32,13 +32,30 @@ import floatPulse1x from "@/assets/3d/float-pulse-160.webp";
 import floatPulse2x from "@/assets/3d/float-pulse-320.webp";
 import abstractCluster1x from "@/assets/3d/abstract-cluster-320.webp";
 import abstractCluster2x from "@/assets/3d/abstract-cluster-640.webp";
-import abstractShield1x from "@/assets/3d/abstract-shield-320.webp";
-import abstractShield2x from "@/assets/3d/abstract-shield-640.webp";
+import securityRecords1x from "@/assets/3d/security-records-320.webp";
+import securityRecords2x from "@/assets/3d/security-records-640.webp";
+import aboutClinic1x from "@/assets/3d/about-clinic-320.webp";
+import aboutClinic2x from "@/assets/3d/about-clinic-640.webp";
 import abstractGlass1x from "@/assets/3d/abstract-glass-320.webp";
 import abstractGlass2x from "@/assets/3d/abstract-glass-640.webp";
 import featDepartments1x from "@/assets/3d/feat-departments-160.webp";
 import featDepartments2x from "@/assets/3d/feat-departments-320.webp";
-import type { SolutionId } from "@/content/site";
+import bedOccupied1x from "@/assets/3d/bed-occupied-160.webp";
+import bedOccupied2x from "@/assets/3d/bed-occupied-320.webp";
+import bedDischarging1x from "@/assets/3d/bed-discharging-160.webp";
+import bedDischarging2x from "@/assets/3d/bed-discharging-320.webp";
+import bedCleaning1x from "@/assets/3d/bed-cleaning-160.webp";
+import bedCleaning2x from "@/assets/3d/bed-cleaning-320.webp";
+import bedAvailable1x from "@/assets/3d/bed-available-160.webp";
+import bedAvailable2x from "@/assets/3d/bed-available-320.webp";
+import wardEmergency1x from "@/assets/3d/ward-emergency-160.webp";
+import wardEmergency2x from "@/assets/3d/ward-emergency-320.webp";
+import wardIcu1x from "@/assets/3d/ward-icu-160.webp";
+import wardIcu2x from "@/assets/3d/ward-icu-320.webp";
+import wardGeneral1x from "@/assets/3d/ward-general-160.webp";
+import wardGeneral2x from "@/assets/3d/ward-general-320.webp";
+import type { BedStatus, WardId } from "@/content/bed-demo-data";
+import type { ModuleId, SolutionId } from "@/content/site";
 
 export type Visual = {
   src: string;
@@ -172,9 +189,17 @@ export const visuals = {
     height: 320,
     alt: "",
   },
-  abstractShield: {
-    src: abstractShield1x,
-    src2x: abstractShield2x,
+  securityRecords: {
+    src: securityRecords1x,
+    src2x: securityRecords2x,
+    width: 320,
+    width2x: 640,
+    height: 320,
+    alt: "",
+  },
+  aboutClinic: {
+    src: aboutClinic1x,
+    src2x: aboutClinic2x,
     width: 320,
     width2x: 640,
     height: 320,
@@ -186,6 +211,62 @@ export const visuals = {
     width: 320,
     width2x: 640,
     height: 320,
+    alt: "",
+  },
+  bedOccupied: {
+    src: bedOccupied1x,
+    src2x: bedOccupied2x,
+    width: 160,
+    width2x: 320,
+    height: 160,
+    alt: "",
+  },
+  bedDischarging: {
+    src: bedDischarging1x,
+    src2x: bedDischarging2x,
+    width: 160,
+    width2x: 320,
+    height: 160,
+    alt: "",
+  },
+  bedCleaning: {
+    src: bedCleaning1x,
+    src2x: bedCleaning2x,
+    width: 160,
+    width2x: 320,
+    height: 160,
+    alt: "",
+  },
+  bedAvailable: {
+    src: bedAvailable1x,
+    src2x: bedAvailable2x,
+    width: 160,
+    width2x: 320,
+    height: 160,
+    alt: "",
+  },
+  wardEmergency: {
+    src: wardEmergency1x,
+    src2x: wardEmergency2x,
+    width: 160,
+    width2x: 320,
+    height: 160,
+    alt: "",
+  },
+  wardIcu: {
+    src: wardIcu1x,
+    src2x: wardIcu2x,
+    width: 160,
+    width2x: 320,
+    height: 160,
+    alt: "",
+  },
+  wardGeneral: {
+    src: wardGeneral1x,
+    src2x: wardGeneral2x,
+    width: 160,
+    width2x: 320,
+    height: 160,
     alt: "",
   },
   featDepartments: {
@@ -207,6 +288,30 @@ export const stepVisuals: Visual[] = [
   visuals.stepBilling,
   visuals.stepReporting,
 ];
+
+/** The bed demo: one render per bed status and one per ward. Decorative; the text names both. */
+export const bedVisuals: Record<BedStatus, Visual> = {
+  occupied: visuals.bedOccupied,
+  discharging: visuals.bedDischarging,
+  cleaning: visuals.bedCleaning,
+  available: visuals.bedAvailable,
+};
+
+export const wardVisuals: Record<WardId, Visual> = {
+  emergency: visuals.wardEmergency,
+  icu: visuals.wardIcu,
+  general: visuals.wardGeneral,
+};
+
+/** One render per platform module, for the navigation menus. */
+export const moduleVisuals: Record<ModuleId, Visual> = {
+  patients: visuals.stepRegistration,
+  appointments: visuals.stepAppointment,
+  clinical: visuals.stepConsultation,
+  billing: visuals.stepBilling,
+  departments: visuals.featDepartments,
+  analytics: visuals.stepReporting,
+};
 
 export const teamVisuals: Record<SolutionId, Visual> = {
   administrators: visuals.teamAdministrators,

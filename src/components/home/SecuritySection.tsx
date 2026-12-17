@@ -15,10 +15,11 @@ export function SecuritySection() {
             lead="Healthcare information is sensitive and healthcare work is continuous. Wardline is designed with both in view, from who can see a record to how the platform behaves through a working day."
           />
           <Render3D
-            visual={visuals.abstractShield}
-            sizes="224px"
+            visual={visuals.securityRecords}
+            sizes="288px"
             decorative
-            className="motion-float mt-10 hidden w-56 lg:block"
+            stage
+            className="mt-10 hidden w-72 lg:block"
           />
         </Reveal>
         <Reveal delay={100}>

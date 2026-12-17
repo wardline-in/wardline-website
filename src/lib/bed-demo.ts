@@ -10,6 +10,22 @@ import {
 
 export type GuideId = "admit" | "discharge";
 
+/** One bed move, newest first in `BedDemoState.log`. `patient` is who was in, or entered, the bed. */
+export type LogEntry = {
+  id: number;
+  bedId: string;
+  ward: WardId;
+  from: BedStatus;
+  to: BedStatus;
+  patient?: string;
+};
+
+/** What Undo restores: the beds and everything derived from the last move. */
+type Snapshot = Pick<BedDemoState, "beds" | "incoming" | "last" | "log" | "selected">;
+
+export const LOG_LIMIT = 5;
+const HISTORY_LIMIT = 20;
+
 export type BedDemoState = {
   ward: WardId;
   shift: ShiftId;
@@ -19,6 +35,12 @@ export type BedDemoState = {
   /** The most recent bed change, for the status message and guided steps. */
   last: { bedId: string; from: BedStatus; to: BedStatus } | null;
   guide: { id: GuideId; step: number } | null;
+  log: LogEntry[];
+  history: Snapshot[];
+  /** Counts moves and undos; a new value marks a fresh change for the animations. */
+  moves: number;
+  /** Set by Undo: the bed that went back, and the status it went back to. */
+  undid: { bedId: string; status: BedStatus } | null;
 };
 
 export type BedDemoAction =
@@ -28,6 +50,7 @@ export type BedDemoAction =
   | { type: "advance"; bedId: string }
   | { type: "guide"; id: GuideId }
   | { type: "endGuide" }
+  | { type: "undo" }
   | { type: "reset" };
 
 export const statusLabel: Record<BedStatus, string> = {
@@ -56,6 +79,10 @@ export function initialState(): BedDemoState {
     selected: null,
     last: null,
     guide: null,
+    log: [],
+    history: [],
+    moves: 0,
+    undid: null,
   };
 }
 
@@ -154,6 +181,53 @@ export function guideTarget(state: BedDemoState): { ward: WardId; status: BedSta
     : { ward: "general", status: "discharging" };
 }
 
+/** Adds a completed move to the log and remembers the state before it, for Undo. */
+function record(prev: BedDemoState, next: BedDemoState): BedDemoState {
+  const last = next.last;
+  if (!last) return next;
+  const before = prev.beds.find((b) => b.id === last.bedId);
+  const after = next.beds.find((b) => b.id === last.bedId);
+  const patient = after?.patient ?? before?.patient;
+  const entry: LogEntry = {
+    id: prev.moves + 1,
+    bedId: last.bedId,
+    ward: after?.ward ?? prev.ward,
+    from: last.from,
+    to: last.to,
+    ...(patient ? { patient } : {}),
+  };
+  const snapshot: Snapshot = {
+    beds: prev.beds,
+    incoming: prev.incoming,
+    last: prev.last,
+    log: prev.log,
+    selected: prev.selected,
+  };
+  return {
+    ...next,
+    moves: prev.moves + 1,
+    undid: null,
+    log: [entry, ...prev.log].slice(0, LOG_LIMIT),
+    history: [snapshot, ...prev.history].slice(0, HISTORY_LIMIT),
+  };
+}
+
+/** Puts back the state from before the last move. A running guide re-checks its steps. */
+function undo(state: BedDemoState): BedDemoState {
+  const [snapshot, ...history] = state.history;
+  if (!snapshot) return state;
+  const restored: BedDemoState = {
+    ...state,
+    ...snapshot,
+    history,
+    moves: state.moves + 1,
+    undid: state.last ? { bedId: state.last.bedId, status: state.last.from } : null,
+  };
+  return restored.guide
+    ? progressGuide({ ...restored, guide: { id: restored.guide.id, step: 0 } })
+    : restored;
+}
+
 function progressGuide(state: BedDemoState): BedDemoState {
   if (!state.guide) return state;
   const steps = guides[state.guide.id].steps;
@@ -170,8 +244,12 @@ export function bedDemoReducer(state: BedDemoState, action: BedDemoAction): BedD
       return { ...state, shift: action.shift };
     case "select":
       return progressGuide({ ...state, selected: action.bedId });
-    case "advance":
-      return progressGuide(advanceBed(state, action.bedId));
+    case "advance": {
+      const next = advanceBed(state, action.bedId);
+      return next === state ? state : progressGuide(record(state, next));
+    }
+    case "undo":
+      return undo(state);
     case "guide":
       // A guide starts from the sample data so its steps are always possible.
       return progressGuide({
