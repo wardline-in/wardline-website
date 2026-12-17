@@ -23,10 +23,10 @@ You need a Cloudflare account with the `wardline.in` zone; the zone already uses
 nameservers. Each step below is done once.
 
 1. **Log in:** `bunx wrangler login`, then check the account with `bunx wrangler whoami`.
-2. **Create the D1 database:** `bunx wrangler d1 create wardline-website`. Copy the printed
-   `database_id` into `wrangler.jsonc`, replacing the all-zero placeholder, and commit it. The id
-   is not a secret.
-3. **Apply the schema:** `bunx wrangler d1 migrations apply wardline-website --remote`.
+2. **Create the D1 database** (done 2026-12-17): `wardline-website`, region APAC, id
+   `32753950-9d21-4682-a362-9b9e783416a4`, already in `wrangler.jsonc`.
+3. **Apply the schema** (done 2026-12-17, `0001`): for later migrations, run
+   `bunx wrangler d1 migrations apply wardline-website --remote`.
 4. **Onboard email:**
    - In the dashboard, go to **Compute → Email Service**.
    - Onboard `wardline.in` for sending; Cloudflare adds the DNS records it needs.

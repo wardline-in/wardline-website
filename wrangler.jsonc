@@ -10,13 +10,13 @@
   "observability": { "enabled": true },
   "upload_source_maps": true,
 
-  // Demo requests. Create with `wrangler d1 create wardline-website`, then paste the id here.
+  // Demo requests (D1 database wardline-website, created 2026-12-17, region APAC).
   // Schema lives in migrations/ and is applied with `wrangler d1 migrations apply`.
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "wardline-website",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "32753950-9d21-4682-a362-9b9e783416a4",
       "migrations_dir": "migrations",
     },
   ],
