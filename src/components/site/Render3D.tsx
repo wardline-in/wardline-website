@@ -2,8 +2,10 @@ import type { Visual } from "@/content/visuals";
 import { cn } from "@/lib/utils";
 
 /**
- * One 3D render. Dimensions are always reserved, so nothing shifts while it loads. Renders load
- * lazily unless they sit in the first screen (`eager`); `priority` marks the page's main image.
+ * One 3D render. Dimensions are always reserved, so nothing shifts while it loads. Every render
+ * loads lazily, so one that is hidden at the current screen width is never downloaded, and one in
+ * the first screen still loads at once. `priority` is for the single render that is a page's main
+ * visual at every width: it loads eagerly, at high priority.
  * `decorative` hides the render from assistive technology; otherwise its own alt text is used.
  */
 export function Render3D({
@@ -11,7 +13,6 @@ export function Render3D({
   sizes,
   className,
   decorative = false,
-  eager = false,
   priority = false,
 }: {
   visual: Visual;
@@ -19,7 +20,6 @@ export function Render3D({
   sizes: string;
   className?: string;
   decorative?: boolean;
-  eager?: boolean;
   priority?: boolean;
 }) {
   return (
@@ -31,7 +31,7 @@ export function Render3D({
       height={visual.height}
       alt={decorative ? "" : visual.alt}
       aria-hidden={decorative ? true : undefined}
-      loading={eager || priority ? "eager" : "lazy"}
+      loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
       decoding="async"
       draggable={false}

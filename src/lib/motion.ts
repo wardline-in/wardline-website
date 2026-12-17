@@ -80,9 +80,15 @@ let gsapBundle: Promise<GsapBundle> | undefined;
  * render: the dynamic imports keep both libraries out of the server bundle and the first paint.
  */
 export function loadGsap(): Promise<GsapBundle> {
+  // Never on the server: nothing is cached, so the browser still gets its own load.
+  if (typeof window === "undefined") {
+    return Promise.reject(new Error("GSAP loads in the browser only"));
+  }
   gsapBundle ??= Promise.all([import("gsap"), import("gsap/ScrollTrigger")])
     .then(([{ gsap }, { ScrollTrigger }]) => {
       gsap.registerPlugin(ScrollTrigger);
+      // Development only: lets a browser check count live triggers. Not in the published site.
+      if (import.meta.env.DEV) Reflect.set(window, "__gsap", { gsap, ScrollTrigger });
       return { gsap, ScrollTrigger };
     })
     .catch((error: unknown) => {
@@ -99,17 +105,27 @@ let stopLayoutWatch: (() => void) | undefined;
 /**
  * Keeps ScrollTrigger positions fresh while the page height changes (fonts, images, tab swaps).
  * One shared observer serves every caller: it starts with the first and is disconnected, with its
- * pending timer cleared, when the last one releases. Returns the release function; call it in the
- * effect cleanup, exactly once.
+ * pending timer cleared, when the last one releases. A burst of size changes schedules one refresh.
+ * Returns the release function; call it in the effect cleanup (calling it again does nothing).
  */
 export function watchLayout(ScrollTrigger: GsapBundle["ScrollTrigger"]): () => void {
-  if (typeof ResizeObserver === "undefined") return () => {};
+  if (typeof document === "undefined" || typeof ResizeObserver === "undefined") return () => {};
   layoutWatchers += 1;
   if (!stopLayoutWatch) {
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const observer = new ResizeObserver(() => {
+    let seen: string | undefined;
+    const observer = new ResizeObserver(([entry]) => {
+      const rect = entry?.contentRect;
+      const size = rect ? `${Math.round(rect.width)}x${Math.round(rect.height)}` : "";
+      // The observer reports once on start, and may repeat a size: neither needs a refresh.
+      const changed = seen !== undefined && size !== seen;
+      seen = size;
+      if (!changed) return;
       clearTimeout(timer);
-      timer = setTimeout(() => ScrollTrigger.refresh(), 200);
+      timer = setTimeout(() => {
+        timer = undefined;
+        ScrollTrigger.refresh();
+      }, 200);
     });
     observer.observe(document.body);
     stopLayoutWatch = () => {

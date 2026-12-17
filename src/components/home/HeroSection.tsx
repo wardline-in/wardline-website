@@ -61,20 +61,20 @@ export function HeroSection() {
               depth={0.5}
               className="animate-rise-in pointer-events-none absolute -top-16 -left-14 hidden w-24 lg:block xl:w-28 [animation-delay:420ms]"
             >
-              <Render3D visual={visuals.floatCross} sizes="112px" decorative eager />
+              <Render3D visual={visuals.floatCross} sizes="112px" decorative />
             </Parallax>
             <ScreenPreview screen="overview" className="relative" />
             <Parallax
               depth={1}
               className="animate-rise-in pointer-events-none absolute -top-12 right-[24%] hidden w-16 lg:block xl:w-20 [animation-delay:600ms]"
             >
-              <Render3D visual={visuals.floatCalendar} sizes="80px" decorative eager />
+              <Render3D visual={visuals.floatCalendar} sizes="80px" decorative />
             </Parallax>
             <Parallax
               depth={0.8}
               className="animate-rise-in pointer-events-none absolute right-[9%] -bottom-12 hidden w-16 lg:block xl:w-20 [animation-delay:740ms]"
             >
-              <Render3D visual={visuals.floatPulse} sizes="80px" decorative eager />
+              <Render3D visual={visuals.floatPulse} sizes="80px" decorative />
             </Parallax>
 
             {/* Outer wrapper: one-off entrance. Inner frame: the endless float. */}

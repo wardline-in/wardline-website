@@ -32,7 +32,7 @@ function SolutionsPage() {
         visual={
           <div
             aria-hidden="true"
-            className="hidden max-w-md grid-cols-2 gap-x-6 gap-y-2 justify-self-end lg:grid"
+            className="hidden w-full max-w-md grid-cols-2 gap-x-6 gap-y-2 justify-self-end lg:grid"
           >
             {solutions.map(({ id }, i) => (
               <Render3D
@@ -40,7 +40,6 @@ function SolutionsPage() {
                 visual={teamVisuals[id]}
                 sizes="216px"
                 decorative
-                eager
                 className={i % 2 === 1 ? "mt-10 w-full" : "w-full"}
               />
             ))}

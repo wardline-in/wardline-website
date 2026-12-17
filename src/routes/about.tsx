@@ -36,7 +36,6 @@ function AboutPage() {
             visual={visuals.abstractCluster}
             sizes="320px"
             decorative
-            eager
             className="motion-float mx-auto hidden w-80 lg:block"
           />
         }
