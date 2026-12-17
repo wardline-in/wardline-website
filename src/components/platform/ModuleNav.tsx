@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 
 import { Container } from "@/components/site/Section";
 import { useActiveSection } from "@/components/site/use-active-section";
+import { useScrollFade } from "@/components/site/use-scroll-fade";
 import { modules } from "@/content/site";
 import { prefersReducedMotion, tabIndicatorTransition } from "@/lib/motion";
 import { cn } from "@/lib/utils";
@@ -13,6 +14,7 @@ const ids = modules.map((module) => module.id);
 export function ModuleNav() {
   const active = useActiveSection(ids);
   const listRef = useRef<HTMLUListElement>(null);
+  useScrollFade(listRef);
 
   // On narrow screens the bar scrolls sideways: keep the current module's link in view.
   useEffect(() => {
@@ -31,7 +33,7 @@ export function ModuleNav() {
       <Container>
         <ul
           ref={listRef}
-          className="relative -mx-5 flex gap-1 overflow-x-auto px-5 py-2.5 sm:mx-0 sm:px-0"
+          className="scroll-fade-x relative -mx-5 flex gap-1 overflow-x-auto px-5 py-2.5 sm:mx-0 sm:px-0 xl:gap-0"
         >
           {modules.map(({ id, title, icon: Icon }) => {
             const current = id === active;
@@ -41,7 +43,7 @@ export function ModuleNav() {
                   href={`#${id}`}
                   aria-current={current ? "true" : undefined}
                   className={cn(
-                    "relative flex min-h-11 items-center gap-2 rounded-lg px-3.5 text-sm font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden",
+                    "relative flex min-h-11 items-center gap-2 rounded-lg px-3.5 text-sm xl:px-3 font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden",
                     current ? "text-primary-dark" : "text-muted-foreground hover:text-foreground",
                   )}
                 >

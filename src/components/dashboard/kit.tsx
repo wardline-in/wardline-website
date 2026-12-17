@@ -5,7 +5,7 @@ import {
   Building2,
   CalendarClock,
   LayoutDashboard,
-  Receipt,
+  ReceiptIndianRupee,
   Search,
   Settings,
   Stethoscope,
@@ -80,7 +80,7 @@ const appNav: { label: AppSection; icon: LucideIcon }[] = [
   { label: "Patients", icon: Users },
   { label: "Appointments", icon: CalendarClock },
   { label: "Clinical", icon: Stethoscope },
-  { label: "Billing", icon: Receipt },
+  { label: "Billing", icon: ReceiptIndianRupee },
   { label: "Departments", icon: Building2 },
   { label: "Reports", icon: BarChart3 },
 ];

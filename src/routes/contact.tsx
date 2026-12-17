@@ -73,7 +73,7 @@ function ContactPage() {
                     className="inline-flex items-center gap-3 text-foreground underline-offset-4 transition-colors hover:text-primary-dark hover:underline"
                   >
                     <Mail className="size-4 shrink-0 text-primary-dark" aria-hidden="true" />
-                    <span className="break-all">{contactDetails.email}</span>
+                    <span>{contactDetails.emailLabel}</span>
                   </a>
                 </li>
                 <li>

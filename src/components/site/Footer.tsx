@@ -10,20 +10,9 @@ import { SocialLinks } from "./SocialLinks";
 const linkClass =
   "text-sm text-ink-foreground/70 transition-colors hover:text-ink-foreground focus-visible:outline-hidden focus-visible:underline";
 
-function Soon({ children }: { children: string }) {
+function Column({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <span className="inline-flex items-center gap-2 text-sm text-ink-foreground/45">
-      {children}
-      <span className="rounded-sm border border-ink-foreground/20 px-1.5 py-0.5 text-[0.625rem] font-semibold tracking-wider uppercase">
-        Soon
-      </span>
-    </span>
-  );
-}
-
-function Column({ title, id, children }: { title: string; id?: string; children: ReactNode }) {
-  return (
-    <div id={id}>
+    <div>
       <h2 className="type-eyebrow text-ink-foreground">{title}</h2>
       <ul className="mt-4 flex flex-col gap-3">{children}</ul>
     </div>
@@ -43,7 +32,7 @@ export function Footer() {
             <ul className="mt-6 flex flex-col gap-2">
               <li>
                 <a href={`mailto:${contactDetails.email}`} className={linkClass}>
-                  {contactDetails.email}
+                  {contactDetails.emailLabel}
                 </a>
               </li>
               <li>
@@ -61,7 +50,7 @@ export function Footer() {
             <SocialLinks tone="ink" className="mt-6" />
           </div>
 
-          <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3">
             <Column title="Company">
               <li>
                 <Link to="/about" className={linkClass}>
@@ -72,9 +61,6 @@ export function Footer() {
                 <Link to="/contact" className={linkClass}>
                   Contact
                 </Link>
-              </li>
-              <li>
-                <Soon>Careers</Soon>
               </li>
             </Column>
             <Column title="Platform">
@@ -92,14 +78,6 @@ export function Footer() {
                 <Link to="/solutions" className={linkClass}>
                   Solutions
                 </Link>
-              </li>
-            </Column>
-            <Column title="Resources" id="resources">
-              <li>
-                <Soon>Documentation</Soon>
-              </li>
-              <li>
-                <Soon>Blog</Soon>
               </li>
             </Column>
             <Column title="Legal">

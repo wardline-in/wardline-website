@@ -221,9 +221,6 @@ export function Navbar() {
           <Link to="/about" className={linkBase} activeProps={{ className: activeMark }}>
             About
           </Link>
-          <a href="#resources" className={linkBase}>
-            Resources
-          </a>
         </nav>
 
         <div className="ml-auto hidden items-center gap-2 border-l border-border pl-5 lg:ml-0 lg:flex">
@@ -284,15 +281,6 @@ export function Navbar() {
                       >
                         About
                       </Link>
-                    </li>
-                    <li>
-                      <a
-                        href="#resources"
-                        onClick={close}
-                        className="flex min-h-11 items-center rounded-lg px-3 text-[0.9375rem] font-medium hover:bg-surface"
-                      >
-                        Resources
-                      </a>
                     </li>
                     <li>
                       <Link

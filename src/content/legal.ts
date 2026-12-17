@@ -1,48 +1,40 @@
 /**
- * Draft legal documents. Text in [[double brackets]] is a placeholder for business or legal
- * information that has not been supplied; it renders highlighted. Nothing here has been reviewed
- * by a lawyer. Do not fill a placeholder with a guess.
+ * Legal documents. In a draft, text in [[double brackets]] is a placeholder for business or legal
+ * information that has not been supplied; it renders highlighted. Do not fill a placeholder with a
+ * guess. The privacy policy was approved for publication by the owner on 17 December 2026; it has
+ * not been reviewed by a lawyer.
  */
 export type LegalBlock = string | { list: string[] };
 export type LegalSection = { title: string; blocks: LegalBlock[] };
 export type LegalDocument = {
-  /** Shown in the status panel. Update when the text changes. */
+  /** A draft shows the review status panel and stays out of search; a final document does not. */
+  status: "draft" | "final";
+  /** Shown at the top of the page. Update when the text changes. */
   lastEdited: string;
   verified: string[];
   pending: string[];
   sections: LegalSection[];
 };
 
-const contactLine =
-  "Questions about this document can be sent to wardline.in@gmail.com or through the contact page.";
+const contactLine = "Questions about this document can be sent through the contact page.";
 
 export const privacyPolicy: LegalDocument = {
-  lastEdited: "16 December 2026",
-  verified: [
-    "The website address (wardline.in) and contact email (wardline.in@gmail.com).",
-    "The fields the demo request form collects, and that submitted requests are stored and emailed to Wardline.",
-    "That the website loads its fonts from Google Fonts.",
-  ],
-  pending: [
-    "Legal entity name and registered address of the organization responsible for this website.",
-    "Applicable law and the rights it gives you.",
-    "How long demo requests are kept.",
-    "The complete list of service providers that handle website data.",
-    "Whether visitor analytics are in use.",
-    "Review and approval by a qualified legal adviser.",
-  ],
+  status: "final",
+  lastEdited: "17 December 2026",
+  verified: [],
+  pending: [],
   sections: [
     {
-      title: "1. Who this policy covers",
+      title: "1. Who we are and what this policy covers",
       blocks: [
-        "This policy describes how information is handled when you visit the Wardline website or send a demo request through it. It does not cover the Wardline software platform itself, which would be governed by a separate agreement with each customer organization.",
-        "The organization responsible for this website is [[legal entity name]], [[registered address]].",
+        "This website, wardline.in, is operated by Wardline Pvt. Ltd. (“Wardline”, “we”, “us”). For the personal data described here, Wardline is the Data Fiduciary under India's Digital Personal Data Protection Act, 2023.",
+        "This policy explains what we collect when you visit the website or send a demo request through it, why we collect it, and the choices you have. It does not cover the Wardline software platform, which is governed by a separate agreement with each customer organization.",
       ],
     },
     {
-      title: "2. Information collected",
+      title: "2. Information we collect",
       blocks: [
-        "When you submit the demo request form, the website collects what you type into it:",
+        "When you submit the demo request form, we collect what you type into it:",
         {
           list: [
             "Full name",
@@ -53,74 +45,93 @@ export const privacyPolicy: LegalDocument = {
           ],
         },
         "The website does not ask for patient information or health records. Please do not include any in your message.",
-        "As with most websites, the services that deliver this site receive technical information needed to serve pages, such as your IP address and browser type. [[what the hosting provider logs and for how long]].",
+        "When you visit any page, the services that deliver the website receive the technical information needed to serve it, such as your IP address, browser type and the pages you request.",
       ],
     },
     {
-      title: "3. Why the information is used",
+      title: "3. Why we use it",
       blocks: [
-        "Demo request details are used to respond to your request and to arrange and prepare a demo for your organization.",
-        "[[any other purposes, such as follow-up communication, and the legal basis for each]].",
+        "We use demo request details only to respond to your request, to arrange and prepare a demo for your organization, and to follow up with you about that request. We process them on the basis of the consent you give by submitting the form.",
+        "We use technical information only to deliver the website, keep it secure and prevent abuse, such as limiting repeated form submissions.",
+        "We do not sell your personal data, and we do not use it for advertising.",
       ],
     },
     {
-      title: "4. How information is handled and stored",
+      title: "4. How we store and protect it",
       blocks: [
-        "Each demo request is stored in the website's database, and a notification containing the request is emailed to Wardline. Website visitors cannot read stored requests.",
-        "[[Country or region where the data is stored]].",
+        "Each demo request is sent to us over an encrypted connection, stored in the website's database, and sent to Wardline's inbox as an email notification. Website visitors cannot read stored requests, and access is limited to the people at Wardline who handle demo requests.",
+        "Our service providers may store or process data in data centres outside India. Where they do, we rely on their contractual and security commitments to protect it.",
+        "No method of transmission or storage is completely secure, but we take reasonable security safeguards to prevent personal data breaches. If a breach affects your data, we will inform you and the Data Protection Board of India as the law requires.",
       ],
     },
     {
       title: "5. Service providers",
       blocks: [
-        "The website relies on outside services to operate. Those known from how the site is currently built are:",
+        "We use outside services to run the website. They handle data only to provide their service to us:",
         {
           list: [
-            "Cloudflare, which hosts the website and its database and sends the notification email.",
-            "Google Fonts, which supplies the typefaces. Your browser contacts Google to download them.",
+            "Cloudflare, which hosts the website and its database, records technical request logs, and sends the notification email.",
+            "Google Fonts, which supplies the website's typefaces. Your browser contacts Google to download them, which shares your IP address with Google.",
+            "The email provider Wardline uses to receive demo request notifications.",
           ],
         },
-        "[[complete list of service providers and their roles]].",
       ],
     },
     {
-      title: "6. How long information is kept",
-      blocks: ["[[Retention period for demo requests and the criteria used to decide it]]."],
-    },
-    {
-      title: "7. Security",
+      title: "6. How long we keep it",
       blocks: [
-        "Demo requests are sent over an encrypted connection and stored where the public website cannot read them. No method of transmission or storage is completely secure, and this draft makes no guarantee of security.",
-        "[[description of organizational security practices]].",
+        "We keep demo request details for 12 months after our last contact with you about the request, then delete them from the database and our inbox. If you ask us to delete them sooner, we will, unless the law requires us to keep them.",
+        "Technical request logs are kept by Cloudflare for a short period under its own retention settings.",
       ],
     },
     {
-      title: "8. Your choices and how to contact Wardline",
+      title: "7. Your rights",
       blocks: [
-        "You can ask what information Wardline holds from your demo request, or ask for it to be corrected or deleted, by writing to wardline.in@gmail.com.",
-        "[[Rights available under applicable law and how requests are handled, including response times]].",
+        "Under the Digital Personal Data Protection Act, 2023, you can:",
+        {
+          list: [
+            "Ask for a summary of the personal data we hold about you and how we use it.",
+            "Ask us to correct, complete or update it.",
+            "Withdraw your consent and ask us to erase it.",
+            "Nominate another person to exercise these rights on your behalf if you die or become unable to do so.",
+            "Raise a grievance with us, and, if you are not satisfied with our response, complain to the Data Protection Board of India.",
+          ],
+        },
+        "Withdrawing consent does not affect anything we did with your data before you withdrew it. To use any of these rights, contact us as described below. We may ask you to confirm your identity first.",
       ],
     },
     {
-      title: "9. Cookies and analytics",
+      title: "8. Cookies and analytics",
       blocks: [
-        "The website's own code does not set advertising cookies. [[whether visitor analytics are enabled and, if so, what they record]].",
+        "The website's own code does not set cookies and does not use analytics, advertising or tracking tools.",
       ],
     },
     {
-      title: "10. Changes to this policy",
+      title: "9. Children",
       blocks: [
-        "This policy may be updated. The date of the latest edit is shown at the top of this page.",
-        contactLine,
+        "The website is meant for healthcare organizations and their staff. It is not directed at children, and we do not knowingly collect personal data from anyone under 18.",
+      ],
+    },
+    {
+      title: "10. Contact and grievances",
+      blocks: [
+        "For questions about this policy, to use your rights, or to raise a grievance, contact Suresh Kumar, Chief Executive Officer, through the contact page or the email link at the bottom of this page. We will respond within the time required by applicable law.",
+      ],
+    },
+    {
+      title: "11. Changes to this policy",
+      blocks: [
+        "We may update this policy. The date of the latest change is shown at the top of this page.",
       ],
     },
   ],
 };
 
 export const termsOfService: LegalDocument = {
+  status: "draft",
   lastEdited: "16 December 2026",
   verified: [
-    "The website address (wardline.in) and contact email (wardline.in@gmail.com).",
+    "The website address (wardline.in) and contact email.",
     "That product screens shown on this website use illustrative sample data.",
   ],
   pending: [
