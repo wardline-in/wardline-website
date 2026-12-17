@@ -13,7 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-import markAsset from "@/assets/wardline-mark-sm.png.asset.json";
+import markAsset from "@/assets/wardline-mark-sm.png";
 import type { Tone } from "@/content/sample-data";
 import { cn } from "@/lib/utils";
 
@@ -107,7 +107,7 @@ export function AppShell({
       >
         <div className="flex items-center gap-2 px-2">
           <img
-            src={markAsset.url}
+            src={markAsset}
             alt=""
             width={160}
             height={105}
