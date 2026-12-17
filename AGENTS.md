@@ -71,5 +71,5 @@ so an edge case can be judged against the reason.
 - `main` is production: every merge deploys to wardline.in through Cloudflare Workers Builds. Work on a branch and merge through a pull request with green CI. Why: a broken `main` is a broken site.
 - History on `main` is never rewritten (no force-push, no rebase of pushed commits). Why: deploys and reviews refer to those commits.
 - Keep secrets out of the repo: `.env` and `.dev.vars` are local only; production values are set with `wrangler secret put` or in the dashboard. Why: the repository is public.
-- Pull request preview builds use the production bindings (same D1 database, same email). Test the form on previews sparingly. Why: previews write real rows and send real mail.
+- Treat pull request previews as production data: unless configured otherwise they share the D1 database and email recipient. Test the form on previews sparingly. Why: a preview submission can write a real row and send real mail.
 - Wrangler deploys use the config the build generates (`.wrangler/deploy/config.json` → `dist/server/wrangler.json`); run `wrangler deploy` without `--config`. Why: `--config wrangler.jsonc` bypasses the build's redirect and ships an unbuilt Worker.

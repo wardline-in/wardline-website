@@ -42,6 +42,6 @@ and CSRF protection against abuse.
   - `wardline.in` must be onboarded to Email Service.
 - **Rate limiter:** approximate and per Cloudflare location. It stops floods, not a distributed
   bot. Turnstile remains an option if spam appears.
-- **Previews:** preview versions share production bindings (see CLOUDFLARE.md).
+- **Previews:** previews likely share the production bindings; check on the first preview (see CLOUDFLARE.md).
 - **Legal copy:** the privacy draft now names Cloudflare as host, database and email provider.
   This needs legal review.

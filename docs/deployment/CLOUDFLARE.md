@@ -43,25 +43,34 @@ nameservers. Each step below is done once.
 7. **Connect GitHub (Workers Builds):**
    - Go to **Workers & Pages → Create → Import a repository**, choose `wardline-in/wardline-website`,
      and keep the Worker name `wardline-website` (it must match `name` in `wrangler.jsonc`).
-   - Build command: `bun run build`
-   - Deploy command: `npx wrangler deploy`
+   - Build command: `bun run build`. **[unverified]** The Workers Builds docs don't say whether the
+     build image has bun or detects `bun.lock`. If the first build fails at install or build, set
+     the build command to `npm i -g bun@1.3.14 && bun install --frozen-lockfile && bun run build`.
+   - Deploy command: `npx wrangler deploy` (the default).
    - Production branch: `main`
-   - Turn on **Builds for non-production branches**, with deploy command
-     `npx wrangler versions upload`.
+   - Under **Settings → Build → Branch control**, turn on **Enable Preview Builds**. The preview
+     command defaults to `npx wrangler preview`, which creates a Worker Preview and its URL; this
+     needs Wrangler 4.135.0 or later, and the repo has 4.173. For GitHub, Cloudflare posts the
+     preview URL as a pull-request comment.
    - No build-time variables are needed: the client bundle reads no `VITE_*` values.
+   - Build settings live in the Cloudflare dashboard, not in `wrangler.jsonc`.
 8. **Add the custom domain:** follow [DOMAIN.md](DOMAIN.md).
 
 ## Preview and production
 
-| Event                          | What happens                                                                                                              |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| Pull request opened or updated | GitHub Actions CI validates. Workers Builds uploads a new **version** (not deployed) and comments a preview URL on the PR |
-| Merge to `main`                | Workers Builds builds and runs `wrangler deploy`: the new version takes 100% of traffic                                   |
+| Event                          | What happens                                                                                                       |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| Pull request opened or updated | GitHub Actions CI validates. Workers Builds creates a Worker Preview (not deployed) and comments its URL on the PR |
+| Merge to `main`                | Workers Builds builds and runs `wrangler deploy`: the new version takes 100% of traffic                            |
 
-- **Preview data is live data.** Preview versions run with the production bindings: the same D1
-  database, the same email recipient and the same rate limiter. A form test on a preview stores a
-  real row and sends a real email. If that becomes a problem, add a `staging` environment in
-  `wrangler.jsonc` with its own D1 database, and build previews with `CLOUDFLARE_ENV=staging`.
+- **Assume preview data is live data.** **[unverified]** Unless a `previews` block in the
+  Wrangler config overrides them, previews are expected to use the same D1 database, email
+  recipient and rate limiter as production. In that case a form test on a preview stores a real
+  row and sends a real email. Check this on the first preview. If it is true and becomes a
+  problem, give previews their own D1 database.
+- **Preview URLs are public by default**
+  (`<preview-name>-wardline-website.<subdomain>.workers.dev`). They serve unreleased work, so
+  protect them with Cloudflare Access if that matters.
 - **Manual deploy:** `bun run deploy` builds and deploys from your machine, which needs
   `wrangler login`.
 - **Always deploy from the build output:**
