@@ -10,14 +10,13 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { MotionConfig } from "motion/react";
-import { useEffect, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { Footer } from "../components/site/Footer";
 import { Navbar } from "../components/site/Navbar";
 import { PageTransition } from "../components/site/PageTransition";
 import { contactDetails, socialLinks } from "../content/site";
-import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SITE_NAME, SITE_URL } from "../lib/page-head";
 
 const siteDescription =
@@ -75,9 +74,6 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-[70vh] items-center justify-center bg-background px-4 pt-24">

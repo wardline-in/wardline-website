@@ -1,6 +1,6 @@
 import { Globe, Mail } from "lucide-react";
 
-import portrait from "@/assets/founder-portrait.jpeg.asset.json";
+import portrait from "@/assets/founder-portrait.jpeg";
 import { Reveal, RevealItem } from "@/components/site/Reveal";
 import { Eyebrow, Section } from "@/components/site/Section";
 import { SocialLinks } from "@/components/site/SocialLinks";
@@ -23,7 +23,7 @@ export function LeadershipSection() {
               className="absolute -bottom-3 -left-3 h-2/5 w-2/5 rounded-[1.25rem] bg-aqua/35"
             />
             <img
-              src={portrait.url}
+              src={portrait}
               alt={`Portrait of ${founder.name}, Doctor and Chief Executive Officer of Wardline, in a white coat with a stethoscope`}
               width={1086}
               height={1448}

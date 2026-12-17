@@ -44,43 +44,68 @@ export async function processDemoRequest(
   return { ok: true };
 }
 
-/** Production wiring: Lovable Cloud database plus the owner notification email. */
+const INSERT_DEMO_REQUEST = `INSERT INTO demo_requests
+  (request_id, full_name, work_email, organization, organization_type, phone, message, suspected_spam)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+  ON CONFLICT (request_id) DO NOTHING`;
+
+/**
+ * Production wiring: Cloudflare D1 (binding DB) for storage, Email Service (binding EMAIL) for the
+ * owner notification, and a per-IP rate limit (binding DEMO_RATE_LIMITER) in front of both.
+ * Bindings are imported lazily so the core above stays testable outside workerd.
+ */
 export async function submitDemoRequest(data: DemoSubmission): Promise<DemoSubmissionResult> {
+  const { env } = await import("cloudflare:workers");
+  const { getRequest } = await import("@tanstack/react-start/server");
+
+  const clientIp = getRequest().headers.get("cf-connecting-ip") ?? "unknown";
+  const { success } = await env.DEMO_RATE_LIMITER.limit({ key: `demo-request:${clientIp}` });
+  if (!success) {
+    console.warn("demo request rate-limited");
+    return { ok: false };
+  }
+
   return processDemoRequest(data, {
     insert: async (row) => {
       try {
-        const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-        const { error } = await supabaseAdmin.from("demo_requests").insert(row);
-        if (!error) return "stored";
-        if (error.code === "23505") return "duplicate";
-        console.error("demo request insert failed", error.code, error.message);
-        return "failed";
+        const result = await env.DB.prepare(INSERT_DEMO_REQUEST)
+          .bind(
+            row.request_id,
+            row.full_name,
+            row.work_email,
+            row.organization,
+            row.organization_type,
+            row.phone,
+            row.message,
+            row.suspected_spam ? 1 : 0,
+          )
+          .run();
+        return result.meta.changes > 0 ? "stored" : "duplicate";
       } catch (error) {
         console.error("demo request insert failed", error);
         return "failed";
       }
     },
     notify: async (row) => {
+      if (!env.DEMO_NOTIFY_TO) {
+        console.error("demo request notification skipped: DEMO_NOTIFY_TO is not set");
+        return;
+      }
       try {
-        const { notifyOwner } = await import("@lovable.dev/email-js");
-        await notifyOwner(
-          {
-            subject: "New Wardline demo request",
-            text: [
-              `Name: ${row.full_name}`,
-              `Work email: ${row.work_email}`,
-              `Organization: ${row.organization} (${row.organization_type})`,
-              `Phone: ${row.phone}`,
-              "",
-              row.message || "(no message)",
-            ].join("\n"),
-            replyTo: row.work_email,
-          },
-          {
-            apiKey: process.env["LOVABLE_API_KEY"],
-            idempotencyKey: `demo-request-${row.request_id}`,
-          },
-        );
+        await env.EMAIL.send({
+          to: env.DEMO_NOTIFY_TO,
+          from: { email: env.DEMO_NOTIFY_FROM, name: "Wardline website" },
+          replyTo: row.work_email,
+          subject: "New Wardline demo request",
+          text: [
+            `Name: ${row.full_name}`,
+            `Work email: ${row.work_email}`,
+            `Organization: ${row.organization} (${row.organization_type})`,
+            `Phone: ${row.phone}`,
+            "",
+            row.message || "(no message)",
+          ].join("\n"),
+        });
       } catch (error) {
         console.error("demo request notification failed", error);
       }

@@ -1,0 +1,37 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wardline-website",
+  // SSR wrapper around @tanstack/react-start/server-entry (error page + security headers).
+  "main": "src/server.ts",
+  // Must not be newer than the installed workerd runtime (see node_modules/workerd/package.json).
+  "compatibility_date": "2026-12-08",
+  // TanStack Start keeps per-request context in node:async_hooks.
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "upload_source_maps": true,
+
+  // Demo requests (D1 database wardline-website, created 2026-12-17, region APAC).
+  // Schema lives in migrations/ and is applied with `wrangler d1 migrations apply`.
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "wardline-website",
+      "database_id": "32753950-9d21-4682-a362-9b9e783416a4",
+      "migrations_dir": "migrations",
+    },
+  ],
+
+  // Owner notification for each stored demo request (Cloudflare Email Service).
+  // The recipient comes from the DEMO_NOTIFY_TO secret and must be a verified destination address.
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["notifications@wardline.in"] }],
+
+  // Throttles the public demo-request endpoint per client IP, per Cloudflare location.
+  "ratelimits": [
+    { "name": "DEMO_RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+  ],
+
+  "vars": {
+    // Sender for owner notifications; must be on wardline.in once it is onboarded to Email Service.
+    "DEMO_NOTIFY_FROM": "notifications@wardline.in",
+  },
+}

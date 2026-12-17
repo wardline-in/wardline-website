@@ -228,6 +228,42 @@
 }
 
 /*
+ * Headings set Manrope at 700–800. Synthetic bold on the regular face above keeps regular advance
+ * widths, so it ran 5–7% narrower than Manrope and headings gained a line when the font arrived.
+ * These faces use real Arial Bold, each sized to Manrope at its type-role weight (700, 750, 800).
+ * Overrides keep Manrope's ascent (106.5%) and descent (30%) after size-adjust.
+ */
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 600 749;
+  size-adjust: 100.84%;
+  ascent-override: 105.61%;
+  descent-override: 29.75%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 750 799;
+  size-adjust: 101.74%;
+  ascent-override: 104.68%;
+  descent-override: 29.49%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 800 900;
+  size-adjust: 102.64%;
+  ascent-override: 103.76%;
+  descent-override: 29.23%;
+  line-gap-override: 0%;
+}
+
+/*
  * Wardline type scale. Marketing pages use these roles instead of ad-hoc sizes, so every heading
  * of the same rank looks the same on every page. Sizes are fluid between phone and wide desktop;
  * tracking tightens as size grows. Not for product previews, which use the .ui-scale tokens.
