@@ -49,7 +49,7 @@ function StatusList({ label, items }: { label: string; items: string[] }) {
   );
 }
 
-/** Layout for legal documents. Until a document is approved it is shown as a marked draft. */
+/** Layout for legal documents. A draft is shown with its review status; a final document is not. */
 export function LegalPage({
   title,
   lead,
@@ -65,29 +65,33 @@ export function LegalPage({
       <section className="py-16 sm:py-20">
         <Container>
           <div className="max-w-3xl">
-            <div className="rounded-[1.25rem] border border-border bg-surface p-6">
-              <div className="flex gap-4">
-                <FileClock
-                  className="mt-0.5 size-5 shrink-0 text-primary-dark"
-                  aria-hidden="true"
-                />
-                <div>
-                  <h2 className="type-label">Draft, pending legal review</h2>
-                  <p className="mt-1 leading-relaxed text-muted-foreground">
-                    This is a working draft, last edited {document.lastEdited}. It has not been
-                    reviewed or approved by a legal adviser and is not yet in force. Highlighted
-                    passages mark information that is still to be confirmed.
-                  </p>
+            {document.status === "final" ? (
+              <p className="text-sm text-muted-foreground">Last updated {document.lastEdited}</p>
+            ) : (
+              <div className="rounded-[1.25rem] border border-border bg-surface p-6">
+                <div className="flex gap-4">
+                  <FileClock
+                    className="mt-0.5 size-5 shrink-0 text-primary-dark"
+                    aria-hidden="true"
+                  />
+                  <div>
+                    <h2 className="type-label">Draft, pending legal review</h2>
+                    <p className="mt-1 leading-relaxed text-muted-foreground">
+                      This is a working draft, last edited {document.lastEdited}. It has not been
+                      reviewed or approved by a legal adviser and is not yet in force. Highlighted
+                      passages mark information that is still to be confirmed.
+                    </p>
+                  </div>
                 </div>
+                <div className="mt-6 grid gap-6 border-t border-border pt-6 sm:grid-cols-2">
+                  <StatusList label="Verified business information" items={document.verified} />
+                  <StatusList label="Still to be confirmed" items={document.pending} />
+                </div>
+                <p className="mt-6 border-t border-border pt-4 text-sm text-muted-foreground">
+                  Approved content: none yet.
+                </p>
               </div>
-              <div className="mt-6 grid gap-6 border-t border-border pt-6 sm:grid-cols-2">
-                <StatusList label="Verified business information" items={document.verified} />
-                <StatusList label="Still to be confirmed" items={document.pending} />
-              </div>
-              <p className="mt-6 border-t border-border pt-4 text-sm text-muted-foreground">
-                Approved content: none yet.
-              </p>
-            </div>
+            )}
 
             <div className="mt-12 flex flex-col gap-10">
               {document.sections.map((section) => (
@@ -101,7 +105,7 @@ export function LegalPage({
             </div>
 
             <p className="mt-12 border-t border-border pt-8 leading-relaxed text-muted-foreground">
-              Questions in the meantime? Visit the{" "}
+              {document.status === "final" ? "Questions?" : "Questions in the meantime?"} Visit the{" "}
               <Link to="/contact" className="font-semibold text-primary-dark hover:underline">
                 contact page
               </Link>

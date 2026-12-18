@@ -59,4 +59,37 @@ describe("bed demo", () => {
     s = advance(s, "E-03");
     expect(s.guide?.step).toBe(3);
   });
+
+  it("logs each move, newest first, with the patient involved", () => {
+    let s = initialState();
+    s = advance(s, "G-02");
+    s = advance(s, "G-02");
+    expect(s.log.map((e) => [e.bedId, e.from, e.to])).toEqual([
+      ["G-02", "cleaning", "available"],
+      ["G-02", "discharging", "cleaning"],
+    ]);
+    expect(s.log[1]?.patient).toBe("Rahul Verma");
+    expect(s.log[0]?.patient).toBeUndefined();
+  });
+
+  it("undo puts the bed, the queue and the log back, one move at a time", () => {
+    const start = initialState();
+    let s = advance(start, "G-05");
+    expect(bed(s, "G-05")?.status).toBe("occupied");
+    s = bedDemoReducer(s, { type: "undo" });
+    expect(s.beds).toEqual(start.beds);
+    expect(s.incoming).toEqual(start.incoming);
+    expect(s.log).toEqual([]);
+    expect(s.undid).toEqual({ bedId: "G-05", status: "available" });
+    expect(bedDemoReducer(s, { type: "undo" })).toBe(s);
+  });
+
+  it("undo during a guide steps the guide back", () => {
+    let s = bedDemoReducer(initialState(), { type: "guide", id: "discharge" });
+    s = bedDemoReducer(s, { type: "select", bedId: "G-02" });
+    s = advance(s, "G-02");
+    expect(s.guide?.step).toBe(2);
+    s = bedDemoReducer(s, { type: "undo" });
+    expect(s.guide?.step).toBe(1);
+  });
 });

@@ -1,10 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Building2, Globe, LayoutDashboard, Mail, MessagesSquare } from "lucide-react";
+import { Globe, Mail } from "lucide-react";
 
 import { DemoRequestForm } from "@/components/contact/DemoRequestForm";
+import { Render3D } from "@/components/site/Render3D";
 import { Container, Eyebrow } from "@/components/site/Section";
 import { SocialLinks } from "@/components/site/SocialLinks";
 import { contactDetails } from "@/content/site";
+import { visuals } from "@/content/visuals";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/contact")({
@@ -23,17 +25,17 @@ export const Route = createFileRoute("/contact")({
 
 const expectations = [
   {
-    icon: Building2,
+    visual: visuals.aboutClinic,
     title: "Tell us about your organization",
     body: "Share who you are and what kind of healthcare organization you run.",
   },
   {
-    icon: LayoutDashboard,
+    visual: visuals.featDepartments,
     title: "See the areas that matter to you",
     body: "A demo focuses on the parts of the platform most relevant to your teams.",
   },
   {
-    icon: MessagesSquare,
+    visual: visuals.faqAsk,
     title: "Ask your questions",
     body: "Bring the operational problems you most want to solve.",
   },
@@ -52,11 +54,9 @@ function ContactPage() {
               form and tell us a little about your organization.
             </p>
             <ul className="mt-10 flex flex-col gap-6 border-t border-border pt-8">
-              {expectations.map(({ icon: Icon, title, body }) => (
+              {expectations.map(({ visual, title, body }) => (
                 <li key={title} className="flex gap-4">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-primary-dark">
-                    <Icon className="size-5" aria-hidden="true" />
-                  </span>
+                  <Render3D visual={visual} sizes="48px" decorative className="w-12 shrink-0" />
                   <div>
                     <h2 className="type-label">{title}</h2>
                     <p className="mt-1 leading-relaxed text-muted-foreground">{body}</p>
@@ -73,7 +73,7 @@ function ContactPage() {
                     className="inline-flex items-center gap-3 text-foreground underline-offset-4 transition-colors hover:text-primary-dark hover:underline"
                   >
                     <Mail className="size-4 shrink-0 text-primary-dark" aria-hidden="true" />
-                    <span className="break-all">{contactDetails.email}</span>
+                    <span>{contactDetails.emailLabel}</span>
                   </a>
                 </li>
                 <li>
@@ -92,7 +92,9 @@ function ContactPage() {
               <SocialLinks className="mt-5" />
             </div>
           </div>
-          <DemoRequestForm />
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <DemoRequestForm />
+          </div>
         </div>
       </Container>
     </section>

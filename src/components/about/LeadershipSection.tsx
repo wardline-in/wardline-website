@@ -11,7 +11,7 @@ const textLink =
 
 export function LeadershipSection() {
   return (
-    <Section id="leadership" className="border-t border-border">
+    <Section id="leadership">
       <Reveal
         stagger
         className="grid items-center gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20"
@@ -24,7 +24,7 @@ export function LeadershipSection() {
             />
             <img
               src={portrait}
-              alt={`Portrait of ${founder.name}, Doctor and Chief Executive Officer of Wardline, in a white coat with a stethoscope`}
+              alt={`Portrait of ${founder.name}, naturopathy doctor and Chief Executive Officer of Wardline, in a white coat with a stethoscope`}
               width={1086}
               height={1448}
               loading="lazy"
@@ -63,7 +63,7 @@ export function LeadershipSection() {
               </a>
               <a href={`mailto:${contactDetails.email}`} className={textLink}>
                 <Mail className="size-4 text-primary-dark" aria-hidden="true" />
-                <span className="break-all">{contactDetails.email}</span>
+                <span>{contactDetails.emailLabel}</span>
               </a>
             </div>
             <SocialLinks className="mt-5" />

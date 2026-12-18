@@ -66,7 +66,7 @@ export function WorkflowDiagram() {
                       "render-tilt w-full transition-[opacity,filter,scale]",
                       ease,
                       on ? "opacity-100" : "opacity-45 grayscale",
-                      current && "scale-110",
+                      current && "render-pop scale-110",
                     )}
                   />
                 ) : (
@@ -121,7 +121,6 @@ export function WorkflowVisualization() {
       <Reveal>
         <SectionHeading
           align="center"
-          eyebrow="How it works"
           title="Every workflow, working together."
           lead="A patient's visit touches many teams. On Wardline, each step picks up where the last one finished."
         />

@@ -40,6 +40,8 @@ function SolutionsPage() {
                 visual={teamVisuals[id]}
                 sizes="216px"
                 decorative
+                stage
+                stageDelay={i * 1.7}
                 className={i % 2 === 1 ? "mt-10 w-full" : "w-full"}
               />
             ))}
@@ -47,12 +49,12 @@ function SolutionsPage() {
         }
       >
         <nav aria-label="Solutions by team">
-          <ul className="flex flex-wrap gap-2">
+          <ul className="grid max-w-xl gap-2 sm:grid-cols-2">
             {solutions.map(({ id, audience, icon: Icon }) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary-dark focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+                  className="flex min-h-11 items-center gap-2 rounded-xl border border-border bg-card px-4 text-sm font-semibold text-foreground transition-colors hover:border-primary/40 hover:text-primary-dark focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
                 >
                   <Icon className="size-4 text-primary" aria-hidden="true" />
                   {audience}

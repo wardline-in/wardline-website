@@ -322,7 +322,7 @@ export function DemoRequestForm() {
       <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
         Your details are used to respond to this request. See the{" "}
         <Link to="/privacy" className="font-semibold text-primary-dark hover:underline">
-          privacy policy draft
+          privacy policy
         </Link>
         .
       </p>

@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { FAQSection } from "@/components/home/FAQSection";
 import { FeatureBentoGrid } from "@/components/home/FeatureBentoGrid";
 import { HeroSection } from "@/components/home/HeroSection";
-import { InteractiveDemo } from "@/components/home/InteractiveDemo";
 import { PositioningSection } from "@/components/home/PositioningSection";
 import { ProductShowcase } from "@/components/home/ProductShowcase";
 import { SecuritySection } from "@/components/home/SecuritySection";
@@ -28,10 +28,10 @@ function Index() {
       <PositioningSection />
       <FeatureBentoGrid />
       <ProductShowcase />
-      <InteractiveDemo />
       <WorkflowVisualization />
       <SolutionsGrid />
       <SecuritySection />
+      <FAQSection />
       <FinalCTA />
     </>
   );
