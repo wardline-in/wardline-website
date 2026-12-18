@@ -11,7 +11,7 @@ const textLink =
 
 export function LeadershipSection() {
   return (
-    <Section id="leadership" className="border-t border-border">
+    <Section id="leadership">
       <Reveal
         stagger
         className="grid items-center gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20"

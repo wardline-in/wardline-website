@@ -24,11 +24,12 @@ Browser ──HTTPS──▶ Cloudflare edge (wardline.in)
 
 | Path           | File                             | Notes                                        |
 | -------------- | -------------------------------- | -------------------------------------------- |
-| `/`            | `src/routes/index.tsx`           | Hero, previews, workflow, interactive demo   |
+| `/`            | `src/routes/index.tsx`           | Hero, previews, workflow                     |
 | `/platform`    | `src/routes/platform.tsx`        | Module stories, isometric hospital render    |
 | `/solutions`   | `src/routes/solutions.tsx`       | Team stories                                 |
 | `/about`       | `src/routes/about.tsx`           | Company, leadership                          |
 | `/contact`     | `src/routes/contact.tsx`         | Demo request form                            |
+| `/demo`        | `src/routes/demo.tsx`            | Full-page bed demo and things to try         |
 | `/privacy`     | `src/routes/privacy.tsx`         | Published, indexed, in sitemap               |
 | `/terms`       | `src/routes/terms.tsx`           | Draft, `noindex`, not in sitemap             |
 | `/sitemap.xml` | `src/routes/sitemap[.]xml.ts`    | Built from each route's `staticData.sitemap` |

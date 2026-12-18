@@ -41,6 +41,7 @@ function PlatformPage() {
               visual={visuals.hospital}
               sizes="(min-width: 1024px) 480px, (min-width: 480px) 448px, 90vw"
               priority
+              stage
               className="w-full"
             />
           </Parallax>

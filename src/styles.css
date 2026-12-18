@@ -93,9 +93,9 @@
   --card-foreground: oklch(0.213 0 89.9);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.213 0 89.9);
-  --primary: oklch(0.603 0.109 176.3); /* #14967F */
+  --primary: oklch(0.545 0.102 176.8); /* #00836F, 4.7:1 on white */
   --primary-foreground: oklch(1 0 0);
-  --primary-dark: oklch(0.528 0.096 177.7); /* #087D6B */
+  --primary-dark: oklch(0.49 0.09 177.7); /* #027160 */
   --aqua: oklch(0.816 0.099 180); /* #73D8C5 */
   --surface: oklch(0.976 0.004 179.7); /* #F4F8F7 */
   --ink: oklch(0.319 0.051 182.9); /* deep teal for dark sections */
@@ -103,7 +103,7 @@
   --secondary: oklch(0.976 0.004 179.7);
   --secondary-foreground: oklch(0.213 0 89.9);
   --muted: oklch(0.976 0.004 179.7);
-  --muted-foreground: oklch(0.559 0.018 182.3); /* #697875 */
+  --muted-foreground: oklch(0.52 0.018 182.3); /* #5E6C6A, 4.5:1+ on the mint surfaces */
   --accent: oklch(0.959 0.016 177.1);
   --accent-foreground: oklch(0.528 0.096 177.7);
   --destructive: oklch(0.566 0.159 28.3);
@@ -459,6 +459,37 @@
   }
 }
 
+@keyframes stage-float {
+  50% {
+    translate: 0 -12px;
+    rotate: -1deg;
+  }
+}
+
+@keyframes stage-shadow {
+  50% {
+    scale: 0.8;
+    opacity: 0.5;
+  }
+}
+
+@keyframes stage-enter {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.96;
+  }
+}
+
+@keyframes render-pop {
+  55% {
+    scale: 1.22;
+  }
+  to {
+    scale: 1.1;
+  }
+}
+
 @keyframes fade-swap {
   from {
     opacity: 0;
@@ -520,15 +551,218 @@
     animation: contour-drift 18s ease-in-out -5s infinite alternate-reverse;
   }
 
-  /* 3D renders lean slightly when their card (a `group`) or the render itself is hovered. */
+  /* 3D renders lift and lean when their card (a `group`) or the render itself is hovered. */
   .render-tilt {
-    transition: transform var(--dur-standard) var(--ease-out);
+    transition:
+      transform var(--dur-standard) var(--ease-out),
+      filter var(--dur-reveal) var(--ease-out),
+      opacity var(--dur-reveal) var(--ease-out),
+      scale var(--dur-reveal) var(--ease-out);
   }
 
   @media (hover: hover) {
     .group:hover .render-tilt,
     .render-tilt:hover {
-      transform: perspective(600px) rotateX(6deg) rotateY(-8deg) translateY(-3px);
+      --tw-drop-shadow: drop-shadow(
+        0 18px 14px color-mix(in oklch, var(--color-ink) 22%, transparent)
+      );
+      transform: perspective(600px) rotateX(8deg) rotateY(-10deg) translateY(-6px);
+    }
+  }
+}
+
+/*
+ * 3D renders. Card renders (`render-tilt`) sit on a tinted drop shadow that composes with the filter
+ * utilities. A staged render (Render3D `stage`) stands on a contact shadow and a soft aqua glow; its
+ * float, entrance and pointer tilt run only for visitors who accept motion.
+ */
+@layer components {
+  .render-tilt {
+    --tw-drop-shadow: drop-shadow(
+      0 8px 10px color-mix(in oklch, var(--color-ink) 14%, transparent)
+    );
+    filter: var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,)
+      var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,)
+      var(--tw-drop-shadow,);
+  }
+
+  .render-stage {
+    --tilt-x: 0;
+    --tilt-y: 0;
+    --tilt-on: 0;
+    position: relative;
+    isolation: isolate;
+  }
+
+  .render-stage-glow {
+    position: absolute;
+    inset: 6% 4% 12%;
+    z-index: -1;
+    border-radius: 9999px;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklch, var(--color-aqua) 60%, transparent),
+      transparent
+    );
+    filter: blur(28px);
+  }
+
+  .render-stage-shadow {
+    position: absolute;
+    right: 18%;
+    bottom: 0;
+    left: 18%;
+    z-index: -1;
+    height: 9%;
+    border-radius: 9999px;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklch, var(--color-ink) 40%, transparent),
+      transparent
+    );
+    filter: blur(6px);
+  }
+
+  .render-stage-tilt {
+    position: relative;
+    transform: perspective(900px) rotateX(calc(var(--tilt-y) * -7deg))
+      rotateY(calc(var(--tilt-x) * 9deg));
+    transition: transform var(--dur-reveal) var(--ease-out);
+  }
+
+  .render-stage-sheen {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: calc(var(--tilt-on) * 0.8);
+    mask-image: var(--stage-mask);
+    mask-size: 100% 100%;
+    transition: opacity var(--dur-reveal) var(--ease-out);
+  }
+
+  .render-stage-sheen::before {
+    position: absolute;
+    inset: -20% -60%;
+    content: "";
+    background: linear-gradient(
+      105deg,
+      transparent 42%,
+      rgb(255 255 255 / 0.4) 50%,
+      transparent 58%
+    );
+    translate: calc(var(--tilt-x) * -30%) 0;
+    transition: translate var(--dur-reveal) var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .render-stage {
+      animation: stage-enter calc(var(--dur-reveal) * 1.5) var(--ease-out) both;
+    }
+
+    [data-reveal="pending"] .render-stage {
+      animation: none;
+      opacity: 0;
+    }
+
+    .render-stage-float {
+      animation: stage-float 8s ease-in-out var(--stage-delay, 0s) infinite;
+    }
+
+    .render-stage-shadow {
+      animation: stage-shadow 8s ease-in-out var(--stage-delay, 0s) infinite;
+    }
+
+    .render-pop {
+      animation: render-pop var(--dur-reveal) var(--ease-out);
+    }
+  }
+}
+
+/* Navigation: the pulse beside "Try it" and the miniature ward on the Platform menu card. */
+@keyframes nav-ping {
+  from {
+    opacity: 0.6;
+    scale: 1;
+  }
+  75%,
+  to {
+    opacity: 0;
+    scale: 2.6;
+  }
+}
+
+@keyframes mini-bed {
+  0%,
+  22% {
+    background-color: color-mix(in oklab, var(--color-primary) 45%, transparent);
+    border-color: color-mix(in oklab, var(--color-primary) 60%, transparent);
+  }
+  28%,
+  47% {
+    background-color: color-mix(in oklab, var(--color-warning) 45%, transparent);
+    border-color: color-mix(in oklab, var(--color-warning) 60%, transparent);
+  }
+  53%,
+  72% {
+    background-color: color-mix(in oklab, var(--color-aqua) 35%, transparent);
+    border-color: color-mix(in oklab, var(--color-aqua) 55%, transparent);
+  }
+  78%,
+  97% {
+    background-color: transparent;
+    border-color: color-mix(in oklab, var(--color-ink-foreground) 25%, transparent);
+  }
+  100% {
+    background-color: color-mix(in oklab, var(--color-primary) 45%, transparent);
+    border-color: color-mix(in oklab, var(--color-primary) 60%, transparent);
+  }
+}
+
+@layer components {
+  .nav-dot {
+    position: relative;
+    display: inline-block;
+    width: 0.375rem;
+    height: 0.375rem;
+    border-radius: 9999px;
+    background-color: var(--color-primary);
+  }
+  .nav-dot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: inherit;
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-dot::after {
+      animation: nav-ping 2.4s var(--ease-out) infinite;
+    }
+    .mini-bed {
+      animation: mini-bed 9s linear infinite;
+    }
+  }
+}
+
+/* Bed demo: a ring that flashes out from a bed when its status changes. */
+@keyframes bed-flash {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 1.06;
+  }
+}
+
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    .bed-flash {
+      animation: bed-flash calc(var(--dur-reveal) * 1.4) var(--ease-out) both;
     }
   }
 }

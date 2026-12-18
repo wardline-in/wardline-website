@@ -75,6 +75,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/demo" className={linkClass}>
+                  Bed demo
+                </Link>
+              </li>
+              <li>
                 <Link to="/solutions" className={linkClass}>
                   Solutions
                 </Link>

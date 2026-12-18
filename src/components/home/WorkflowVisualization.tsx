@@ -66,7 +66,7 @@ export function WorkflowDiagram() {
                       "render-tilt w-full transition-[opacity,filter,scale]",
                       ease,
                       on ? "opacity-100" : "opacity-45 grayscale",
-                      current && "scale-110",
+                      current && "render-pop scale-110",
                     )}
                   />
                 ) : (

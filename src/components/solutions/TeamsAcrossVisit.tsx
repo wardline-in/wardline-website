@@ -38,7 +38,7 @@ export function TeamsAcrossVisit() {
                 visual={teamVisuals[id]}
                 sizes="80px"
                 decorative
-                className="w-20 shrink-0"
+                className="render-tilt w-20 shrink-0"
               />
               <div className="min-w-0">
                 <p className="type-eyebrow text-primary-dark">Cross-workflow oversight</p>
@@ -69,7 +69,7 @@ export function TeamsAcrossVisit() {
                       visual={teamVisuals[id]}
                       sizes="72px"
                       decorative
-                      className="-ml-1 w-[4.5rem] shrink-0"
+                      className="render-tilt -ml-1 w-[4.5rem] shrink-0"
                     />
                     <div className="min-w-0">
                       <p className="text-xs font-medium text-muted-foreground">
