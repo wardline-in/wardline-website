@@ -27,16 +27,14 @@ nameservers. Each step below is done once.
    `32753950-9d21-4682-a362-9b9e783416a4`, already in `wrangler.jsonc`.
 3. **Apply the schema** (done 2026-12-17, `0001`): for later migrations, run
    `bunx wrangler d1 migrations apply wardline-website --remote`.
-4. **Onboard email:**
-   - In the dashboard, go to **Compute → Email Service**.
-   - Onboard `wardline.in` for sending; Cloudflare adds the DNS records it needs.
-   - Add the notification inbox under **Email Routing → Destination addresses**, then confirm the
-     verification email.
-
-   On the Workers Free plan, Email Service sends only to verified destination addresses, which is
-   all this site needs. Email Sending is in beta.
-
-5. **Set the secret:** `bunx wrangler secret put DEMO_NOTIFY_TO`, and paste the verified inbox
+4. **Onboard email** (done 2026-12-17): `wardline.in` is onboarded to Email Sending (bounce
+   domain `cf-bounce.wardline.in`, DKIM selector `cf-bounce`, DMARC `p=reject`). The contact inbox
+   from `contactDetails` is a verified destination address. Check status with
+   `cf email-sending subdomains dns status 4d59159ffd504d14ae7b86f8ec2de36e -z wardline.in`. Before
+   sending `@wardline.in` mail from any other service, add that service to SPF/DKIM: the
+   DMARC policy rejects anything else. On the Workers Free plan, Email Sending delivers only to
+   verified destination addresses. It is in beta.
+5. **Set the secret** (after Workers Builds has created the Worker): `bunx wrangler secret put DEMO_NOTIFY_TO`, and paste the verified inbox
    address.
 6. **Pick a rate-limit namespace:** `namespace_id` `"1001"` must be unique within the account.
    Change it if it is already in use.
