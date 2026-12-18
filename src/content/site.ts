@@ -9,7 +9,7 @@ import {
   KeyRound,
   LineChart,
   Lock,
-  Receipt,
+  ReceiptIndianRupee,
   ServerCog,
   ShieldCheck,
   Stethoscope,
@@ -115,7 +115,7 @@ export const modules: PlatformModule[] = [
     value:
       "Billing staff prepare bills from the visit, finance tracks payments and balances, and management sees collections.",
     steps: [4],
-    icon: Receipt,
+    icon: ReceiptIndianRupee,
   },
   {
     id: "departments",
@@ -207,7 +207,7 @@ export const solutions: Solution[] = [
       {
         title: "Patient history that is hard to find",
         body: "Previous encounters, notes, and details open alongside the current case sheet.",
-        screen: "patients",
+        screen: "clinical",
       },
       {
         title: "Documentation that interrupts care",
@@ -299,7 +299,11 @@ export const workflowSteps: { title: string; body: string; icon: LucideIcon }[] 
     body: "The encounter is recorded on the case sheet.",
     icon: ClipboardPlus,
   },
-  { title: "Billing", body: "Charges and payments follow from the visit.", icon: Receipt },
+  {
+    title: "Billing",
+    body: "Charges and payments follow from the visit.",
+    icon: ReceiptIndianRupee,
+  },
   { title: "Reporting", body: "Activity feeds management reporting.", icon: LineChart },
 ];
 
@@ -383,10 +387,11 @@ export const socialLinks: { label: SocialLabel; href: string }[] = [
   { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61597532369630" },
 ];
 
-/** Official website and email. */
+/** Official website and email. The address is a link target only; pages show `emailLabel`. */
 export const contactDetails = {
   website: { label: "wardline.in", href: "https://wardline.in" },
   email: "wardline.in@gmail.com",
+  emailLabel: "Email Wardline",
 };
 
 /**
@@ -395,9 +400,9 @@ export const contactDetails = {
  */
 export const founder = {
   name: "Suresh Kumar",
-  designation: "Doctor & Chief Executive Officer, Wardline",
+  designation: "Naturopathy Doctor & Chief Executive Officer, Wardline",
   intro: [
-    "As Doctor and Chief Executive Officer, he leads Wardline and sets the direction for the platform: bringing registration, scheduling, clinical documentation, billing, and reporting together as one connected system.",
+    "A naturopathy doctor and Chief Executive Officer of Wardline, he leads the company and sets the direction for the platform: bringing registration, scheduling, clinical documentation, billing, and reporting together as one connected system.",
     "His role is to keep what Wardline builds close to the everyday work of healthcare teams, so that the operations behind patient care become simpler to run and easier to see.",
   ],
 };

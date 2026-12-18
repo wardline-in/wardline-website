@@ -22,7 +22,7 @@ export function FinalCTA({
               aria-hidden="true"
               viewBox="0 0 800 300"
               preserveAspectRatio="none"
-              className="pointer-events-none absolute inset-0 size-full overflow-visible opacity-20"
+              className="pointer-events-none absolute inset-0 size-full overflow-visible opacity-20 [mask-image:radial-gradient(ellipse_40%_45%_at_center,transparent_55%,#000_100%)]"
             >
               <path
                 className="contour-drift stroke-aqua"

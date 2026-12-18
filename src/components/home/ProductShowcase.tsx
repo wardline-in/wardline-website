@@ -1,11 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { ScreenPreview, type ScreenId } from "@/components/dashboard/ScreenPreview";
 import { Reveal } from "@/components/site/Reveal";
 import { PointList, Section, SectionHeading } from "@/components/site/Section";
+import { useScrollFade } from "@/components/site/use-scroll-fade";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   swapGroupVariants,
@@ -64,6 +65,8 @@ export function ProductShowcase() {
   // The first tab is server-rendered and stays put; tabs opened afterwards animate in.
   const [switched, setSwitched] = useState(false);
   const [active, setActive] = useState("patients");
+  const tabStripRef = useRef<HTMLDivElement>(null);
+  useScrollFade(tabStripRef);
   // 1 when the visitor moved to a later tab, -1 to an earlier one: the preview slides in from that side.
   const [direction, setDirection] = useState(1);
   const select = (value: string) => {
@@ -86,7 +89,10 @@ export function ProductShowcase() {
 
       <Reveal delay={100}>
         <Tabs value={active} className="mt-12" onValueChange={select}>
-          <div className="-mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+          <div
+            ref={tabStripRef}
+            className="scroll-fade-x -mx-5 overflow-x-auto px-5 sm:mx-0 sm:px-0"
+          >
             <TabsList className="h-auto w-max gap-1 rounded-xl border border-border bg-surface p-1.5">
               {tabs.map((tab) => (
                 <TabsTrigger

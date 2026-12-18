@@ -336,6 +336,25 @@
   text-transform: uppercase;
 }
 
+/* Fades the edge of a sideways-scrolling strip while more content lies past it (see useScrollFade). */
+@utility scroll-fade-x {
+  --fade-start: 0px;
+  --fade-end: 0px;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent 100%
+  );
+  &[data-fade-start] {
+    --fade-start: 3rem;
+  }
+  &[data-fade-end] {
+    --fade-end: 3rem;
+  }
+}
+
 /* Small type sizes used inside product previews; scale with the preview (see .ui-scale). */
 @utility text-2xs {
   font-size: calc(var(--u, 1px) * 10);

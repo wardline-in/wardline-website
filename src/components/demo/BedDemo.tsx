@@ -1,4 +1,4 @@
-import { useReducer } from "react";
+import { useEffect, useReducer, useRef } from "react";
 import {
   ArrowRight,
   BedDouble,
@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 
+import { useScrollFade } from "@/components/site/use-scroll-fade";
 import { Button } from "@/components/ui/button";
 import { rosters, shifts, wards, type Bed, type BedStatus } from "@/content/bed-demo-data";
 import {
@@ -25,6 +26,7 @@ import {
   wardSummary,
   type GuideId,
 } from "@/lib/bed-demo";
+import { prefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
 const tileTone: Record<BedStatus, string> = {
@@ -137,6 +139,17 @@ function BedTile({
 /** Hands-on bed management demo. Everything runs in the page on sample data; nothing is saved. */
 export function BedDemo() {
   const [state, dispatch] = useReducer(bedDemoReducer, undefined, initialState);
+  const wardStripRef = useRef<HTMLDivElement>(null);
+  useScrollFade(wardStripRef);
+
+  // On narrow screens the ward strip scrolls sideways: keep the selected ward in view.
+  useEffect(() => {
+    const strip = wardStripRef.current;
+    const option = strip?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!strip || !option || strip.scrollWidth <= strip.clientWidth) return;
+    const left = option.offsetLeft - (strip.clientWidth - option.offsetWidth) / 2;
+    strip.scrollTo({ left, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  }, [state.ward]);
   const summary = wardSummary(state.beds, state.ward);
   const ward = wards.find((w) => w.id === state.ward);
   const shift = shifts.find((s) => s.id === state.shift);
@@ -158,7 +171,10 @@ export function BedDemo() {
   return (
     <div className="rounded-2xl border border-border bg-card shadow-preview">
       <div className="flex flex-col gap-4 border-b border-border p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="-mx-4 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0">
+        <div
+          ref={wardStripRef}
+          className="scroll-fade-x relative -mx-4 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0"
+        >
           <Segmented
             label="Ward"
             options={wards}
