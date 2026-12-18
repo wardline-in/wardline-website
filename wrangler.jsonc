@@ -9,7 +9,7 @@
   "compatibility_flags": ["nodejs_compat"],
   "observability": { "enabled": true },
 
-  // Canonical site is https://wardline.in (SITE_URL); www redirects there via a zone Redirect Rule.
+  // Canonical site is https://wardline.in (SITE_URL); src/server.ts redirects www there with a 301.
   "routes": [
     { "pattern": "wardline.in", "custom_domain": true },
     { "pattern": "www.wardline.in", "custom_domain": true },
