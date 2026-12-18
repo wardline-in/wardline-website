@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 
 import markAsset from "@/assets/wardline-mark-sm.png";
+import { wordmarkGradient } from "@/components/site/Logo";
 import type { Tone } from "@/content/sample-data";
 import { cn } from "@/lib/utils";
 
@@ -105,7 +106,8 @@ export function AppShell({
         data-anim="side"
         className="flex w-44 shrink-0 flex-col border-r border-border bg-card px-3 py-4 @max-[520px]:hidden"
       >
-        <div className="flex items-center gap-2 px-2">
+        {/* The site's lockup: the mark is the W of "Wardline". */}
+        <div className="flex items-baseline px-2">
           <img
             src={markAsset}
             alt=""
@@ -113,9 +115,16 @@ export function AppShell({
             height={105}
             loading="lazy"
             decoding="async"
-            className="h-5 w-auto"
+            className="h-4 w-auto"
           />
-          <span className="font-display text-sm font-bold tracking-wide">WARDLINE</span>
+          <span
+            className={cn(
+              "font-display text-xl leading-none font-bold tracking-[-0.04em]",
+              wordmarkGradient,
+            )}
+          >
+            ardline
+          </span>
         </div>
         <p className="mt-5 px-2 text-3xs font-semibold tracking-wider text-muted-foreground uppercase">
           Workspace

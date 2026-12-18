@@ -1,8 +1,10 @@
+import { Render3D } from "@/components/site/Render3D";
 import { Reveal, RevealItem } from "@/components/site/Reveal";
 import { Section, SectionHeading } from "@/components/site/Section";
 import { aboutPage, values } from "@/content/site";
+import { valueVisuals } from "@/content/visuals";
 
-/** The four values as numbered cards. */
+/** The four values as plain text columns. */
 export function ValuesSection() {
   const { eyebrow, title, lead } = aboutPage.values;
   return (
@@ -10,23 +12,13 @@ export function ValuesSection() {
       <Reveal>
         <SectionHeading eyebrow={eyebrow} title={title} lead={lead} />
       </Reveal>
-      <Reveal stagger className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {values.map(({ title: valueTitle, body, icon: Icon }, i) => (
+      <Reveal stagger className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+        {values.map(({ title: valueTitle, body }, i) => (
           <RevealItem key={valueTitle}>
-            <article className="flex h-full flex-col rounded-[1.25rem] border border-border bg-card p-7">
-              <div className="flex items-center justify-between">
-                <span className="flex size-11 items-center justify-center rounded-xl bg-accent text-primary-dark">
-                  <Icon className="size-5" aria-hidden="true" />
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="font-display text-sm font-bold text-primary-dark tabular-nums"
-                >
-                  0{i + 1}
-                </span>
-              </div>
-              <h3 className="type-card mt-6">{valueTitle}</h3>
-              <p className="mt-2 leading-relaxed text-muted-foreground">{body}</p>
+            <article className="border-t-2 border-primary/30 pt-6">
+              <Render3D visual={valueVisuals[i]!} sizes="56px" decorative className="w-14" />
+              <h3 className="type-card mt-4">{valueTitle}</h3>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{body}</p>
             </article>
           </RevealItem>
         ))}

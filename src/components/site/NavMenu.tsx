@@ -144,11 +144,10 @@ export function NavMenu({
           <Menu.Link asChild active={current === "demo"}>
             <Link
               to="/demo"
-              className={cn(navLink, "gap-2", current === "demo" && activeLink)}
+              className={cn(navLink, current === "demo" && activeLink)}
               data-current={current === "demo"}
               {...track}
             >
-              <span className="nav-dot" aria-hidden="true" />
               {navigation.demo.navLabel}
             </Link>
           </Menu.Link>
@@ -212,24 +211,20 @@ function GlideList({ className, children }: { className: string; children: React
 
 function PlatformPanel() {
   return (
-    <div className="grid w-[720px] grid-cols-[minmax(0,1fr)_236px]">
-      <div className="flex flex-col">
-        <PanelHeading label="Platform" intro={navigation.platform.intro} />
-        <GlideList className="grid grid-cols-2 p-3">
-          {modules.map((m) => (
-            <MenuEntry
-              key={m.id}
-              to="/platform"
-              hash={m.id}
-              visual={moduleVisuals[m.id]}
-              title={m.title}
-              text={m.summary}
-            />
-          ))}
-        </GlideList>
-        <PanelFooter to="/platform" label={navigation.platform.overview} />
-      </div>
-      <DemoCard />
+    <div className="flex w-[600px] flex-col">
+      <PanelHeading to="/platform" label="Platform" intro={navigation.platform.intro} />
+      <GlideList className="grid grid-cols-2 p-3 pt-1">
+        {modules.map((m) => (
+          <MenuEntry
+            key={m.id}
+            to="/platform"
+            hash={m.id}
+            visual={moduleVisuals[m.id]}
+            title={m.title}
+            text={m.summary}
+          />
+        ))}
+      </GlideList>
     </div>
   );
 }
@@ -237,8 +232,8 @@ function PlatformPanel() {
 function SolutionsPanel() {
   return (
     <div className="flex w-[600px] flex-col">
-      <PanelHeading label="Solutions" intro={navigation.solutions.intro} />
-      <GlideList className="grid grid-cols-2 p-3">
+      <PanelHeading to="/solutions" label="Solutions" intro={navigation.solutions.intro} />
+      <GlideList className="grid grid-cols-2 p-3 pt-1">
         {solutions.map((s) => (
           <MenuEntry
             key={s.id}
@@ -251,16 +246,32 @@ function SolutionsPanel() {
           />
         ))}
       </GlideList>
-      <PanelFooter to="/solutions" label={navigation.solutions.overview} />
     </div>
   );
 }
 
-function PanelHeading({ label, intro }: { label: string; intro: string }) {
+/** The panel's title, linking to the section's overview page. */
+function PanelHeading({
+  to,
+  label,
+  intro,
+}: {
+  to: "/platform" | "/solutions";
+  label: string;
+  intro: string;
+}) {
   return (
-    <div className="px-6 pt-5 pb-1">
-      <p className="type-eyebrow text-primary-dark">{label}</p>
-      <p className="mt-1 text-sm text-muted-foreground">{intro}</p>
+    <div className="px-3 pt-3">
+      <MenuLink to={to} className="group/head block rounded-2xl px-3 py-2.5 hover:bg-surface">
+        <span className="flex items-center gap-1.5 type-eyebrow text-primary-dark">
+          {label}
+          <ArrowRight
+            className="size-3.5 transition-transform duration-(--dur-micro) group-hover/head:translate-x-0.5 motion-reduce:transition-none"
+            aria-hidden="true"
+          />
+        </span>
+        <span className="mt-1 block text-sm text-muted-foreground">{intro}</span>
+      </MenuLink>
     </div>
   );
 }
@@ -318,75 +329,6 @@ function MenuEntry({
   );
 }
 
-function PanelFooter({ to, label }: { to: "/platform" | "/solutions"; label: string }) {
-  return (
-    <div className="mt-auto border-t border-border bg-surface/70 px-4 py-3">
-      <MenuLink
-        to={to}
-        className="group/more inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs font-semibold text-primary-dark hover:bg-surface"
-      >
-        {label}
-        <ArrowRight
-          className="size-3.5 transition-transform duration-(--dur-micro) group-hover/more:translate-x-0.5 motion-reduce:transition-none"
-          aria-hidden="true"
-        />
-      </MenuLink>
-    </div>
-  );
-}
-
-/** The bed demo as a card beside the Platform modules, with a miniature ward drawn in CSS. */
-function DemoCard() {
-  const { eyebrow, title, body, cta } = navigation.demo;
-  return (
-    <div className="p-3 pl-0">
-      <MenuLink
-        to="/demo"
-        className="group/demo relative isolate flex h-full flex-col overflow-hidden rounded-2xl bg-ink p-5 text-ink-foreground"
-      >
-        <span
-          aria-hidden="true"
-          className="absolute -top-16 -right-12 -z-10 size-48 rounded-full bg-aqua/30 blur-3xl transition-opacity duration-(--dur-standard) group-hover/demo:opacity-80"
-        />
-        <span
-          aria-hidden="true"
-          className="absolute -bottom-20 -left-10 -z-10 size-40 rounded-full bg-primary/40 blur-3xl"
-        />
-        <p className="flex items-center gap-2 type-eyebrow text-aqua">
-          <span className="nav-dot bg-aqua" aria-hidden="true" />
-          {eyebrow}
-        </p>
-        <p className="mt-3 font-display text-lg leading-snug font-semibold">{title}</p>
-        <p className="mt-2 text-xs leading-relaxed text-ink-foreground/70">{body}</p>
-        <div
-          aria-hidden="true"
-          className="mt-5 grid grid-cols-3 gap-1.5 rounded-xl border border-ink-foreground/10 bg-ink-foreground/5 p-2"
-        >
-          {Array.from({ length: 9 }, (_, i) => (
-            <span
-              key={i}
-              className={cn(
-                "mini-bed h-9 rounded-md border",
-                i % 4 === 3
-                  ? "border-dashed border-ink-foreground/25"
-                  : "border-primary/60 bg-primary/45",
-              )}
-              style={{ animationDelay: `${-((i * 3.7) % 9)}s` }}
-            />
-          ))}
-        </div>
-        <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-xs font-semibold text-aqua">
-          {cta}
-          <ArrowRight
-            className="size-3.5 transition-transform duration-(--dur-micro) group-hover/demo:translate-x-0.5 motion-reduce:transition-none"
-            aria-hidden="true"
-          />
-        </span>
-      </MenuLink>
-    </div>
-  );
-}
-
 /** A router link that also closes the menu when chosen. */
 function MenuLink({
   to,
@@ -394,7 +336,7 @@ function MenuLink({
   className,
   children,
 }: {
-  to: "/demo" | "/platform" | "/solutions";
+  to: "/platform" | "/solutions";
   hash?: string;
   className?: string;
   children: ReactNode;

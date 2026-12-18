@@ -5,19 +5,12 @@ import {
   CalendarClock,
   ClipboardList,
   ClipboardPlus,
-  FileText,
-  KeyRound,
   LineChart,
-  Lock,
   ReceiptIndianRupee,
-  ServerCog,
-  ShieldCheck,
   Stethoscope,
   UserPlus,
   Users,
-  UsersRound,
   Wallet,
-  Database,
   ConciergeBell,
   type LucideIcon,
 } from "lucide-react";
@@ -37,7 +30,6 @@ export const demoPage = {
   title: "Run a ward for a minute.",
   lead: "Select a bed, move it through discharge and cleaning, and admit the next patient. The counters and staffing ratio follow every change.",
   note: "Interactive demo with illustrative data. Nothing you do here is saved.",
-  tryEyebrow: "Things to try",
   tryTitle: "Three ways into the ward.",
   shiftTip: {
     title: "Change the shift",
@@ -50,13 +42,7 @@ export const demoPage = {
 export const navigation = {
   platform: { intro: "How the Wardline platform fits together", overview: "Platform overview" },
   solutions: { intro: "Wardline for every healthcare team", overview: "All solutions" },
-  demo: {
-    navLabel: "Try it",
-    eyebrow: "Try it",
-    title: "Run a ward for a minute.",
-    body: "Move beds through discharge and cleaning, then admit the next patient.",
-    cta: "Open the bed demo",
-  },
+  demo: { navLabel: "Try it" },
 };
 
 export type ModuleId =
@@ -70,12 +56,8 @@ export type PlatformModule = {
   detail: string;
   /** The operational problem the module addresses. */
   problem: string;
-  /** Where the module sits in a patient visit. */
-  fits: string;
   /** What staff and management get from it. */
   value: string;
-  /** Indexes into `workflowSteps` that this module covers. */
-  steps: number[];
   icon: LucideIcon;
 };
 
@@ -94,10 +76,8 @@ export const modules: PlatformModule[] = [
       "Register a patient once and keep their profile, visits, and documents in one place. Every team sees the same record, and everyone can tell where a patient is in their journey.",
     problem:
       "Patient details get re-entered at every desk, and nobody is sure which copy is current.",
-    fits: "Starts every visit: registration creates or finds the record that each later step works from.",
     value:
       "Front-desk staff register without retyping, clinicians open a complete profile, and managers can see where each patient is.",
-    steps: [0],
     icon: Users,
   },
   {
@@ -109,10 +89,8 @@ export const modules: PlatformModule[] = [
       "Schedule appointments against each doctor's recorded timetable, manage walk-ins alongside scheduled visits, and keep the waiting queue visible to the front desk and the consulting room.",
     problem:
       "Bookings are made without sight of each doctor's schedule, and the waiting queue lives in someone's head.",
-    fits: "Follows registration and decides when, and with whom, the consultation happens.",
     value:
       "Reception books into scheduled slots, doctors see their day, and the queue is visible to everyone who needs it.",
-    steps: [1],
     icon: CalendarClock,
   },
   {
@@ -124,10 +102,8 @@ export const modules: PlatformModule[] = [
       "Clinicians open a case sheet with the patient's history already attached, record the encounter, and hand off to the next department without re-entering information.",
     problem:
       "Notes are written apart from the patient's history, then repeated for the next department.",
-    fits: "Covers the consultation and its record, and passes the outcome on to billing and the next department.",
     value:
       "Clinicians record the encounter as part of the visit, and the next team sees what was done without asking.",
-    steps: [2, 3],
     icon: Stethoscope,
   },
   {
@@ -139,10 +115,8 @@ export const modules: PlatformModule[] = [
       "Bills are built from what happened during the visit. Finance teams track payments and outstanding balances, and management sees the financial picture without waiting for a spreadsheet.",
     problem:
       "Bills are prepared separately from care, so items are missed or entered twice, and payments sit in another record.",
-    fits: "Picks up after the consultation: charges follow from what was recorded during the visit.",
     value:
       "Billing staff prepare bills from the visit, finance tracks payments and balances, and management sees collections.",
-    steps: [4],
     icon: ReceiptIndianRupee,
   },
   {
@@ -154,10 +128,8 @@ export const modules: PlatformModule[] = [
       "Give every department its own working view while keeping the whole hospital connected. See who is on duty, what is queued, and which resources are in use.",
     problem:
       "Each department keeps its own list, so workload and staffing are invisible to anyone outside it.",
-    fits: "Runs alongside consultation and documentation, giving each department a working view of the same visits.",
     value:
       "Department heads see workload and who is on duty, and administrators see capacity across the hospital.",
-    steps: [2, 3],
     icon: Building2,
   },
   {
@@ -168,10 +140,8 @@ export const modules: PlatformModule[] = [
     detail:
       "Because every workflow runs on the same platform, reporting draws on one consistent set of data: visits, departments, billing, and trends over time.",
     problem: "Reports are compiled by hand from several places, so they arrive late and disagree.",
-    fits: "Across the workflow: activity from each stage contributes to operational reporting.",
     value:
       "Management reads visits, department activity, and collections from one consistent source.",
-    steps: [5],
     icon: BarChart3,
   },
 ];
@@ -344,69 +314,60 @@ export const workflowSteps: { title: string; body: string; icon: LucideIcon }[] 
 export const positioning: { title: string; body: string; icon: LucideIcon }[] = [
   {
     title: "Connected operations",
-    body: "Departments, teams, and records work from the same platform instead of separate systems.",
+    body: "Departments, teams, and records on one platform, not separate systems.",
     icon: Activity,
   },
   {
     title: "Simplified workflows",
-    body: "Everyday tasks follow the way hospital work actually moves, with fewer steps in between.",
+    body: "Tasks follow how hospital work really moves, with fewer steps.",
     icon: ClipboardList,
   },
   {
     title: "Better visibility",
-    body: "Managers and teams can see what is happening across operations as it happens.",
+    body: "See what is happening across the hospital, as it happens.",
     icon: LineChart,
   },
 ];
 
-export const securityPoints: { title: string; body: string; icon: LucideIcon }[] = [
+export const securityPoints: { title: string; body: string }[] = [
   {
     title: "Controlled access",
     body: "People see the parts of the platform their work requires.",
-    icon: KeyRound,
   },
   {
     title: "Role-based workflows",
     body: "Screens and actions are organized around each role's responsibilities.",
-    icon: UsersRound,
   },
   {
     title: "Secure information handling",
     body: "Patient and operational information is treated as sensitive throughout the platform.",
-    icon: Lock,
   },
   {
     title: "Operational reliability",
     body: "Designed for the continuous, day-to-day pace of healthcare operations.",
-    icon: ServerCog,
   },
   {
     title: "Responsible data management",
     body: "Clear handling of the records healthcare organizations are entrusted with.",
-    icon: Database,
   },
 ];
 
-export const values: { title: string; body: string; icon: LucideIcon }[] = [
+export const values: { title: string; body: string }[] = [
   {
     title: "Simplicity",
     body: "Every task should take fewer steps, not more. Healthcare is complex enough without software adding to it.",
-    icon: FileText,
   },
   {
     title: "Reliability",
     body: "Hospitals do not pause, so the tools behind patient care have to be dependable through every shift.",
-    icon: ShieldCheck,
   },
   {
     title: "Connected thinking",
     body: "We design for how work passes between departments, not for one screen at a time.",
-    icon: Activity,
   },
   {
     title: "Continuous improvement",
     body: "We keep refining Wardline as we learn more about how healthcare teams actually work.",
-    icon: LineChart,
   },
 ];
 
@@ -462,3 +423,81 @@ export const founder = {
     "His role is to keep what Wardline builds close to the everyday work of healthcare teams, so that the operations behind patient care become simpler to run and easier to see.",
   ],
 };
+
+export type Faq = {
+  question: string;
+  answer: string;
+  points?: string[];
+  link?: { label: string; to: "/demo" | "/contact" | "/platform" };
+};
+
+/** Home page FAQ. Answers state only what the company has confirmed. */
+export const faqs: Faq[] = [
+  {
+    question: "What is Wardline?",
+    answer:
+      "A cloud-based hospital management platform. Patient records, appointments, clinical workflows, billing, departments, and reporting work from one connected system.",
+  },
+  {
+    question: "Who is it for?",
+    answer:
+      "Hospitals and healthcare organizations. Administrators, doctors, front desk, and finance teams each get a view built around their work.",
+  },
+  {
+    question: "What does the platform include?",
+    answer: `Six connected modules: ${modules
+      .map((m) => m.title)
+      .join(", ")
+      .replace(/, ([^,]*)$/, ", and $1")}.`,
+    link: { label: "See the platform", to: "/platform" },
+  },
+  {
+    question: "Is it cloud-based or installed on our servers?",
+    answer: "Wardline is cloud-based, so every department works from the same system.",
+  },
+  {
+    question: "Can we move data from our current system?",
+    answer:
+      "Data migration is assessed case by case, based on the system and records you use today.",
+  },
+  {
+    question: "How is patient information protected?",
+    answer:
+      "Access follows each person's role, so people see only the parts of the platform their work requires. Patient and operational information is treated as sensitive throughout.",
+  },
+  {
+    question: "Do you train our staff?",
+    answer: "Yes. Training and support include:",
+    points: [
+      "Initial staff onboarding and training.",
+      "Role-specific training for administrators, doctors, and front desk staff.",
+      "Post-go-live assistance.",
+    ],
+  },
+  {
+    question: "How is Wardline priced?",
+    answer: "Contact our team for pricing tailored to your hospital's operational requirements.",
+    link: { label: "Contact us", to: "/contact" },
+  },
+  {
+    question: "Can I try it before booking a demo?",
+    answer: "Yes. The bed demo lets you run a ward for a minute in your browser, with no sign-up.",
+    link: { label: "Try the bed demo", to: "/demo" },
+  },
+];
+
+/** Platform page: how a hospital is brought onto Wardline, in order. Confirmed by the company. */
+export const onboardingSteps: { title: string; body: string }[] = [
+  {
+    title: "Staff onboarding and training",
+    body: "Your teams are onboarded and trained on Wardline before it goes live.",
+  },
+  {
+    title: "Role-specific training",
+    body: "Administrators, doctors, and front desk staff each learn the parts of the platform their work uses.",
+  },
+  {
+    title: "Post-go-live assistance",
+    body: "Assistance continues after Wardline goes live, as your teams settle into it.",
+  },
+];

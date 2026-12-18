@@ -1,10 +1,8 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
 import { useRef, useState } from "react";
 
 import { ScreenPreview, type ScreenId } from "@/components/dashboard/ScreenPreview";
-import { Reveal } from "@/components/site/Reveal";
 import { PointList, Section, SectionHeading } from "@/components/site/Section";
 import { useScrollFade } from "@/components/site/use-scroll-fade";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -79,15 +77,12 @@ export function ProductShowcase() {
 
   return (
     <Section>
-      <Reveal>
-        <SectionHeading
-          eyebrow="Product"
-          title="Designed around the way hospitals work."
-          lead="Wardline follows the real structure of hospital work: patients, clinical care, and the administration that holds them together."
-        />
-      </Reveal>
+      <SectionHeading
+        title="Designed around the way hospitals work."
+        lead="Wardline follows the real structure of hospital work: patients, clinical care, and the administration that holds them together."
+      />
 
-      <Reveal delay={100}>
+      <div>
         <Tabs value={active} className="mt-12" onValueChange={select}>
           <div
             ref={tabStripRef}
@@ -149,7 +144,6 @@ export function ProductShowcase() {
                       className="mt-8 inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-primary-dark hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
                     >
                       See the full platform
-                      <ArrowRight className="size-4" aria-hidden="true" />
                     </Link>
                   </motion.div>
                 </div>
@@ -160,7 +154,7 @@ export function ProductShowcase() {
             </TabsContent>
           ))}
         </Tabs>
-      </Reveal>
+      </div>
     </Section>
   );
 }

@@ -104,10 +104,9 @@ export function MobileNav({
               <Link
                 to="/demo"
                 onClick={close}
-                className={cn(rowLink, "gap-2.5")}
+                className={rowLink}
                 activeProps={{ className: currentRow }}
               >
-                <span className="nav-dot" aria-hidden="true" />
                 {navigation.demo.navLabel}
               </Link>
             </li>
@@ -119,16 +118,6 @@ export function MobileNav({
                 activeProps={{ className: currentRow }}
               >
                 About
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/contact"
-                onClick={close}
-                className={rowLink}
-                activeProps={{ className: currentRow }}
-              >
-                Contact
               </Link>
             </li>
           </ul>

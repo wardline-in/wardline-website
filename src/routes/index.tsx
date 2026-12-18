@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { FAQSection } from "@/components/home/FAQSection";
 import { FeatureBentoGrid } from "@/components/home/FeatureBentoGrid";
 import { HeroSection } from "@/components/home/HeroSection";
 import { PositioningSection } from "@/components/home/PositioningSection";
@@ -30,6 +31,7 @@ function Index() {
       <WorkflowVisualization />
       <SolutionsGrid />
       <SecuritySection />
+      <FAQSection />
       <FinalCTA />
     </>
   );

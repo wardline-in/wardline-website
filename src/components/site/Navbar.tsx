@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 import { Logo } from "./Logo";
 import { MobileNav } from "./MobileNav";
-import { navLink, NavMenu } from "./NavMenu";
+import { NavMenu } from "./NavMenu";
 import { useNavScroll } from "./use-nav-scroll";
 
 function sectionOf(pathname: string) {
@@ -42,26 +42,26 @@ export function Navbar() {
     >
       <div
         className={cn(
-          "relative mx-auto flex items-center gap-4 rounded-full border pr-2 pl-4 backdrop-blur-xl backdrop-saturate-150 transition-[max-width,height,background-color,border-color,box-shadow] duration-(--dur-standard) ease-(--ease-out) motion-reduce:transition-none sm:pl-5",
+          "relative mx-auto flex items-center gap-4 rounded-full border pl-4 backdrop-blur-xl backdrop-saturate-150 transition-[max-width,height,background-color,border-color,box-shadow] duration-(--dur-standard) ease-(--ease-out) motion-reduce:transition-none sm:pl-5",
           atTop
-            ? "h-16 max-w-7xl border-border/60 bg-background/60 shadow-card"
-            : "h-14 max-w-6xl border-border bg-background/85 shadow-float",
+            ? "h-16 max-w-7xl border-border/60 bg-background/60 pr-3 shadow-card"
+            : "h-14 max-w-6xl border-border bg-background/85 pr-2 shadow-float",
         )}
       >
-        <Link
-          to="/"
-          aria-label="Wardline home"
-          className="rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
-        >
-          <Logo />
-        </Link>
+        {/* Holds the logo's width from before its W folds in, so the centred menu does not slide. */}
+        <div className="flex lg:min-w-[10.5rem]">
+          <Link
+            to="/"
+            aria-label="Wardline home"
+            className="flex items-center rounded-full focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-hidden"
+          >
+            <Logo merge />
+          </Link>
+        </div>
 
         <NavMenu current={current} value={menu} onValueChange={setMenu} />
 
         <div className="ml-auto hidden items-center gap-1 lg:ml-0 lg:flex">
-          <Link to="/contact" className={navLink} activeProps={{ className: "text-primary-dark" }}>
-            Contact
-          </Link>
           <DemoButton className="h-10 rounded-full pr-3.5 pl-4.5 shadow-card" />
         </div>
 
