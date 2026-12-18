@@ -4,6 +4,7 @@ import { ScreenPreview } from "@/components/dashboard/ScreenPreview";
 import { WorkflowDiagram } from "@/components/home/WorkflowVisualization";
 import { ModuleNav } from "@/components/platform/ModuleNav";
 import { ModuleStory } from "@/components/platform/ModuleStory";
+import { OnboardingSteps } from "@/components/platform/OnboardingSteps";
 import { CTAButtons } from "@/components/site/CTAButtons";
 import { FinalCTA } from "@/components/site/FinalCTA";
 import { PageHero } from "@/components/site/PageHero";
@@ -54,7 +55,6 @@ function PlatformPage() {
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
           <Reveal>
             <SectionHeading
-              eyebrow="Unified operations"
               title="Unified healthcare operations."
               lead="Most hospitals manage registration, appointments, clinical records, and billing in separate places. Wardline treats them as parts of one operation, with a shared overview of what is happening across the organization."
             />
@@ -79,7 +79,7 @@ function PlatformPage() {
             <SectionHeading
               eyebrow="Features"
               title="Six modules, one system."
-              lead="Each module does its own job well and shares what it knows with the others. For each one: what it does, the problem it addresses, where it sits in a visit, and what your teams gain."
+              lead="Each module does its own job well and shares what it knows with the others. For each one: what it does, the problem it addresses, and what your teams gain."
             />
           </Reveal>
         </Container>
@@ -97,7 +97,6 @@ function PlatformPage() {
         <Reveal>
           <SectionHeading
             align="center"
-            eyebrow="Platform workflow"
             title="How a visit moves through the platform."
             lead="Each step uses what the previous one recorded, from the first registration to the reports management reads."
           />
@@ -106,6 +105,8 @@ function PlatformPage() {
           <WorkflowDiagram />
         </Reveal>
       </Section>
+
+      <OnboardingSteps />
 
       <FinalCTA
         title="See the platform with your own workflows in mind."

@@ -1,5 +1,4 @@
 import { Render3D } from "@/components/site/Render3D";
-import { Reveal } from "@/components/site/Reveal";
 import { Section, SectionHeading } from "@/components/site/Section";
 import { positioning } from "@/content/site";
 import { visuals } from "@/content/visuals";
@@ -10,18 +9,17 @@ const renders = [visuals.abstractCluster, visuals.stepDocumentation, visuals.ste
 export function PositioningSection() {
   return (
     <Section className="border-t border-border">
-      <Reveal>
+      <div>
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
-          <SectionHeading title="Technology that brings healthcare together." />
+          <SectionHeading title="Every department. One system." />
           <p className="type-lead max-w-xl text-muted-foreground lg:pt-2">
-            Hospitals run on many moving parts: registration desks, consulting rooms, departments,
-            and billing counters, each with its own way of working. Wardline's mission is to
-            simplify these workflows by connecting them, so information moves with the patient and
-            teams spend less time coordinating and more time on care.
+            Registration, consulting rooms, departments, billing: each runs its own way. Wardline
+            connects them, so information moves with the patient and teams spend less time
+            coordinating.
           </p>
         </div>
-      </Reveal>
-      <Reveal delay={100}>
+      </div>
+      <div>
         <dl className="mt-14 grid border-t border-border sm:grid-cols-3">
           {positioning.map(({ title, body, icon: Icon }, i) => {
             const render = renders[i];
@@ -45,7 +43,7 @@ export function PositioningSection() {
             );
           })}
         </dl>
-      </Reveal>
+      </div>
     </Section>
   );
 }

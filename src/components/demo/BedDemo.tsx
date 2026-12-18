@@ -4,7 +4,6 @@ import {
   Check,
   History,
   RotateCcw,
-  Sparkles,
   Stethoscope,
   Undo2,
   UserRound,
@@ -15,7 +14,7 @@ import {
 import { Render3D } from "@/components/site/Render3D";
 import { Button } from "@/components/ui/button";
 import { rosters, shifts, wards, type Bed, type BedStatus } from "@/content/bed-demo-data";
-import { bedVisuals, wardVisuals, type Visual } from "@/content/visuals";
+import { bedVisuals, visuals, wardVisuals, type Visual } from "@/content/visuals";
 import {
   bedDemoReducer,
   guides,
@@ -31,15 +30,20 @@ import {
 } from "@/lib/bed-demo";
 import { cn } from "@/lib/utils";
 
+/** Bed tiles by status. Discharging uses a lighter, warmer amber than a tint of `warning`, which reads khaki. */
 const tileTone: Record<BedStatus, string> = {
-  occupied: "border-primary/30 bg-accent",
-  discharging: "border-warning/40 bg-warning/10",
-  cleaning: "border-info/30 bg-info/10",
+  occupied: "border-ink/35 bg-accent",
+  discharging: "border-[oklch(0.84_0.1_75)] bg-[oklch(0.97_0.04_80)]",
+  cleaning: "border-info/40 bg-info/15",
   available: "border-dashed border-input bg-card",
 };
 
+/** The selected bed keeps its status colour and gains a dark-green outline, a lift and an aqua ring. */
+const selectedTile =
+  "-translate-y-0.5 border-2 border-solid border-ink p-[0.6875rem] shadow-float ring-2 ring-aqua ring-offset-2 ring-offset-surface motion-reduce:translate-y-0";
+
 const dotTone: Record<BedStatus, string> = {
-  occupied: "bg-primary",
+  occupied: "bg-ink",
   discharging: "bg-warning",
   cleaning: "bg-info",
   available: "bg-muted-foreground/40",
@@ -112,8 +116,11 @@ function Counter({
   value,
   note,
   live,
+  status,
 }: {
   label: string;
+  /** Shows the matching bed-status dot beside the label. */
+  status?: BedStatus;
   value: string;
   note: string;
   /** Animate the number when it changes; off until the visitor's first move. */
@@ -121,7 +128,12 @@ function Counter({
 }) {
   return (
     <div className="rounded-xl border border-border bg-card p-4">
-      <p className="text-xs font-medium text-muted-foreground">{label}</p>
+      <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
+        {status ? (
+          <span className={cn("size-2 rounded-full", dotTone[status])} aria-hidden="true" />
+        ) : null}
+        {label}
+      </p>
       <p className="mt-1 overflow-hidden font-display text-2xl font-bold tracking-tight tabular-nums">
         <span key={live ? value : undefined} className={cn("block", live && "animate-fade-swap")}>
           {value}
@@ -155,10 +167,10 @@ function BedTile({
       aria-label={`Bed ${bed.id}, ${statusLabel[bed.status]}${bed.patient ? `, ${bed.patient}` : ""}`}
       onClick={onSelect}
       className={cn(
-        "relative flex min-h-20 flex-col rounded-xl border p-3 text-left transition-[border-color,background-color,box-shadow] duration-(--dur-standard) hover:shadow-float",
+        "relative flex min-h-20 flex-col rounded-xl border p-3 text-left transition-[border-color,background-color,box-shadow,translate] duration-(--dur-standard) hover:shadow-float motion-reduce:transition-none",
         focusRing,
         tileTone[bed.status],
-        selected && "border-solid border-primary ring-2 ring-primary",
+        selected && selectedTile,
         hinted && !selected && "ring-2 ring-primary/50 motion-safe:animate-pulse",
       )}
     >
@@ -197,6 +209,11 @@ export function BedDemo() {
   const summary = wardSummary(state.beds, state.ward);
   const changedBed = state.undid?.bedId ?? state.last?.bedId;
   const live = state.moves > 0;
+  const moveNote = state.undid
+    ? `Undone. Bed ${state.undid.bedId} is back to ${statusLabel[state.undid.status]}.`
+    : state.last
+      ? `Bed ${state.last.bedId}: ${statusLabel[state.last.from]} to ${statusLabel[state.last.to]}.`
+      : "";
   const ward = wards.find((w) => w.id === state.ward);
   const shift = shifts.find((s) => s.id === state.shift);
   const roster = rosters[state.ward][state.shift];
@@ -268,12 +285,14 @@ export function BedDemo() {
             <Counter
               live={live}
               label="Awaiting cleaning"
+              status="cleaning"
               value={String(summary.cleaning)}
               note="Beds being sanitized"
             />
             <Counter
               live={live}
               label="Available"
+              status="available"
               value={String(summary.available)}
               note="Ready for admission"
             />
@@ -296,10 +315,10 @@ export function BedDemo() {
               />
               {ward?.label} beds
             </h3>
-            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground">
               {statusOrder.map((s) => (
                 <li key={s} className="flex items-center gap-1.5">
-                  <span className={cn("size-2 rounded-full", dotTone[s])} aria-hidden="true" />
+                  <span className={cn("size-2.5 rounded-full", dotTone[s])} aria-hidden="true" />
                   {statusLabel[s]}
                 </li>
               ))}
@@ -461,15 +480,17 @@ export function BedDemo() {
                 </p>
               </div>
             )}
+            {/* Always rendered so screen readers hear each move; takes no space until there is one. */}
+            <p
+              role="status"
+              className={cn(
+                "text-xs text-muted-foreground",
+                moveNote ? "mt-3 border-t border-border pt-3" : "sr-only",
+              )}
+            >
+              {moveNote}
+            </p>
           </div>
-
-          <p role="status" className="min-h-5 px-1 text-xs text-muted-foreground">
-            {state.undid
-              ? `Undone. Bed ${state.undid.bedId} is back to ${statusLabel[state.undid.status]}.`
-              : state.last
-                ? `Bed ${state.last.bedId}: ${statusLabel[state.last.from]} to ${statusLabel[state.last.to]}.`
-                : ""}
-          </p>
 
           <div className="rounded-xl border border-border bg-card p-4">
             {guide && state.guide ? (
@@ -525,7 +546,13 @@ export function BedDemo() {
             ) : (
               <>
                 <h3 className="flex items-center gap-2 text-base font-bold">
-                  <Sparkles className="size-4 text-primary" aria-hidden="true" /> Try a workflow
+                  <Render3D
+                    visual={visuals.stepDocumentation}
+                    sizes="32px"
+                    decorative
+                    className="size-8 object-contain"
+                  />
+                  Try a workflow
                 </h3>
                 <p className="mt-1 text-sm text-muted-foreground">Three clicks, start to finish.</p>
                 <div className="mt-3 flex flex-col gap-2">

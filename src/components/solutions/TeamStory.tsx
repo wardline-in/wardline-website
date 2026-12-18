@@ -58,15 +58,6 @@ export function TeamStory({ solution, index }: { solution: Solution; index: numb
                           : "border-transparent hover:border-border hover:bg-card/60",
                       )}
                     >
-                      <span
-                        aria-hidden="true"
-                        className={cn(
-                          "font-display text-sm font-bold tabular-nums transition-colors",
-                          on ? "text-primary-dark" : "text-muted-foreground",
-                        )}
-                      >
-                        0{n + 1}
-                      </span>
                       <span>
                         <span className="block font-display text-base font-bold text-foreground">
                           {problem.title}

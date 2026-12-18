@@ -121,7 +121,6 @@ export function WorkflowVisualization() {
       <Reveal>
         <SectionHeading
           align="center"
-          eyebrow="How it works"
           title="Every workflow, working together."
           lead="A patient's visit touches many teams. On Wardline, each step picks up where the last one finished."
         />
