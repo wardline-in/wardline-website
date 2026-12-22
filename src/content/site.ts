@@ -397,7 +397,7 @@ export const aboutPage = {
 export type SocialLabel = "LinkedIn" | "Instagram" | "YouTube" | "X" | "Facebook";
 
 export const socialLinks: { label: SocialLabel; href: string }[] = [
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/ward-line/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/wardline-in/" },
   { label: "Instagram", href: "https://www.instagram.com/wardline.in/" },
   { label: "YouTube", href: "https://www.youtube.com/@wardline_in" },
   { label: "X", href: "https://x.com/wardline_in" },
