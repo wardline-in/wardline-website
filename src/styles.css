@@ -9,8 +9,6 @@
 @source "../src";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
 /*
  * Design system definition.
  *
@@ -21,11 +19,11 @@
  * The @theme inline block maps CSS custom properties to Tailwind utility
  * classes (e.g. --color-primary -> bg-primary, text-primary).
  *
- * The :root and .dark blocks define the actual color values using oklch.
+ * The :root block defines the actual color values using oklch.
  * All colors MUST use oklch format.
  *
  * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 1. Add the variable to :root
  * 2. Register it in @theme inline as --color-<name>: var(--<name>)
  */
 
@@ -76,7 +74,12 @@
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --color-warning: var(--warning);
+  --color-warning-dark: var(--warning-dark);
   --color-info: var(--info);
+  --color-info-dark: var(--info-dark);
+  --color-wordmark-end: var(--wordmark-end);
+  --color-wordmark-inverse-start: var(--wordmark-inverse-start);
+  --color-wordmark-inverse-end: var(--wordmark-inverse-end);
   --font-sans: "Inter", "Inter Fallback", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, sans-serif;
   --shadow-card: var(--shadow-card-value);
@@ -109,9 +112,14 @@
   --destructive: oklch(0.566 0.159 28.3);
   --destructive-foreground: oklch(1 0 0);
   --warning: oklch(0.68 0.137 74.7);
+  --warning-dark: oklch(0.52 0.11 74.7);
   --info: oklch(0.568 0.115 250.9);
+  --info-dark: oklch(0.52 0.115 250.9);
+  --wordmark-end: oklch(0.72 0.13 176);
+  --wordmark-inverse-start: oklch(0.74 0.13 176);
+  --wordmark-inverse-end: oklch(0.9 0.11 178);
   --border: oklch(0.938 0.007 174.4); /* #E6ECEA */
-  --input: oklch(0.9 0.01 174.4);
+  --input: oklch(0.64 0.012 174.4);
   --ring: oklch(0.603 0.109 176.3);
   --chart-1: oklch(0.603 0.109 176.3);
   --chart-2: oklch(0.816 0.099 180);
@@ -131,42 +139,6 @@
     0 1px 2px oklch(0.319 0.051 182.9 / 4%), 0 24px 48px -24px oklch(0.319 0.051 182.9 / 18%);
   --shadow-float-value:
     0 1px 2px oklch(0.319 0.051 182.9 / 6%), 0 16px 32px -12px oklch(0.319 0.051 182.9 / 22%);
-}
-
-.dark {
-  color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
 }
 
 @layer base {

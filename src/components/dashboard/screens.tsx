@@ -95,8 +95,8 @@ export function PatientsScreen() {
 
 const slotTone: Record<Tone, string> = {
   primary: "border-primary/40 bg-accent text-primary-dark",
-  warning: "border-warning/30 bg-warning/10 text-warning",
-  info: "border-info/30 bg-info/10 text-info",
+  warning: "border-warning/30 bg-warning/10 text-warning-dark",
+  info: "border-info/30 bg-info/10 text-info-dark",
   destructive: "border-destructive/30 bg-destructive/10 text-destructive",
   muted: "border-border bg-surface text-foreground",
 };
