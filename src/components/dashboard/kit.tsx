@@ -237,8 +237,8 @@ export function StatCard({
 
 const toneClass: Record<Tone, string> = {
   primary: "bg-accent text-primary-dark",
-  warning: "bg-warning/12 text-warning",
-  info: "bg-info/10 text-info",
+  warning: "bg-warning/12 text-warning-dark",
+  info: "bg-info/10 text-info-dark",
   destructive: "bg-destructive/10 text-destructive",
   muted: "bg-surface text-muted-foreground",
 };

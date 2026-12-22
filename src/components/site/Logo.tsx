@@ -6,9 +6,9 @@ import { cn } from "@/lib/utils";
  * short of the mark's lightest mint so the word stays readable. Also used by the product previews.
  */
 export const wordmarkGradient =
-  "bg-linear-to-r from-primary-dark via-primary to-[oklch(0.72_0.13_176)] bg-clip-text text-transparent";
+  "bg-linear-to-r from-primary-dark via-primary to-wordmark-end bg-clip-text text-transparent";
 const wordmarkGradientInverse =
-  "bg-linear-to-r from-[oklch(0.74_0.13_176)] to-[oklch(0.9_0.11_178)] bg-clip-text text-transparent";
+  "bg-linear-to-r from-wordmark-inverse-start to-wordmark-inverse-end bg-clip-text text-transparent";
 
 /**
  * Wardline lockup: the W+ mark stands in for the W, so the wordmark reads "ardline" beside it.
@@ -39,7 +39,7 @@ export function Logo({
           className={cn(
             "logo-w",
             merge && "logo-w-merge",
-            inverse ? "text-[oklch(0.74_0.13_176)]" : "text-primary-dark",
+            inverse ? "text-wordmark-inverse-start" : "text-primary-dark",
           )}
         >
           W
