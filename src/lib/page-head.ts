@@ -1,3 +1,5 @@
+import { breadcrumbList, jsonLdScript, type JsonLdNode, type WebPageNode } from "./json-ld";
+
 /** Canonical public origin. Canonical links, sharing URLs, the sitemap and JSON-LD all use it. */
 export const SITE_URL = "https://wardline.in";
 export const SITE_NAME = "Wardline";
@@ -9,16 +11,18 @@ type PageHeadOptions = {
   description: string;
   /** Route path, starting with "/". */
   path: string;
+  /** When the content last changed, from src/content/last-updated.ts. */
+  updated?: string;
   /** Share image under /public, 1200x630. Omitted on pages that are not meant to be shared. */
   image?: string;
   /** schema.org type of the page. */
-  type?: "WebPage" | "AboutPage" | "ContactPage";
+  type?: WebPageNode["@type"];
   /** Keeps unfinished pages (legal drafts) out of search results. */
   noindex?: boolean;
   /** Short page name for the "Home > page" breadcrumb data. Omitted on the home page. */
   breadcrumb?: string;
   /** Extra schema.org nodes for what the page describes, such as a product. */
-  jsonLd?: Record<string, unknown>[];
+  jsonLd?: JsonLdNode[];
 };
 
 /** Head metadata shared by the marketing pages: title, description, sharing tags, canonical, JSON-LD. */
@@ -26,6 +30,7 @@ export function pageHead({
   title,
   description,
   path,
+  updated,
   image,
   type = "WebPage",
   noindex = false,
@@ -34,7 +39,7 @@ export function pageHead({
 }: PageHeadOptions) {
   const url = absoluteUrl(path);
   const imageUrl = image ? absoluteUrl(image) : undefined;
-  const page = {
+  const page: WebPageNode = {
     "@type": type,
     "@id": `${url}#webpage`,
     url,
@@ -43,16 +48,17 @@ export function pageHead({
     inLanguage: "en",
     isPartOf: { "@id": `${SITE_URL}/#website` },
     about: { "@id": `${SITE_URL}/#organization` },
+    ...(updated ? { dateModified: updated } : {}),
     ...(breadcrumb ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
   };
-  const breadcrumbList = {
-    "@type": "BreadcrumbList",
-    "@id": `${url}#breadcrumb`,
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
-      { "@type": "ListItem", position: 2, name: breadcrumb, item: url },
-    ],
-  };
+  const breadcrumbs = breadcrumb
+    ? [
+        breadcrumbList(`${url}#breadcrumb`, [
+          { name: "Home", url: absoluteUrl("/") },
+          { name: breadcrumb, url },
+        ]),
+      ]
+    : [];
   return {
     meta: [
       { title },
@@ -79,10 +85,7 @@ export function pageHead({
     scripts: [
       {
         type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@graph": [page, ...(breadcrumb ? [breadcrumbList] : []), ...jsonLd],
-        }),
+        children: jsonLdScript([page, ...breadcrumbs, ...jsonLd]),
       },
     ],
   };

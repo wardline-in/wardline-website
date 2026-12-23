@@ -7,18 +7,20 @@ import { ModuleStory } from "@/components/platform/ModuleStory";
 import { OnboardingSteps } from "@/components/platform/OnboardingSteps";
 import { CTAButtons } from "@/components/site/CTAButtons";
 import { FinalCTA } from "@/components/site/FinalCTA";
+import { LastUpdated } from "@/components/site/LastUpdated";
 import { PageHero } from "@/components/site/PageHero";
 import { Parallax } from "@/components/site/Parallax";
 import { Render3D } from "@/components/site/Render3D";
 import { Reveal } from "@/components/site/Reveal";
 import { Container, PointList, Section, SectionHeading } from "@/components/site/Section";
-import { modules } from "@/content/site";
+import { lastUpdated } from "@/content/last-updated";
+import { answers, modules } from "@/content/site";
 import { visuals } from "@/content/visuals";
 import { pageHead } from "@/lib/page-head";
 import { hmsJsonLd } from "@/lib/structured-data";
 
 export const Route = createFileRoute("/platform")({
-  staticData: { sitemap: true },
+  staticData: { sitemap: true, lastmod: lastUpdated.platform },
   component: PlatformPage,
   head: () =>
     pageHead({
@@ -26,6 +28,7 @@ export const Route = createFileRoute("/platform")({
       description:
         "See how Wardline HMS connects patient registration, appointments, case sheets, billing, departments and reports in one cloud hospital management system.",
       path: "/platform",
+      updated: lastUpdated.platform,
       image: "/og/platform.jpg",
       breadcrumb: "Platform",
       jsonLd: [hmsJsonLd],
@@ -52,15 +55,13 @@ function PlatformPage() {
         }
       >
         <CTAButtons lead="demo" />
+        <LastUpdated date={lastUpdated.platform} className="mt-6" />
       </PageHero>
 
       <Section>
         <div className="grid items-center gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
           <Reveal>
-            <SectionHeading
-              title="Unified healthcare operations."
-              lead="Most hospitals manage registration, appointments, clinical records, and billing in separate places. Wardline treats them as parts of one operation, with a shared overview of what is happening across the organization."
-            />
+            <SectionHeading {...answers.whatIsHms} />
             <PointList
               className="mt-8"
               points={[
@@ -79,11 +80,7 @@ function PlatformPage() {
       <section id="features" className="border-t border-border bg-surface pt-20 sm:pt-24 lg:pt-28">
         <Container>
           <Reveal>
-            <SectionHeading
-              eyebrow="Features"
-              title="Six modules, one system."
-              lead="Each module does its own job well and shares what it knows with the others. For each one: what it does, the problem it addresses, and what your teams gain."
-            />
+            <SectionHeading eyebrow="Features" {...answers.modules} />
           </Reveal>
         </Container>
         <ModuleNav />
@@ -98,11 +95,7 @@ function PlatformPage() {
 
       <Section>
         <Reveal>
-          <SectionHeading
-            align="center"
-            title="How a visit moves through the platform."
-            lead="Each step uses what the previous one recorded, from the first registration to the reports management reads."
-          />
+          <SectionHeading align="center" {...answers.visit} />
         </Reveal>
         <Reveal delay={100} className="mt-16">
           <WorkflowDiagram />

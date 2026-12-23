@@ -14,12 +14,16 @@ so an edge case can be judged against the reason.
 - `src/server.ts` is the Worker entry: it renders the error page for crashed SSR and adds the security headers. Static files take their headers from `public/_headers`. Why: one place per response type.
 - `src/start.ts` registers the error and CSRF middleware. Append to its arrays and keep both. Why: server functions are public endpoints.
 - Canonical origin is `SITE_URL` in `src/lib/page-head.ts`; canonical, `og:url`, share images (`public/og/*.jpg`), JSON-LD and the sitemap derive from it, and every route sets `staticData.sitemap`. Why: one place to change the domain.
+- Each indexed route takes its `lastmod` and `updated` date from `src/content/last-updated.ts`; change a date only when that page's content changes. Why: the sitemap, "Last updated" line, structured data and IndexNow all read it, and search engines ignore dates that always move.
+- JSON-LD uses the typed nodes in `src/lib/json-ld.ts`; Wardline's own nodes are in `src/lib/structured-data.ts`. Mark up only what the page shows, with no price or rating until one is published. Why: markup that disagrees with the page is a penalty risk.
+- `robots.txt` has no `Disallow` for pages that should stay out of search; they use `noindex`. Why: a crawler must fetch a page to see its `noindex`.
 - Per-page metadata goes through `pageHead()` in `src/lib/page-head.ts`. Why: every route needs the same set of tags.
 
 ## Content
 
 - Marketing copy, navigation items and placeholders live in `src/content/site.ts`; preview sample data in `src/content/sample-data.ts`. Why: copy and placeholders change in one place.
 - Site copy states only what is true: no invented customers, statistics, testimonials or compliance claims. Why: brief restriction, and a healthcare audience checks.
+- Section headings in `answers` and each team's `heading`/`intro` are a question answered in 40 to 60 words that make sense when quoted alone; a test checks the length. `/llms.txt` is generated from the same copy. Why: search and AI answers lift single passages.
 - Official website, email and social profiles live in `contactDetails`/`socialLinks` in `src/content/site.ts`; social icons render only through `src/components/site/SocialLinks.tsx`. Why: every page shows the same destinations with the same new-tab and label behaviour.
 - Legal text lives in `src/content/legal.ts`; `[[...]]` marks unconfirmed information. Draft routes stay `noindex` and out of the sitemap. Why: drafts must not read as approved policy.
 
@@ -51,7 +55,7 @@ so an edge case can be judged against the reason.
 
 ## Accessibility
 
-- Each preview is one `role="img"` with a descriptive label and `aria-hidden` contents. Why: sample UI must not pollute headings, tables or tab order.
+- Each preview is one `role="img"` with a descriptive label and `aria-hidden`, `data-nosnippet` contents. Why: sample UI must not pollute headings, tables or tab order, or be quoted as fact by search engines.
 - One `h1` per page; decorative images get `alt=""` (Render3D `decorative`); every control is reachable and visible on keyboard focus. Why: WCAG 2.1 AA is the bar.
 - Form errors are announced and tied to their fields; success shows only after the server confirms. Why: screen-reader users get the same outcome as everyone else.
 

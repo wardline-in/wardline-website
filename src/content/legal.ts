@@ -9,7 +9,7 @@ export type LegalSection = { title: string; blocks: LegalBlock[] };
 export type LegalDocument = {
   /** A draft shows the review status panel and stays out of search; a final document does not. */
   status: "draft" | "final";
-  /** Shown at the top of the page. Update when the text changes. */
+  /** YYYY-MM-DD, shown at the top of the page. Update when the text changes. */
   lastEdited: string;
   verified: string[];
   pending: string[];
@@ -20,7 +20,7 @@ const contactLine = "Questions about this document can be sent through the conta
 
 export const privacyPolicy: LegalDocument = {
   status: "final",
-  lastEdited: "17 December 2026",
+  lastEdited: "2026-12-17",
   verified: [],
   pending: [],
   sections: [
@@ -129,7 +129,7 @@ export const privacyPolicy: LegalDocument = {
 
 export const termsOfService: LegalDocument = {
   status: "draft",
-  lastEdited: "16 December 2026",
+  lastEdited: "2026-12-16",
   verified: [
     "The website address (wardline.in) and contact email.",
     "That product screens shown on this website use illustrative sample data.",

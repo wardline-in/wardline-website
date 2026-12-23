@@ -1,14 +1,11 @@
 import { Section, SectionHeading } from "@/components/site/Section";
-import { onboardingSteps } from "@/content/site";
+import { answers, onboardingSteps } from "@/content/site";
 
 /** The three onboarding stages, numbered because they happen in this order. */
 export function OnboardingSteps() {
   return (
     <Section className="border-t border-border">
-      <SectionHeading
-        title="How onboarding works."
-        lead="Training comes before go-live, shaped to each role, and help continues after it."
-      />
+      <SectionHeading {...answers.onboarding} />
       <ol className="mt-14 grid gap-10 sm:grid-cols-3 sm:gap-8">
         {onboardingSteps.map(({ title, body }, i) => (
           <li key={title} className="border-t-2 border-primary/30 pt-6">

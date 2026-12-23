@@ -7,7 +7,7 @@ import { InvoicePanel, PatientListPanel, SchedulePanel } from "@/components/dash
 import { Render3D } from "@/components/site/Render3D";
 import { PointList, Section, SectionHeading } from "@/components/site/Section";
 import { visitsLastWeek, visitsThisWeek, weekdays } from "@/content/sample-data";
-import { modules, type ModuleId, type PlatformModule } from "@/content/site";
+import { answers, modules, type ModuleId, type PlatformModule } from "@/content/site";
 import { moduleVisuals } from "@/content/visuals";
 import { cn } from "@/lib/utils";
 
@@ -106,10 +106,7 @@ function FeatureCard({ module, index }: { module: PlatformModule; index: number 
 export function FeatureBentoGrid() {
   return (
     <Section tone="surface" id="platform">
-      <SectionHeading
-        title="One platform. Connected workflows."
-        lead="Bring essential healthcare operations together in a unified digital environment."
-      />
+      <SectionHeading {...answers.whatItDoes} />
       <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
         {modules.map((module, index) => (
           <FeatureCard key={module.id} module={module} index={index} />

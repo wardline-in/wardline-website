@@ -3,8 +3,9 @@ import { createRouter } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
 import { pageHead } from "@/lib/page-head";
-import { hmsJsonLd } from "@/lib/structured-data";
-import { sitemapStaticPaths } from "@/lib/sitemap";
+import { answers, faqs, solutions } from "@/content/site";
+import { articleJsonLd, faqJsonLd, hmsJsonLd } from "@/lib/structured-data";
+import { sitemapEntries } from "@/lib/sitemap";
 import { routeTree } from "@/routeTree.gen";
 
 type Node = Record<string, unknown>;
@@ -36,20 +37,78 @@ describe("pageHead structured data", () => {
   });
 });
 
-describe("search titles and descriptions", () => {
+describe("structured data builders", () => {
+  it("answers every FAQ with the text shown on the page", () => {
+    expect(faqJsonLd.mainEntity).toHaveLength(faqs.length);
+    faqs.forEach(({ question, answer, points = [] }, i) => {
+      const node = faqJsonLd.mainEntity[i]!;
+      expect(node.name).toBe(question);
+      for (const text of [answer, ...points]) expect(node.acceptedAnswer.text).toContain(text);
+    });
+  });
+
+  it("credits an article to Wardline unless a person is named", () => {
+    const article = {
+      path: "/guides/x",
+      headline: "H",
+      description: "D",
+      image: "/og/home.jpg",
+      published: "2026-12-01",
+      updated: "2026-12-02",
+    };
+    expect(articleJsonLd(article).author).toEqual({ "@id": "https://wardline.in/#organization" });
+    expect(articleJsonLd({ ...article, author: "A" }).author).toEqual({
+      "@type": "Person",
+      name: "A",
+    });
+  });
+
+  it("cannot be closed early by text containing a script tag", () => {
+    const head = pageHead({ ...base, description: "</script><b>" });
+    expect(head.scripts[0]!.children).not.toContain("</script>");
+    expect(graph(head)[0]?.["description"]).toBe("</script><b>");
+  });
+});
+
+describe("answer-first sections", () => {
+  const sections = [
+    ...Object.values(answers),
+    ...solutions.map(({ heading, intro }) => ({ title: heading, lead: intro })),
+  ];
+
+  it.each(sections)("$title", ({ title, lead }) => {
+    expect(title).toMatch(/\?$/);
+    const words = lead.split(/\s+/).length;
+    expect(words).toBeGreaterThanOrEqual(40);
+    expect(words).toBeLessThanOrEqual(60);
+    expect(lead, "names its subject, so it can be quoted alone").toContain("Wardline");
+  });
+});
+
+describe("indexed pages", () => {
   const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-  const pages = sitemapStaticPaths(router).map((path) => {
+  const pages = sitemapEntries(router).map(({ path, lastmod }) => {
     const route = Object.values(router.routesByPath).find((r) => r.fullPath === path)!;
     const head = route.options.head as unknown as () => ReturnType<typeof pageHead>;
     const meta = head().meta as { title?: string; name?: string; content?: string }[];
     return {
       path,
+      lastmod,
+      modified: graph(head())[0]?.["dateModified"],
       title: meta.find((m) => m.title)?.title ?? "",
       description: meta.find((m) => m.name === "description")?.content ?? "",
     };
   });
 
-  it("are unique and short enough to show in full on every indexed page", () => {
+  it("have one valid, past revision date for the sitemap and structured data", () => {
+    for (const { path, lastmod, modified } of pages) {
+      expect(lastmod, `${path} lastmod`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(Date.parse(lastmod!), `${path} lastmod`).toBeLessThanOrEqual(Date.now());
+      expect(modified, `${path} dateModified`).toBe(lastmod);
+    }
+  });
+
+  it("have unique titles and descriptions short enough to show in full", () => {
     expect(pages.length).toBeGreaterThan(5);
     expect(new Set(pages.map((p) => p.title)).size).toBe(pages.length);
     for (const { path, title, description } of pages) {

@@ -7,12 +7,13 @@ import { PageHero } from "@/components/site/PageHero";
 import { Render3D } from "@/components/site/Render3D";
 import { Reveal } from "@/components/site/Reveal";
 import { Section } from "@/components/site/Section";
+import { lastUpdated } from "@/content/last-updated";
 import { demoPage } from "@/content/site";
 import { visuals } from "@/content/visuals";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/demo")({
-  staticData: { sitemap: true },
+  staticData: { sitemap: true, lastmod: lastUpdated.demo },
   component: DemoPage,
   head: () =>
     pageHead({
@@ -20,6 +21,7 @@ export const Route = createFileRoute("/demo")({
       description:
         "Try hospital bed management in your browser: move beds through discharge and cleaning, then admit patients. No sign-up, sample data, nothing saved.",
       path: "/demo",
+      updated: lastUpdated.demo,
       image: "/og/home.jpg",
       breadcrumb: "Bed demo",
     }),
@@ -43,8 +45,12 @@ function DemoPage() {
       />
 
       <Section className="pt-12 sm:pt-16 lg:pt-20">
+        <h2 className="sr-only">{demoPage.boardTitle}</h2>
         <Reveal>
-          <BedDemo />
+          {/* Sample patients: keep them out of search and AI answers. */}
+          <div data-nosnippet>
+            <BedDemo />
+          </div>
           <p className="mt-3 text-xs text-muted-foreground">{demoPage.note}</p>
         </Reveal>
       </Section>

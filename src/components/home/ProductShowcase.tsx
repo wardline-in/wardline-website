@@ -114,9 +114,13 @@ export function ProductShowcase() {
             <TabsContent
               key={tab.value}
               value={tab.value}
-              className="mt-8 focus-visible:outline-hidden"
+              // Every panel's text is in the server-rendered HTML, so search engines read all of it.
+              // Only the open panel mounts its preview, which must be measured while visible.
+              forceMount
+              className="mt-8 focus-visible:outline-hidden data-[state=inactive]:hidden"
             >
               <motion.div
+                key={tab.value === active ? "open" : "closed"}
                 className="grid items-start gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14"
                 variants={swapGroupVariants}
                 initial={switched ? "hidden" : false}
@@ -148,7 +152,7 @@ export function ProductShowcase() {
                   </motion.div>
                 </div>
                 <motion.div variants={swapPreviewVariants} custom={direction}>
-                  <ScreenPreview screen={tab.screen} />
+                  {tab.value === active ? <ScreenPreview screen={tab.screen} /> : null}
                 </motion.div>
               </motion.div>
             </TabsContent>

@@ -5,12 +5,13 @@ import { DemoRequestForm } from "@/components/contact/DemoRequestForm";
 import { Render3D } from "@/components/site/Render3D";
 import { Container, Eyebrow } from "@/components/site/Section";
 import { SocialLinks } from "@/components/site/SocialLinks";
+import { lastUpdated } from "@/content/last-updated";
 import { contactDetails } from "@/content/site";
 import { visuals } from "@/content/visuals";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/contact")({
-  staticData: { sitemap: true },
+  staticData: { sitemap: true, lastmod: lastUpdated.contact },
   component: ContactPage,
   head: () =>
     pageHead({
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/contact")({
       description:
         "Request a demo of Wardline HMS for your hospital or healthcare group. We focus it on the workflows your teams use, or you can reach us by email.",
       path: "/contact",
+      updated: lastUpdated.contact,
       image: "/og/contact.jpg",
       type: "ContactPage",
       breadcrumb: "Contact",

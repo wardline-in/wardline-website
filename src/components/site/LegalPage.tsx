@@ -3,7 +3,9 @@ import { FileClock } from "lucide-react";
 import type { ReactNode } from "react";
 
 import type { LegalBlock, LegalDocument } from "@/content/legal";
+import { formatDate } from "@/lib/dates";
 
+import { LastUpdated } from "./LastUpdated";
 import { PageHero } from "./PageHero";
 import { Container } from "./Section";
 
@@ -66,7 +68,7 @@ export function LegalPage({
         <Container>
           <div className="max-w-3xl">
             {document.status === "final" ? (
-              <p className="text-sm text-muted-foreground">Last updated {document.lastEdited}</p>
+              <LastUpdated date={document.lastEdited} />
             ) : (
               <div className="rounded-[1.25rem] border border-border bg-surface p-6">
                 <div className="flex gap-4">
@@ -77,9 +79,9 @@ export function LegalPage({
                   <div>
                     <h2 className="type-label">Draft, pending legal review</h2>
                     <p className="mt-1 leading-relaxed text-muted-foreground">
-                      This is a working draft, last edited {document.lastEdited}. It has not been
-                      reviewed or approved by a legal adviser and is not yet in force. Highlighted
-                      passages mark information that is still to be confirmed.
+                      This is a working draft, last edited {formatDate(document.lastEdited)}. It has
+                      not been reviewed or approved by a legal adviser and is not yet in force.
+                      Highlighted passages mark information that is still to be confirmed.
                     </p>
                   </div>
                 </div>

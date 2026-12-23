@@ -1,15 +1,33 @@
+# Every crawler may read every page. Pages that must stay out of search (such as the /terms draft)
+# say so with a noindex tag, which a crawler can only see if it may fetch the page: never list them
+# here as Disallow.
+
+# Search engines and AI search or answer tools
 User-agent: Googlebot
-Allow: /
-
 User-agent: Bingbot
+User-agent: Applebot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 Allow: /
 
-User-agent: Twitterbot
+# Anthropic's training crawler. Claude's search and citations use the two Claude bots above, so
+# changing this to "Disallow: /" opts out of training only.
+User-agent: ClaudeBot
 Allow: /
 
-User-agent: facebookexternalhit
-Allow: /
+# Optional: opt out of AI model training without affecting search or live citations.
+# Uncomment this group to apply it.
+# User-agent: GPTBot
+# User-agent: Google-Extended
+# User-agent: CCBot
+# User-agent: Applebot-Extended
+# Disallow: /
 
+# Everyone else, including link-preview bots
 User-agent: *
 Allow: /
 
