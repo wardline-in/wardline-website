@@ -5,11 +5,14 @@ import {
   CalendarClock,
   ClipboardList,
   ClipboardPlus,
+  Layers3,
   LineChart,
+  Mail,
   ReceiptIndianRupee,
   Stethoscope,
   UserPlus,
   Users,
+  UsersRound,
   Wallet,
   ConciergeBell,
   type LucideIcon,
@@ -501,3 +504,37 @@ export const onboardingSteps: { title: string; body: string }[] = [
     body: "Assistance continues after Wardline goes live, as your teams settle into it.",
   },
 ];
+
+/** Copy for the 404 page (`notFoundComponent` in src/routes/__root.tsx). */
+export const notFoundPage = {
+  eyebrow: "Error 404",
+  title: "We couldn't find that page.",
+  lead: "The link may be out of date, or the address may have a typo. You can head back home or pick up from one of the pages below.",
+  linksHeading: "Where to next",
+  links: [
+    {
+      to: "/platform",
+      title: "Platform",
+      body: "Six connected modules, from registration to reporting.",
+      icon: Layers3,
+    },
+    {
+      to: "/solutions",
+      title: "Solutions",
+      body: "How Wardline supports each team across a patient visit.",
+      icon: UsersRound,
+    },
+    {
+      to: "/about",
+      title: "About",
+      body: "Who builds Wardline, and why.",
+      icon: Building2,
+    },
+    {
+      to: "/contact",
+      title: "Contact",
+      body: "Book a demo or send us a question.",
+      icon: Mail,
+    },
+  ],
+} as const;
