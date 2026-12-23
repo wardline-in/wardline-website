@@ -15,17 +15,20 @@ import { Container, PointList, Section, SectionHeading } from "@/components/site
 import { modules } from "@/content/site";
 import { visuals } from "@/content/visuals";
 import { pageHead } from "@/lib/page-head";
+import { hmsJsonLd } from "@/lib/structured-data";
 
 export const Route = createFileRoute("/platform")({
   staticData: { sitemap: true },
   component: PlatformPage,
   head: () =>
     pageHead({
-      title: "Platform — Wardline",
+      title: "Wardline HMS: How the Hospital Management System Works",
       description:
-        "The Wardline platform connects patient management, appointments, clinical workflows, billing, departments, and reporting in one system.",
+        "See how Wardline HMS connects patient registration, appointments, case sheets, billing, departments and reports in one cloud hospital management system.",
       path: "/platform",
       image: "/og/platform.jpg",
+      breadcrumb: "Platform",
+      jsonLd: [hmsJsonLd],
     }),
 });
 
@@ -35,7 +38,7 @@ function PlatformPage() {
       <PageHero
         eyebrow="Platform"
         title="One connected platform for healthcare operations."
-        lead="Wardline brings the everyday work of a hospital into a single system, so patients, clinical teams, departments, and finance all work from the same information."
+        lead="Wardline HMS is cloud hospital management software. It brings the everyday work of a hospital into a single system, so patients, clinical teams, departments, and finance all work from the same information."
         visual={
           <Parallax depth={0.4} className="mx-auto w-full max-w-md lg:max-w-none">
             <Render3D

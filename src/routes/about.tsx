@@ -15,12 +15,13 @@ export const Route = createFileRoute("/about")({
   component: AboutPage,
   head: () =>
     pageHead({
-      title: "About — Wardline",
+      title: "About Wardline: Hospital Software Company",
       description:
-        "Wardline is a healthcare technology company focused on simplifying healthcare operations through connected software.",
+        "Who builds Wardline and why: a healthcare software company focused on simpler hospital operations, led by a doctor.",
       path: "/about",
       image: "/og/about.jpg",
       type: "AboutPage",
+      breadcrumb: "About",
     }),
 });
 

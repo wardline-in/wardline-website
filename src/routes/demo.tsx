@@ -16,11 +16,12 @@ export const Route = createFileRoute("/demo")({
   component: DemoPage,
   head: () =>
     pageHead({
-      title: "Try the Bed Demo — Wardline",
+      title: "Hospital Bed Management Demo | Wardline",
       description:
-        "Run a hospital ward for a minute: move beds through discharge and cleaning, admit patients, and watch occupancy and staffing update. Illustrative data, nothing saved.",
+        "Try hospital bed management in your browser: move beds through discharge and cleaning, then admit patients. No sign-up, sample data, nothing saved.",
       path: "/demo",
       image: "/og/home.jpg",
+      breadcrumb: "Bed demo",
     }),
 });
 

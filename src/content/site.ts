@@ -23,8 +23,16 @@ import type { ScreenId } from "@/components/dashboard/ScreenPreview";
 export const company = {
   name: "Wardline",
   tagline: "Healthcare operations, brought together.",
+  /** The one definition of Wardline: hero, footer, FAQ and Organization data. Use it word for word elsewhere. */
   description:
-    "Connected healthcare technology that simplifies hospital operations, clinical workflows, and patient management.",
+    "Wardline builds healthcare software for hospitals in India. Its hospital management system, Wardline HMS, connects registration, appointments, clinical records, billing and reporting.",
+};
+
+/** The hospital product, as described to search engines (src/lib/structured-data.ts). */
+export const hms = {
+  name: "Wardline HMS",
+  description:
+    "Cloud-based hospital management software that connects patient registration, appointments, clinical records, billing, departments and reporting.",
 };
 
 /** Copy for /demo, the full-page bed demo. Its guided tasks come from `guides` in lib/bed-demo. */
@@ -438,8 +446,7 @@ export type Faq = {
 export const faqs: Faq[] = [
   {
     question: "What is Wardline?",
-    answer:
-      "A cloud-based hospital management platform. Patient records, appointments, clinical workflows, billing, departments, and reporting work from one connected system.",
+    answer: `${company.description} It is cloud-based.`,
   },
   {
     question: "Who is it for?",
