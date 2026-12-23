@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
   useRouter,
   useRouterState,
@@ -15,12 +14,12 @@ import { type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { Footer } from "../components/site/Footer";
 import { Navbar } from "../components/site/Navbar";
+import { NotFoundPage } from "../components/site/NotFoundPage";
 import { PageTransition } from "../components/site/PageTransition";
-import { contactDetails, socialLinks } from "../content/site";
+import { company, contactDetails, socialLinks } from "../content/site";
 import { SITE_NAME, SITE_URL } from "../lib/page-head";
 
-const siteDescription =
-  "Connected healthcare technology that simplifies hospital operations, clinical workflows, and patient management.";
+const defaultTitle = "Wardline: Healthcare Software for Hospitals in India";
 
 // Sitewide structured data. Only facts held in src/content/site.ts: no address, registration,
 // ratings or other details that have not been confirmed.
@@ -33,8 +32,9 @@ const siteJsonLd = {
       name: SITE_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/favicon.png`,
-      description: siteDescription,
+      description: company.description,
       email: contactDetails.email,
+      areaServed: { "@type": "Country", name: "India" },
       sameAs: socialLinks.map((link) => link.href),
     },
     {
@@ -42,34 +42,12 @@ const siteJsonLd = {
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: SITE_NAME,
-      description: siteDescription,
+      description: company.description,
       inLanguage: "en",
       publisher: { "@id": `${SITE_URL}/#organization` },
     },
   ],
 };
-
-function NotFoundComponent() {
-  return (
-    <div className="flex min-h-[70vh] items-center justify-center bg-background px-4 pt-24">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
@@ -108,25 +86,25 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   staticData: { sitemap: false },
-  head: () => ({
+  head: ({ match }) => ({
     // Sitewide defaults only. Each content route sets its own head(). Never add og:image or
     // twitter:image here: every page without its own would inherit the root's preview image.
+    // `_notFound` marks a URL with no route: the 404 page gets its own title and stays unindexed.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Wardline — Healthcare operations, brought together" },
+      match._notFound ? { title: "Page not found — Wardline" } : { title: defaultTitle },
+      ...(match._notFound ? [{ name: "robots", content: "noindex, follow" }] : []),
       {
         name: "description",
-        content:
-          "Connected healthcare technology that simplifies hospital operations, clinical workflows, and patient management.",
+        content: company.description,
       },
       { name: "author", content: "Wardline" },
       { property: "og:site_name", content: "Wardline" },
-      { property: "og:title", content: "Wardline — Healthcare operations, brought together" },
+      { property: "og:title", content: defaultTitle },
       {
         property: "og:description",
-        content:
-          "Connected healthcare technology that simplifies hospital operations, clinical workflows, and patient management.",
+        content: company.description,
       },
       { property: "og:type", content: "website" },
     ],
@@ -144,7 +122,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   }),
   shellComponent: RootShell,
   component: RootComponent,
-  notFoundComponent: NotFoundComponent,
+  notFoundComponent: NotFoundPage,
   errorComponent: ErrorComponent,
 });
 

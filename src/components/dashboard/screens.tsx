@@ -95,8 +95,8 @@ export function PatientsScreen() {
 
 const slotTone: Record<Tone, string> = {
   primary: "border-primary/40 bg-accent text-primary-dark",
-  warning: "border-warning/30 bg-warning/10 text-warning",
-  info: "border-info/30 bg-info/10 text-info",
+  warning: "border-warning/30 bg-warning/10 text-warning-dark",
+  info: "border-info/30 bg-info/10 text-info-dark",
   destructive: "border-destructive/30 bg-destructive/10 text-destructive",
   muted: "border-border bg-surface text-foreground",
 };
@@ -163,7 +163,7 @@ export function AppointmentsScreen() {
     <AppShell
       active="Appointments"
       title="Appointments"
-      subtitle="Schedules, availability, and the waiting queue"
+      subtitle="Doctor schedules and the waiting queue"
       action="New appointment"
     >
       <div className="grid grid-cols-12 gap-3">
@@ -347,14 +347,14 @@ export function DepartmentCards({
               </p>
             </div>
             <div>
-              <p className="text-3xs text-muted-foreground">Staff on duty</p>
+              <p className="text-3xs text-muted-foreground">In progress</p>
               <p data-count className="text-sm font-semibold tabular-nums">
-                {d.staff}
+                {d.active}
               </p>
             </div>
           </div>
           <div className="mt-3 flex items-center justify-between text-3xs text-muted-foreground">
-            <span>Capacity in use</span>
+            <span>Workload</span>
             <span data-count className="tabular-nums">{`${d.load}%`}</span>
           </div>
           <ProgressBar value={d.load} className="mt-1" />
@@ -369,7 +369,7 @@ export function DepartmentsScreen() {
     <AppShell
       active="Departments"
       title="Departments"
-      subtitle="Workload, staff on duty, and capacity"
+      subtitle="Patients, visits in progress, and workload"
     >
       <DepartmentCards />
     </AppShell>

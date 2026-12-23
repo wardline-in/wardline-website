@@ -50,11 +50,11 @@ const tabs: {
     label: "Hospital Administration",
     screen: "departments",
     title: "A working view of every department",
-    body: "Administrators see workload, staffing, and capacity for each department side by side, and can spot where attention is needed during the day.",
+    body: "Administrators see patients, visits in progress, and workload for each department side by side, and can spot where attention is needed during the day.",
     points: [
       "Department workload at a glance",
-      "Staff on duty by department",
-      "Capacity in use across the hospital",
+      "Visits in progress by department",
+      "Departments compared side by side",
     ],
   },
 ];

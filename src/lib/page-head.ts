@@ -15,6 +15,10 @@ type PageHeadOptions = {
   type?: "WebPage" | "AboutPage" | "ContactPage";
   /** Keeps unfinished pages (legal drafts) out of search results. */
   noindex?: boolean;
+  /** Short page name for the "Home > page" breadcrumb data. Omitted on the home page. */
+  breadcrumb?: string;
+  /** Extra schema.org nodes for what the page describes, such as a product. */
+  jsonLd?: Record<string, unknown>[];
 };
 
 /** Head metadata shared by the marketing pages: title, description, sharing tags, canonical, JSON-LD. */
@@ -25,9 +29,30 @@ export function pageHead({
   image,
   type = "WebPage",
   noindex = false,
+  breadcrumb,
+  jsonLd = [],
 }: PageHeadOptions) {
   const url = absoluteUrl(path);
   const imageUrl = image ? absoluteUrl(image) : undefined;
+  const page = {
+    "@type": type,
+    "@id": `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    inLanguage: "en",
+    isPartOf: { "@id": `${SITE_URL}/#website` },
+    about: { "@id": `${SITE_URL}/#organization` },
+    ...(breadcrumb ? { breadcrumb: { "@id": `${url}#breadcrumb` } } : {}),
+  };
+  const breadcrumbList = {
+    "@type": "BreadcrumbList",
+    "@id": `${url}#breadcrumb`,
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+      { "@type": "ListItem", position: 2, name: breadcrumb, item: url },
+    ],
+  };
   return {
     meta: [
       { title },
@@ -56,14 +81,7 @@ export function pageHead({
         type: "application/ld+json",
         children: JSON.stringify({
           "@context": "https://schema.org",
-          "@type": type,
-          "@id": `${url}#webpage`,
-          url,
-          name: title,
-          description,
-          inLanguage: "en",
-          isPartOf: { "@id": `${SITE_URL}/#website` },
-          about: { "@id": `${SITE_URL}/#organization` },
+          "@graph": [page, ...(breadcrumb ? [breadcrumbList] : []), ...jsonLd],
         }),
       },
     ],

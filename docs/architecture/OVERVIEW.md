@@ -38,7 +38,8 @@ Browser ──HTTPS──▶ Cloudflare edge (wardline.in)
 `src/routes/__root.tsx` is the shell for every route. It holds the document head defaults,
 Organization/WebSite JSON-LD, the font stylesheet, the skip link, Navbar, `PageTransition` and
 Footer, plus the error and not-found components. Per-route head tags come from `pageHead()`
-(`src/lib/page-head.ts`), which derives canonical and Open Graph URLs from `SITE_URL`.
+(`src/lib/page-head.ts`), which derives canonical and Open Graph URLs from `SITE_URL` and adds
+breadcrumb JSON-LD. The Wardline HMS product node is in `src/lib/structured-data.ts`.
 
 ## Server pieces
 

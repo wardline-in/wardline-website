@@ -14,12 +14,13 @@ export const Route = createFileRoute("/contact")({
   component: ContactPage,
   head: () =>
     pageHead({
-      title: "Book a Demo — Wardline",
+      title: "Book a Hospital Software Demo | Wardline",
       description:
-        "Request a demo of the Wardline healthcare platform for your hospital, clinic, or healthcare group, or reach Wardline by email.",
+        "Request a demo of Wardline HMS for your hospital or healthcare group. We focus it on the workflows your teams use, or you can reach us by email.",
       path: "/contact",
       image: "/og/contact.jpg",
       type: "ContactPage",
+      breadcrumb: "Contact",
     }),
 });
 

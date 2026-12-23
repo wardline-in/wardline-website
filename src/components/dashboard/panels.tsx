@@ -138,7 +138,7 @@ export function DepartmentPanel({
 
 export function DoctorsPanel({ className }: { className?: string }) {
   return (
-    <Panel title="Doctor availability" meta="Now" className={className}>
+    <Panel title="Doctors today" meta="Now" className={className}>
       <div className="flex flex-col gap-2.5">
         {doctors.map((d) => (
           <div key={d.name} data-anim="row" className="flex items-center gap-2.5">

@@ -14,11 +14,12 @@ export const Route = createFileRoute("/solutions")({
   component: SolutionsPage,
   head: () =>
     pageHead({
-      title: "Solutions — Wardline",
+      title: "Hospital Software for Every Team | Wardline",
       description:
-        "How Wardline supports hospital administrators, doctors and clinicians, front-desk teams, and finance teams with connected healthcare software.",
+        "How Wardline HMS supports hospital administrators, doctors, front-desk and finance teams, each with a view built for their part of a patient visit.",
       path: "/solutions",
       image: "/og/solutions.jpg",
+      breadcrumb: "Solutions",
     }),
 });
 

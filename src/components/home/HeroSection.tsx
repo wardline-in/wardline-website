@@ -8,6 +8,7 @@ import { Parallax } from "@/components/site/Parallax";
 import { Render3D } from "@/components/site/Render3D";
 import { Container, Eyebrow } from "@/components/site/Section";
 import { TextReveal } from "@/components/site/TextReveal";
+import { company } from "@/content/site";
 import { visuals } from "@/content/visuals";
 
 export function HeroSection() {
@@ -22,8 +23,7 @@ export function HeroSection() {
               <TextReveal text="Healthcare operations, brought together." />
             </h1>
             <p className="type-lead animate-rise-in mt-6 max-w-xl text-muted-foreground [animation-delay:160ms]">
-              Manage hospital workflows, clinical operations, and patient experiences through one
-              connected healthcare platform.
+              {company.description}
             </p>
             <CTAButtons lead="platform" className="animate-rise-in mt-9 [animation-delay:260ms]" />
             <p className="animate-rise-in mt-8 flex items-center gap-2.5 text-sm text-muted-foreground [animation-delay:340ms]">
@@ -81,7 +81,7 @@ export function HeroSection() {
             <div className="animate-rise-in absolute -bottom-10 -left-4 hidden w-[38%] [animation-delay:520ms] sm:block lg:-left-10">
               <PreviewFrame
                 base={270}
-                label="Doctor availability panel listing four doctors and their current status"
+                label="Doctors panel listing four scheduled doctors and who is in consultation"
                 className="motion-float"
                 frameClassName="rounded-xl shadow-float"
               >

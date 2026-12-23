@@ -10,15 +10,17 @@ import { SolutionsGrid } from "@/components/home/SolutionsGrid";
 import { WorkflowVisualization } from "@/components/home/WorkflowVisualization";
 import { FinalCTA } from "@/components/site/FinalCTA";
 import { pageHead } from "@/lib/page-head";
+import { hmsJsonLd } from "@/lib/structured-data";
 
-const title = "Wardline — Healthcare operations, brought together";
+const title = "Wardline: Healthcare Software for Hospitals in India";
 const description =
-  "Manage hospital workflows, clinical operations, and patient experiences through one connected healthcare platform.";
+  "Wardline builds healthcare software for hospitals in India. Wardline HMS connects registration, appointments, clinical records, billing and reporting.";
 
 export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   component: Index,
-  head: () => pageHead({ title, description, path: "/", image: "/og/home.jpg" }),
+  head: () =>
+    pageHead({ title, description, path: "/", image: "/og/home.jpg", jsonLd: [hmsJsonLd] }),
 });
 
 function Index() {

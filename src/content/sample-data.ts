@@ -4,7 +4,7 @@ export const stats = [
   { label: "Patients today", value: "248", note: "62 new registrations" },
   { label: "Appointments", value: "132", note: "18 remaining" },
   { label: "In consultation", value: "21", note: "Across 9 departments" },
-  { label: "Doctors available", value: "24", note: "of 31 on roster" },
+  { label: "Active in-patients", value: "86", note: "9 awaiting a bed" },
 ] as const;
 
 export const visitsThisWeek = [164, 182, 176, 205, 221, 198, 248];
@@ -120,19 +120,19 @@ export const activity: {
 ];
 
 export const departments = [
-  { name: "General Medicine", patients: 58, load: 82, staff: 12 },
-  { name: "Cardiology", patients: 34, load: 64, staff: 8 },
-  { name: "Orthopedics", patients: 29, load: 55, staff: 7 },
-  { name: "Pediatrics", patients: 41, load: 71, staff: 9 },
-  { name: "Radiology", patients: 22, load: 40, staff: 5 },
-  { name: "Emergency", patients: 17, load: 48, staff: 11 },
+  { name: "General Medicine", patients: 58, load: 82, active: 12 },
+  { name: "Cardiology", patients: 34, load: 64, active: 8 },
+  { name: "Orthopedics", patients: 29, load: 55, active: 7 },
+  { name: "Pediatrics", patients: 41, load: 71, active: 9 },
+  { name: "Radiology", patients: 22, load: 40, active: 5 },
+  { name: "Emergency", patients: 17, load: 48, active: 11 },
 ];
 
 export const doctors: { name: string; dept: string; status: string; tone: Tone }[] = [
-  { name: "Dr. S. Menon", dept: "Cardiology", status: "Available", tone: "primary" },
+  { name: "Dr. S. Menon", dept: "Cardiology", status: "Scheduled", tone: "primary" },
   { name: "Dr. R. Iyer", dept: "Orthopedics", status: "In consultation", tone: "warning" },
-  { name: "Dr. A. Khan", dept: "General Medicine", status: "Available", tone: "primary" },
-  { name: "Dr. P. Das", dept: "Pediatrics", status: "On rounds", tone: "info" },
+  { name: "Dr. A. Khan", dept: "General Medicine", status: "Scheduled", tone: "primary" },
+  { name: "Dr. P. Das", dept: "Pediatrics", status: "Scheduled", tone: "primary" },
 ];
 
 export const patients: {
