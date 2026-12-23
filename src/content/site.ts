@@ -125,14 +125,14 @@ export const modules: PlatformModule[] = [
   {
     id: "departments",
     title: "Department Management",
-    summary: "Each department's workload, staff, and resources at a glance.",
-    points: ["Department-level operations", "Staff coordination", "Resource visibility"],
+    summary: "Each department's patients and workload at a glance.",
+    points: ["Department-level operations", "Handoffs between departments", "Workload visibility"],
     detail:
-      "Give every department its own working view while keeping the whole hospital connected. See who is on duty, what is queued, and which resources are in use.",
+      "Give every department its own working view while keeping the whole hospital connected. See which patients are with each department, what is queued, and how busy the day is.",
     problem:
-      "Each department keeps its own list, so workload and staffing are invisible to anyone outside it.",
+      "Each department keeps its own list, so its workload is invisible to anyone outside it.",
     value:
-      "Department heads see workload and who is on duty, and administrators see capacity across the hospital.",
+      "Department heads see their workload, and administrators compare activity across the hospital.",
     icon: Building2,
   },
   {

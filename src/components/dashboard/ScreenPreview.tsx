@@ -40,7 +40,7 @@ const screens: Record<ScreenId, { label: string; node: ReactNode }> = {
   },
   departments: {
     label:
-      "Wardline departments screen showing workload, staff on duty, and capacity for each department",
+      "Wardline departments screen showing patients today, visits in progress, and workload for each department",
     node: <DepartmentsScreen />,
   },
   analytics: {

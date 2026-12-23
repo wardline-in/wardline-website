@@ -81,7 +81,7 @@ export function HeroSection() {
             <div className="animate-rise-in absolute -bottom-10 -left-4 hidden w-[38%] [animation-delay:520ms] sm:block lg:-left-10">
               <PreviewFrame
                 base={270}
-                label="Doctor availability panel listing four doctors and their current status"
+                label="Doctors panel listing four scheduled doctors and who is in consultation"
                 className="motion-float"
                 frameClassName="rounded-xl shadow-float"
               >
