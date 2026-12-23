@@ -28,8 +28,9 @@ nameservers. Each step below is done once.
 3. **Apply the schema** (done 2026-12-17, `0001`): for later migrations, run
    `bunx wrangler d1 migrations apply wardline-website --remote`.
 4. **Onboard email** (done 2026-12-17): `wardline.in` is onboarded to Email Sending (bounce
-   domain `cf-bounce.wardline.in`, DKIM selector `cf-bounce`, DMARC `p=reject`). The contact inbox
-   from `contactDetails` is a verified destination address. Check status with
+   domain `cf-bounce.wardline.in`, DKIM selector `cf-bounce`, DMARC `p=reject`). The inbox in
+   `DEMO_NOTIFY_TO` must be a verified destination address; verify `contact@wardline.in` before
+   pointing the secret at it. Check status with
    `cf email-sending subdomains dns status 4d59159ffd504d14ae7b86f8ec2de36e -z wardline.in`. Before
    sending `@wardline.in` mail from any other service, add that service to SPF/DKIM: the
    DMARC policy rejects anything else. On the Workers Free plan, Email Sending delivers only to
