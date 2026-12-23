@@ -1,7 +1,7 @@
 import { Render3D } from "@/components/site/Render3D";
 import { Reveal, RevealItem } from "@/components/site/Reveal";
 import { PointList, Section, SectionHeading } from "@/components/site/Section";
-import { demoPage } from "@/content/site";
+import { answers, demoPage } from "@/content/site";
 import { bedVisuals, visuals, type Visual } from "@/content/visuals";
 import { guides } from "@/lib/bed-demo";
 
@@ -20,7 +20,7 @@ export function DemoGuides() {
   return (
     <Section tone="surface">
       <Reveal>
-        <SectionHeading title={demoPage.tryTitle} />
+        <SectionHeading {...answers.bedDemo} />
       </Reveal>
       <Reveal stagger className="mt-14 grid gap-4 md:grid-cols-3">
         {tips.map(({ title, summary, steps, visual }) => (

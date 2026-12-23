@@ -16,38 +16,12 @@ import { Footer } from "../components/site/Footer";
 import { Navbar } from "../components/site/Navbar";
 import { NotFoundPage } from "../components/site/NotFoundPage";
 import { PageTransition } from "../components/site/PageTransition";
-import { company, contactDetails, socialLinks } from "../content/site";
-import { SITE_NAME, SITE_URL } from "../lib/page-head";
+import { company } from "../content/site";
+import { jsonLdScript } from "../lib/json-ld";
+import { SITE_NAME } from "../lib/page-head";
+import { organizationJsonLd, webSiteJsonLd } from "../lib/structured-data";
 
 const defaultTitle = "Wardline: Healthcare Software for Hospitals in India";
-
-// Sitewide structured data. Only facts held in src/content/site.ts: no address, registration,
-// ratings or other details that have not been confirmed.
-const siteJsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${SITE_URL}/#organization`,
-      name: SITE_NAME,
-      url: SITE_URL,
-      logo: `${SITE_URL}/favicon.png`,
-      description: company.description,
-      email: contactDetails.email,
-      areaServed: { "@type": "Country", name: "India" },
-      sameAs: socialLinks.map((link) => link.href),
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: SITE_NAME,
-      description: company.description,
-      inLanguage: "en",
-      publisher: { "@id": `${SITE_URL}/#organization` },
-    },
-  ],
-};
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
@@ -108,7 +82,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
     ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(siteJsonLd) }],
+    scripts: [
+      { type: "application/ld+json", children: jsonLdScript([organizationJsonLd, webSiteJsonLd]) },
+    ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "icon", type: "image/png", href: "/favicon.png" },

@@ -7,11 +7,12 @@ import { WorkSection } from "@/components/about/WorkSection";
 import { FinalCTA } from "@/components/site/FinalCTA";
 import { PageHero } from "@/components/site/PageHero";
 import { Render3D } from "@/components/site/Render3D";
+import { lastUpdated } from "@/content/last-updated";
 import { visuals } from "@/content/visuals";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/about")({
-  staticData: { sitemap: true },
+  staticData: { sitemap: true, lastmod: lastUpdated.about },
   component: AboutPage,
   head: () =>
     pageHead({
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/about")({
       description:
         "Who builds Wardline and why: a healthcare software company focused on simpler hospital operations, led by a doctor.",
       path: "/about",
+      updated: lastUpdated.about,
       image: "/og/about.jpg",
       type: "AboutPage",
       breadcrumb: "About",

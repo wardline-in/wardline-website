@@ -9,6 +9,8 @@ declare module "@tanstack/react-router" {
     // Required so every new route makes an explicit sitemap decision.
     // Fix missing staticData on the route; don't make this optional.
     sitemap: boolean | "exclude-subtree";
+    /** YYYY-MM-DD from src/content/last-updated.ts. A test requires it on every sitemap page. */
+    lastmod?: string;
   }
 }
 
@@ -26,15 +28,20 @@ export function isSitemapRouteIncluded(route: AnyRoute | undefined): boolean {
   return true;
 }
 
-export function sitemapStaticPaths(router: AnyRouter): string[] {
-  const paths = new Set<string>();
+export function sitemapEntries(router: AnyRouter): SitemapEntry[] {
+  const entries = new Map<string, SitemapEntry>();
   for (const route of Object.values(router.routesById) as AnyRoute[]) {
     if (!isSitemapRouteIncluded(route) || /[$*]/.test(route.fullPath)) continue;
     const location = router.buildLocation({ to: route.fullPath });
     const path = sitemapPathForLocation(router, location, route.id);
-    if (path !== undefined) paths.add(path);
+    const lastmod = route.options.staticData?.lastmod;
+    if (path !== undefined) entries.set(path, { path, ...(lastmod ? { lastmod } : {}) });
   }
-  return [...paths].sort();
+  return [...entries.values()].sort((a, b) => (a.path < b.path ? -1 : 1));
+}
+
+export function sitemapStaticPaths(router: AnyRouter): string[] {
+  return sitemapEntries(router).map((entry) => entry.path);
 }
 
 export function sitemapPathForLocation(

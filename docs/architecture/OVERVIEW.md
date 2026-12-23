@@ -7,7 +7,7 @@ Browser ──HTTPS──▶ Cloudflare edge (wardline.in)
                      ├─ Static Assets  dist/client/*  (JS, CSS, images, favicon, og images, robots.txt)
                      └─ Worker         src/server.ts → TanStack Start handler
                            ├─ SSR for every page route
-                           ├─ /sitemap.xml (server route)
+                           ├─ /sitemap.xml, /llms.txt (server routes)
                            └─ server function sendDemoRequest
                                  ├─ DEMO_RATE_LIMITER (Workers Rate Limiting)
                                  ├─ DB    (D1: demo_requests)
@@ -22,24 +22,29 @@ Browser ──HTTPS──▶ Cloudflare edge (wardline.in)
 
 ## Routing
 
-| Path           | File                             | Notes                                        |
-| -------------- | -------------------------------- | -------------------------------------------- |
-| `/`            | `src/routes/index.tsx`           | Hero, previews, workflow                     |
-| `/platform`    | `src/routes/platform.tsx`        | Module stories, isometric hospital render    |
-| `/solutions`   | `src/routes/solutions.tsx`       | Team stories                                 |
-| `/about`       | `src/routes/about.tsx`           | Company, leadership                          |
-| `/contact`     | `src/routes/contact.tsx`         | Demo request form                            |
-| `/demo`        | `src/routes/demo.tsx`            | Full-page bed demo and things to try         |
-| `/privacy`     | `src/routes/privacy.tsx`         | Published, indexed, in sitemap               |
-| `/terms`       | `src/routes/terms.tsx`           | Draft, `noindex`, not in sitemap             |
-| `/sitemap.xml` | `src/routes/sitemap[.]xml.ts`    | Built from each route's `staticData.sitemap` |
-| anything else  | `__root.tsx` `notFoundComponent` | 404 status                                   |
+| Path           | File                             | Notes                                            |
+| -------------- | -------------------------------- | ------------------------------------------------ |
+| `/`            | `src/routes/index.tsx`           | Hero, previews, workflow                         |
+| `/platform`    | `src/routes/platform.tsx`        | Module stories, isometric hospital render        |
+| `/solutions`   | `src/routes/solutions.tsx`       | Team stories                                     |
+| `/about`       | `src/routes/about.tsx`           | Company, leadership                              |
+| `/contact`     | `src/routes/contact.tsx`         | Demo request form                                |
+| `/demo`        | `src/routes/demo.tsx`            | Full-page bed demo and things to try             |
+| `/privacy`     | `src/routes/privacy.tsx`         | Published, indexed, in sitemap                   |
+| `/terms`       | `src/routes/terms.tsx`           | Draft, `noindex`, not in sitemap                 |
+| `/sitemap.xml` | `src/routes/sitemap[.]xml.ts`    | Built from each route's `staticData.sitemap`     |
+| `/llms.txt`    | `src/routes/llms[.]txt.ts`       | Site summary for AI agents, built from `site.ts` |
+| anything else  | `__root.tsx` `notFoundComponent` | 404 status                                       |
 
 `src/routes/__root.tsx` is the shell for every route. It holds the document head defaults,
 Organization/WebSite JSON-LD, the font stylesheet, the skip link, Navbar, `PageTransition` and
 Footer, plus the error and not-found components. Per-route head tags come from `pageHead()`
 (`src/lib/page-head.ts`), which derives canonical and Open Graph URLs from `SITE_URL` and adds
-breadcrumb JSON-LD. The Wardline HMS product node is in `src/lib/structured-data.ts`.
+breadcrumb JSON-LD. The Organization, WebSite, Wardline HMS and FAQ nodes are in
+`src/lib/structured-data.ts`, built on the types in `src/lib/json-ld.ts`.
+
+`src/server.ts` redirects www and trailing slashes to the canonical URL with one 301, and adds
+`X-Robots-Tag: noindex` on every other host (workers.dev and previews).
 
 ## Server pieces
 

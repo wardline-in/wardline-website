@@ -9,18 +9,26 @@ import { SecuritySection } from "@/components/home/SecuritySection";
 import { SolutionsGrid } from "@/components/home/SolutionsGrid";
 import { WorkflowVisualization } from "@/components/home/WorkflowVisualization";
 import { FinalCTA } from "@/components/site/FinalCTA";
+import { lastUpdated } from "@/content/last-updated";
 import { pageHead } from "@/lib/page-head";
-import { hmsJsonLd } from "@/lib/structured-data";
+import { faqJsonLd, hmsJsonLd } from "@/lib/structured-data";
 
 const title = "Wardline: Healthcare Software for Hospitals in India";
 const description =
   "Wardline builds healthcare software for hospitals in India. Wardline HMS connects registration, appointments, clinical records, billing and reporting.";
 
 export const Route = createFileRoute("/")({
-  staticData: { sitemap: true },
+  staticData: { sitemap: true, lastmod: lastUpdated.home },
   component: Index,
   head: () =>
-    pageHead({ title, description, path: "/", image: "/og/home.jpg", jsonLd: [hmsJsonLd] }),
+    pageHead({
+      title,
+      description,
+      path: "/",
+      updated: lastUpdated.home,
+      image: "/og/home.jpg",
+      jsonLd: [hmsJsonLd, faqJsonLd],
+    }),
 });
 
 function Index() {

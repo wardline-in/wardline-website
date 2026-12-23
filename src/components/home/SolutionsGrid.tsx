@@ -2,16 +2,13 @@ import { Link } from "@tanstack/react-router";
 
 import { Render3D } from "@/components/site/Render3D";
 import { PointList, Section, SectionHeading } from "@/components/site/Section";
-import { solutions } from "@/content/site";
+import { answers, solutions } from "@/content/site";
 import { teamVisuals } from "@/content/visuals";
 
 export function SolutionsGrid() {
   return (
     <Section>
-      <SectionHeading
-        title="Built for the people who keep healthcare moving."
-        lead="Each team gets a view designed for its work, connected to everyone else's."
-      />
+      <SectionHeading {...answers.teams} />
       <div className="mt-14 grid gap-px overflow-hidden rounded-[1.25rem] border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
         {solutions.map(({ id, audience, points }) => (
           <div key={id} className="bg-card">

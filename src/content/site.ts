@@ -35,13 +35,53 @@ export const hms = {
     "Cloud-based hospital management software that connects patient registration, appointments, clinical records, billing, departments and reporting.",
 };
 
+/**
+ * Section headings that ask what a buyer asks, each answered straight away in 40 to 60 words.
+ * Write every answer to stand alone when quoted: name Wardline, avoid "it" and "we" for the
+ * subject, and state only confirmed facts. The Solutions headings follow the same rule.
+ */
+export const answers = {
+  whatIsHms: {
+    title: "What is Wardline HMS?",
+    lead: "Wardline HMS is cloud-based hospital management software for hospitals in India. It connects patient registration, appointments, clinical records, billing, departments and reporting in one system. Every team works from one shared patient record, and administrators get a single overview of the day's recorded activity across the hospital.",
+  },
+  modules: {
+    title: "What does Wardline HMS include?",
+    lead: "Wardline HMS includes six connected modules: Patient Management, Appointment Management, Clinical Operations, Billing and Finance, Department Management, and Analytics and Reporting. Each module does its own job and shares what it records with the others. For each one, see what it does, the problem it addresses and what hospital teams gain.",
+  },
+  visit: {
+    title: "How does a hospital visit move through Wardline HMS?",
+    lead: "A hospital visit moves through six steps in Wardline HMS: patient registration, appointment, consultation, clinical documentation, billing and reporting. Each step uses what the previous step recorded. The clinician records the encounter on the patient's case sheet, charges follow from the visit, and that activity feeds the reports management reads.",
+  },
+  onboarding: {
+    title: "How are hospital teams onboarded to Wardline HMS?",
+    lead: "Hospital teams are onboarded to Wardline HMS in three stages. Staff are trained before the system goes live. Administrators, doctors and front desk staff each learn the parts of the platform their work uses. After go-live, Wardline continues to assist hospital teams as they settle into the system.",
+  },
+  whatItDoes: {
+    title: "What does Wardline's hospital management system do?",
+    lead: "Wardline's hospital management system, Wardline HMS, brings the everyday work of a hospital into one system. Hospital teams can use it to register patients, schedule appointments, record consultations, prepare bills, follow department workload and read management reports. All six modules share the same patient record, so details are not re-entered at every desk.",
+  },
+  teams: {
+    title: "Which hospital teams is Wardline built for?",
+    lead: "Wardline is built for four groups of hospital staff: administrators, doctors and clinicians, front desk teams, and finance and billing teams. Each group gets a view designed for its own work, connected to everyone else's. The front desk registers a patient once, and the doctor and the billing team open that same record.",
+  },
+  security: {
+    title: "How does Wardline protect patient information?",
+    lead: "Wardline protects patient information by matching access to each person's role. Hospital staff see the parts of the platform their work requires, and screens and actions are organized around each role's responsibilities. Patient and operational information is treated as sensitive throughout Wardline, from registration to management reporting.",
+  },
+  bedDemo: {
+    title: "What can you try in the hospital bed demo?",
+    lead: "The Wardline bed demo simulates a hospital ward in your browser. You can allocate a bed to an emergency patient, clear a discharge bottleneck by moving beds through cleaning, or switch between morning, evening and night shifts. The demo needs no sign-up, uses illustrative data and saves nothing you do.",
+  },
+};
+
 /** Copy for /demo, the full-page bed demo. Its guided tasks come from `guides` in lib/bed-demo. */
 export const demoPage = {
   eyebrow: "Interactive demo",
   title: "Run a ward for a minute.",
   lead: "Select a bed, move it through discharge and cleaning, and admit the next patient. The counters and staffing ratio follow every change.",
   note: "Interactive demo with illustrative data. Nothing you do here is saved.",
-  tryTitle: "Three ways into the ward.",
+  boardTitle: "Interactive bed board",
   shiftTip: {
     title: "Change the shift",
     summary:
@@ -162,6 +202,7 @@ export type SolutionId = "administrators" | "clinicians" | "front-desk" | "finan
 export type Solution = {
   id: SolutionId;
   audience: string;
+  /** The question this section answers; `intro` answers it. See `answers`. */
   heading: string;
   /** One line for the navigation menu. */
   summary: string;
@@ -182,11 +223,11 @@ export const solutions: Solution[] = [
   {
     id: "administrators",
     audience: "Hospital Administrators",
-    heading: "For hospital administrators",
+    heading: "How does Wardline help hospital administrators?",
     summary: "Answers that cut across departments, in one place.",
     points: ["Operational visibility", "Department coordination", "Management reporting"],
     intro:
-      "Running a hospital means answering questions that cut across departments. Wardline keeps those answers in one place.",
+      "Wardline gives hospital administrators one view across every department. Administrators can follow patient flow, department load and recorded activity in one place, and compare departments side by side. Departments work from shared information instead of phone calls, and management reports draw directly on day-to-day operational data.",
     problems: [
       {
         title: "Information scattered across departments",
@@ -211,11 +252,11 @@ export const solutions: Solution[] = [
   {
     id: "clinicians",
     audience: "Doctors and Clinicians",
-    heading: "For doctors and clinicians",
+    heading: "How does Wardline help doctors and clinicians?",
     summary: "Documentation that stays close to the consultation.",
     points: ["Clinical documentation", "Patient information", "Consultation workflows"],
     intro:
-      "Time with patients is limited. Wardline is designed to keep documentation close to the consultation and out of its way.",
+      "Wardline keeps clinical documentation close to the consultation. Doctors open a case sheet with the patient's previous encounters and notes alongside it, and record the visit in the order a consultation happens. The queue shows who is waiting, and the next department sees what was done without asking.",
     problems: [
       {
         title: "Patient history that is hard to find",
@@ -240,11 +281,11 @@ export const solutions: Solution[] = [
   {
     id: "front-desk",
     audience: "Front Desk Teams",
-    heading: "For front-desk teams",
+    heading: "How does Wardline help front desk teams?",
     summary: "A fast, clear starting point for every visit.",
     points: ["Patient registration", "Appointment scheduling", "Queue coordination"],
     intro:
-      "The front desk sets the pace for the rest of the visit. Wardline gives it a fast, clear starting point.",
+      "Wardline gives hospital front desk teams one starting point for every visit. Staff register each patient once, find returning patients from their existing profile, and book appointments into each doctor's recorded schedule. The queue view lists who has arrived, who is with a doctor and who is next, as recorded at the desk.",
     problems: [
       {
         title: "Repeated data entry at registration",
@@ -269,11 +310,11 @@ export const solutions: Solution[] = [
   {
     id: "finance",
     audience: "Finance and Billing Teams",
-    heading: "For finance teams",
+    heading: "How does Wardline help hospital finance teams?",
     summary: "Bills that reflect what happened during the visit.",
     points: ["Billing workflows", "Payment records", "Financial operations"],
     intro:
-      "Billing works best when it reflects what actually happened during a visit. Wardline connects the two.",
+      "Wardline connects hospital billing to what happened during the visit. Finance teams prepare bills from the services recorded during care, which reduces missed or duplicated items. Payments and outstanding balances sit against each bill, and collections and pending amounts are visible by day and by department.",
     problems: [
       {
         title: "Charges disconnected from care",
@@ -449,35 +490,35 @@ export const faqs: Faq[] = [
     answer: `${company.description} It is cloud-based.`,
   },
   {
-    question: "Who is it for?",
+    question: "Who is Wardline for?",
     answer:
-      "Hospitals and healthcare organizations. Administrators, doctors, front desk, and finance teams each get a view built around their work.",
+      "Wardline is for hospitals and healthcare organizations. Administrators, doctors, front desk, and finance teams each get a view built around their work.",
   },
   {
-    question: "What does the platform include?",
-    answer: `Six connected modules: ${modules
+    question: "What is included in Wardline HMS?",
+    answer: `Wardline HMS includes six connected modules: ${modules
       .map((m) => m.title)
       .join(", ")
       .replace(/, ([^,]*)$/, ", and $1")}.`,
     link: { label: "See the platform", to: "/platform" },
   },
   {
-    question: "Is it cloud-based or installed on our servers?",
+    question: "Is Wardline cloud-based or installed on our servers?",
     answer: "Wardline is cloud-based, so every department works from the same system.",
   },
   {
-    question: "Can we move data from our current system?",
+    question: "Can we move data from our current system to Wardline?",
     answer:
-      "Data migration is assessed case by case, based on the system and records you use today.",
+      "Data migration to Wardline is assessed case by case, based on the system and records your hospital uses today.",
   },
   {
-    question: "How is patient information protected?",
+    question: "Who can see patient information in Wardline?",
     answer:
-      "Access follows each person's role, so people see only the parts of the platform their work requires. Patient and operational information is treated as sensitive throughout.",
+      "Access to Wardline follows each person's role, so people see only the parts of the platform their work requires. Patient and operational information is treated as sensitive throughout.",
   },
   {
-    question: "Do you train our staff?",
-    answer: "Yes. Training and support include:",
+    question: "Does Wardline train hospital staff?",
+    answer: "Yes. Wardline's training and support include:",
     points: [
       "Initial staff onboarding and training.",
       "Role-specific training for administrators, doctors, and front desk staff.",
@@ -486,12 +527,14 @@ export const faqs: Faq[] = [
   },
   {
     question: "How is Wardline priced?",
-    answer: "Contact our team for pricing tailored to your hospital's operational requirements.",
+    answer:
+      "Wardline is priced to each hospital's operational requirements. Contact our team for a quote.",
     link: { label: "Contact us", to: "/contact" },
   },
   {
-    question: "Can I try it before booking a demo?",
-    answer: "Yes. The bed demo lets you run a ward for a minute in your browser, with no sign-up.",
+    question: "Can I try Wardline before booking a demo?",
+    answer:
+      "Yes. Wardline's bed demo lets you run a ward for a minute in your browser, with no sign-up.",
     link: { label: "Try the bed demo", to: "/demo" },
   },
 ];

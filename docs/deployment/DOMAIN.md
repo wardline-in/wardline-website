@@ -77,6 +77,12 @@ Zone settings under **SSL/TLS** (all four confirmed or set on 2026-12-17; minimu
 - **Google Search Console:** add a Domain property for `wardline.in`, add the TXT record Google
   gives you to the zone, then submit `https://wardline.in/sitemap.xml`.
 - **Bing Webmaster Tools:** import from Search Console, or verify with its own TXT record.
+- **IndexNow:** `.github/workflows/indexnow.yml` tells Bing and its partners which pages changed after
+  each production deploy. It needs no secret: the key is public, in `public/<key>.txt` and
+  `src/lib/indexnow.ts`. Preview what it would send with `bun scripts/indexnow.ts`; submit every page
+  again by running the workflow by hand after clearing its cache.
+- **AI crawlers:** `robots.txt` allows them, but Cloudflare can still block them at the edge. Check
+  AI Crawl Control and the "Block AI bots" setting for the zone.
 
 ## Operational checks (after go-live and after DNS changes)
 
@@ -84,9 +90,14 @@ Zone settings under **SSL/TLS** (all four confirmed or set on 2026-12-17; minimu
 dig +short wardline.in                       # Cloudflare anycast IPs
 curl -sI http://wardline.in/                 # 301 → https://wardline.in/
 curl -sI https://www.wardline.in/platform    # 301 → https://wardline.in/platform
+curl -sI https://wardline.in/platform/       # 301 → https://wardline.in/platform
+curl -sI https://wardline.in/ | grep -i x-robots-tag    # prints nothing: the live site is indexable
+curl -sI https://wardline-website.wardline-in.workers.dev/ | grep -i x-robots-tag    # noindex
+curl -s https://wardline.in/robots.txt       # no Cloudflare-managed block added
+curl -s https://wardline.in/llms.txt | head -3
 curl -sI https://wardline.in/                # 200, strict-transport-security present
 curl -s https://wardline.in/ | grep -o '<link rel="canonical"[^>]*>'
-curl -s https://wardline.in/sitemap.xml      # five URLs, all https://wardline.in/…
+curl -s https://wardline.in/sitemap.xml      # seven URLs with dates, all https://wardline.in/…
 curl -sI https://wardline.in/og/home.jpg     # 200 image/jpeg
 ```
 

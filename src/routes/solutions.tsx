@@ -1,16 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { FinalCTA } from "@/components/site/FinalCTA";
+import { LastUpdated } from "@/components/site/LastUpdated";
 import { PageHero } from "@/components/site/PageHero";
 import { Render3D } from "@/components/site/Render3D";
 import { TeamStory } from "@/components/solutions/TeamStory";
 import { TeamsAcrossVisit } from "@/components/solutions/TeamsAcrossVisit";
+import { lastUpdated } from "@/content/last-updated";
 import { solutions } from "@/content/site";
 import { teamVisuals } from "@/content/visuals";
 import { pageHead } from "@/lib/page-head";
 
 export const Route = createFileRoute("/solutions")({
-  staticData: { sitemap: true },
+  staticData: { sitemap: true, lastmod: lastUpdated.solutions },
   component: SolutionsPage,
   head: () =>
     pageHead({
@@ -18,6 +20,7 @@ export const Route = createFileRoute("/solutions")({
       description:
         "How Wardline HMS supports hospital administrators, doctors, front-desk and finance teams, each with a view built for their part of a patient visit.",
       path: "/solutions",
+      updated: lastUpdated.solutions,
       image: "/og/solutions.jpg",
       breadcrumb: "Solutions",
     }),
@@ -64,6 +67,7 @@ function SolutionsPage() {
             ))}
           </ul>
         </nav>
+        <LastUpdated date={lastUpdated.solutions} className="mt-6" />
       </PageHero>
 
       {solutions.map((solution, i) => (

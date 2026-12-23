@@ -1,6 +1,6 @@
 import { Render3D } from "@/components/site/Render3D";
 import { Section, SectionHeading } from "@/components/site/Section";
-import { securityPoints } from "@/content/site";
+import { answers, securityPoints } from "@/content/site";
 import { securityVisuals, visuals } from "@/content/visuals";
 
 export function SecuritySection() {
@@ -8,10 +8,7 @@ export function SecuritySection() {
     <Section tone="surface">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
         <div>
-          <SectionHeading
-            title="Built with healthcare operations in mind."
-            lead="Healthcare information is sensitive and healthcare work is continuous. Wardline is designed with both in view, from who can see a record to how the platform behaves through a working day."
-          />
+          <SectionHeading {...answers.security} />
           <Render3D
             visual={visuals.securityRecords}
             sizes="288px"

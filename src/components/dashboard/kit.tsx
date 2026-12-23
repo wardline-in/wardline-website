@@ -65,6 +65,8 @@ export function PreviewFrame({
           className="ui-scale select-none"
           style={vars}
           aria-hidden="true"
+          // Sample patients and figures: keep them out of search and AI answers.
+          data-nosnippet
         >
           {children}
         </div>
