@@ -1,10 +1,10 @@
 name: IndexNow
 
-# Workers Builds deploys the site, so this waits for its check to pass on the newest commit of main.
-# Branch previews report the same check for other commits and are skipped.
+# Runs on the push to main, not on Cloudflare's check_run event: GitHub gives check_run jobs a
+# read-only cache, so the dates already submitted could never be saved and every page was resent.
 on:
-  check_run:
-    types: [completed]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
@@ -12,18 +12,35 @@ concurrency:
 
 permissions:
   contents: read
+  checks: read
 
 jobs:
   submit:
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.check_run.name == 'Workers Builds: wardline-website' &&
-      github.event.check_run.app.slug == 'cloudflare-workers-and-pages' &&
-      github.event.check_run.conclusion == 'success' &&
-      github.event.check_run.head_sha == github.sha)
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
+      # Workers Builds deploys the site and reports a check on the commit. A deploy that fails or is
+      # replaced by a newer commit fails this job, and the next successful one submits its changes.
+      - name: Wait for the production deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for _ in $(seq 60); do
+            conclusion=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs" --jq \
+              '[.check_runs[] | select(.app.slug == "cloudflare-workers-and-pages")][0].conclusion // ""') ||
+              conclusion="" # a failed request is retried on the next pass
+            if [ "$conclusion" = success ]; then
+              sleep 30 # let the new version reach every Cloudflare location
+              exit 0
+            fi
+            if [ -n "$conclusion" ]; then
+              echo "::error::The deploy ended with: $conclusion"
+              exit 1
+            fi
+            sleep 10
+          done
+          echo "::error::The deploy did not finish in 10 minutes"
+          exit 1
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
         with:
